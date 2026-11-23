@@ -7,6 +7,7 @@ import { dashboard } from '../../lib/dashboard/api';
 // After fixing billing in Meta, the owner checks again: the alert goes once Meta shows a payment method.
 export const META_BILLING_URL = 'https://business.facebook.com/billing_hub/accounts';
 export const META_PRICING_URL = 'https://developers.facebook.com/docs/whatsapp/pricing';
+const RESULT_TEXT = { found: 'feesFound', hidden: 'feesHidden', none: 'feesNotFound', unknown: 'feesUnknown' };
 
 /** @param {{ s: object, campaigns: Array<object>, onChecked?: () => void }} props */
 export function MetaBillingNotice({ s, campaigns, onChecked }) {
@@ -14,21 +15,24 @@ export function MetaBillingNotice({ s, campaigns, onChecked }) {
     [result, setResult] = useState(null);
   const latest = campaigns[0];
   const stopped = latest?.reason === 'payment_method_required' && !latest.billingCheckedAt;
-  // A delivered broadcast, or Meta showing a payment method after a stop, means billing is set up.
+  // A delivered broadcast, or a payment stop cleared after the check, means billing is set up.
   const billed = campaigns.some(c => c.counts.delivered + c.counts.read > 0 || c.billingCheckedAt);
-  const check = async () => {
+  // Ask Meta; or, when Meta won't say (`funded: null`), take the owner's confirmation.
+  const check = async (confirm = false) => {
     setBusy(true);
     setResult(null);
     try {
-      const r = await dashboard('campaign_billing_check', { campaignId: latest.id });
-      setResult({ ok: r.funded, text: s.t(r.funded ? 'feesFound' : 'feesNotFound') });
+      const r = await dashboard('campaign_billing_check', { campaignId: latest.id, ...(confirm ? { confirm } : {}) });
+      const kind = r.funded ? (confirm ? 'hidden' : 'found') : r.funded === null ? 'unknown' : 'none';
+      setResult({ kind, text: s.t(RESULT_TEXT[kind]) });
       if (r.funded) onChecked?.();
     } catch (e) {
-      setResult({ ok: false, text: s.reason(e.reason) });
+      setResult({ kind: 'error', text: s.reason(e.reason) });
     } finally {
       setBusy(false);
     }
   };
+  const cleared = result?.kind === 'found' || result?.kind === 'hidden';
   const pricing = (
     <a className="ld-link" href={META_PRICING_URL} target="_blank" rel="noopener noreferrer">
       {s.t('feesPricing')}
@@ -36,7 +40,7 @@ export function MetaBillingNotice({ s, campaigns, onChecked }) {
   );
   return (
     <>
-      {result?.ok && (
+      {cleared && (
         <p className="ld-help" role="status">
           {result.text}
         </p>
@@ -63,13 +67,21 @@ export function MetaBillingNotice({ s, campaigns, onChecked }) {
               {s.t('feesBilling')}
             </a>
             {stopped && (
-              <button type="button" className="ld-button" onClick={check} disabled={busy}>
+              <button type="button" className="ld-button" onClick={() => check()} disabled={busy}>
                 {busy ? s.t('loading') : s.t('feesCheck')}
               </button>
             )}
             {pricing}
           </div>
-          {stopped && result && !result.ok && <p className="ld-inline-error">{result.text}</p>}
+          {stopped && result?.kind === 'unknown' && (
+            <div className="ld-fees-links">
+              <p>{result.text}</p>
+              <button type="button" className="ld-button" onClick={() => check(true)} disabled={busy}>
+                {s.t('feesConfirm')}
+              </button>
+            </div>
+          )}
+          {stopped && ['none', 'error'].includes(result?.kind) && <p className="ld-inline-error">{result.text}</p>}
         </section>
       )}
     </>

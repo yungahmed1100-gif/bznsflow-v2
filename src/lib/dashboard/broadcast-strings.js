@@ -33,6 +33,10 @@ export const BROADCAST_STRINGS = {
       'Meta doesn’t show a payment method on your Messaging account yet. Add one in Meta Billing & payments, then check again.',
     feesFound:
       'Meta shows a payment method on your Messaging account. You can resend to the people the broadcast didn’t reach.',
+    feesUnknown:
+      'Meta didn’t let BznsFlow check the payment method on your Messaging account. If you’ve added a card in Meta Billing & payments, you can hide this alert.',
+    feesConfirm: 'I’ve added a payment method, hide this alert',
+    feesHidden: 'Alert hidden. If Meta stops a broadcast for payment again, it will come back.',
   },
   ar: {
     campReason_payment_method_required: 'توقفت: تحتاج Meta إلى وسيلة دفع صالحة في حساب المراسلة.',
@@ -64,6 +68,10 @@ export const BROADCAST_STRINGS = {
     feesNotFound:
       'لا تُظهر Meta وسيلة دفع في حساب المراسلة بعد. أضفها في «الفوترة والمدفوعات» في Meta، ثم تحقّق مجدداً.',
     feesFound: 'تُظهر Meta وسيلة دفع في حساب المراسلة. يمكنك إعادة الإرسال إلى من لم تصلهم الرسالة.',
+    feesUnknown:
+      'لم تسمح Meta بالتحقق من وسيلة الدفع في حساب المراسلة. إذا أضفت بطاقة في «الفوترة والمدفوعات» في Meta، يمكنك إخفاء هذا التنبيه.',
+    feesConfirm: 'أضفت وسيلة دفع، أخفِ هذا التنبيه',
+    feesHidden: 'أُخفي التنبيه. إذا أوقفت Meta رسالة جماعية بسبب الدفع مرة أخرى، سيظهر من جديد.',
   },
 };
 /** Refusals of the resend action, merged into the dashboard's reasons. */

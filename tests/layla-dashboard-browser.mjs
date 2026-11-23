@@ -337,6 +337,8 @@ function api(
         });
         return ok({ campaign: state.campaigns[0] });
       case 'campaign_billing_check': {
+        // 'unknown': Meta answers with an error, so it can't confirm either way until the owner does.
+        if (state.funded === 'unknown' && !body.confirm) return ok({ funded: null });
         if (!state.funded) return ok({ funded: false });
         const stopped = state.campaigns.find(c => c.id === body.campaignId);
         stopped.billingCheckedAt = now;
@@ -1610,6 +1612,55 @@ try {
     assert.deepEqual(await axe(page), [], `funded ${lang} ${width} axe`);
     count++;
     await page.screenshot({ path: `${OUT}/broadcast-payment-checked-${lang}-${width}.png`, fullPage: true });
+    await context.close();
+  }
+  // Meta won't tell BznsFlow about the payment method: the owner confirms they added one and hides the alert.
+  for (const [width, lang] of [
+    [1280, 'en'],
+    [375, 'ar'],
+  ]) {
+    const state = fixture();
+    state.funded = 'unknown';
+    state.campaigns = [paymentStopped()];
+    const { page, context } = await openPage(browser, {
+      width,
+      lang,
+      path: '/layla/dashboard?tab=customers&view=broadcast',
+      handler: api(state),
+    });
+    const ar = lang === 'ar';
+    const stopped = ar ? 'أوقفت Meta رسالتك الجماعية' : 'Meta stopped your broadcast';
+    const alert = page.getByRole('alert').filter({ hasText: stopped });
+    await alert
+      .getByRole('button', { name: ar ? 'تحقّق من وسيلة الدفع مجدداً' : 'Check payment method again' })
+      .click();
+    await alert.getByText(ar ? 'لم تسمح Meta بالتحقق من وسيلة الدفع' : 'Meta didn’t let BznsFlow check').waitFor();
+    count++;
+    assert.equal(await alert.isVisible(), true, 'the alert stays until the owner hides it');
+    count++;
+    assert.deepEqual(await axe(page), [], `unknown ${lang} ${width} axe`);
+    count++;
+    await page.screenshot({ path: `${OUT}/broadcast-payment-unknown-${lang}-${width}.png`, fullPage: true });
+    await alert
+      .getByRole('button', {
+        name: ar ? 'أضفت وسيلة دفع، أخفِ هذا التنبيه' : 'I’ve added a payment method, hide this alert',
+      })
+      .click();
+    await page
+      .getByRole('status')
+      .filter({ hasText: ar ? 'أُخفي التنبيه' : 'Alert hidden' })
+      .waitFor();
+    count++;
+    assert.equal(await page.getByRole('alert').filter({ hasText: stopped }).count(), 0, 'hidden by the owner');
+    count++;
+    assert.deepEqual(
+      state.bodies.filter(b => b.action === 'campaign_billing_check').map(b => b.confirm === true),
+      [false, true],
+      'one check, then one owner confirmation',
+    );
+    count++;
+    assert.equal(await noOverflow(page), true, `hidden ${lang} ${width} overflow`);
+    count++;
     await context.close();
   }
   {

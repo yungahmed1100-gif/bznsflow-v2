@@ -38,6 +38,8 @@ export const campaignTables = {
     cancelledAt: v.optional(v.number()),
     // When the owner pressed "check again" after a payment stop and Meta showed a payment method.
     billingCheckedAt: v.optional(v.number()),
+    // 'meta' when Meta showed a payment method; 'owner' when Meta wouldn't say and the owner confirmed.
+    billingCheckedBy: v.optional(v.string()),
     // Set on a broadcast the owner made by resending another one's failed recipients.
     resendOf: v.optional(v.id('blueCampaigns')),
   })

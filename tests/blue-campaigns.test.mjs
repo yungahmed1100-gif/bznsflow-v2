@@ -558,6 +558,7 @@ test('a payment stop is marked checked once Meta shows a payment method; nothing
   });
   assert.equal(checked.ok, true);
   assert.equal(checked.value.campaign.billingCheckedAt, h.m.now());
+  assert.equal(checked.value.campaign.billingCheckedBy, 'meta');
   // The record of why it stopped, and who can still be resent to, stay as they were.
   assert.deepEqual(
     [checked.value.campaign.status, checked.value.campaign.reason, checked.value.campaign.resendable],
@@ -568,6 +569,20 @@ test('a payment stop is marked checked once Meta shows a payment method; nothing
   assert.equal(
     (await h.campaigns('campaign_billing_checked', { sessionHash: intruder.sessionHash, campaignId })).reason,
     'campaign_not_found',
+  );
+});
+
+// When Meta won't say, the owner's own word that they added a card hides the alert, and is recorded as theirs.
+test('the owner can hide a payment alert themselves; it is recorded as their confirmation', async () => {
+  const { h, t, campaignId } = await sendFirst(2, 131042);
+  const hidden = await h.campaigns('campaign_billing_checked', {
+    sessionHash: t.sessionHash,
+    campaignId,
+    confirm: true,
+  });
+  assert.deepEqual(
+    [hidden.value.campaign.billingCheckedAt, hidden.value.campaign.billingCheckedBy],
+    [h.m.now(), 'owner'],
   );
 });
 

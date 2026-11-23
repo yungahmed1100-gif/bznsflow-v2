@@ -407,7 +407,7 @@ test('check again asks Meta for the payment method and clears the payment alert 
   const sessionHash = 'd'.repeat(64);
   const integration = { id: 'i1', phone: '1', waba: '2', path: 'new_number' };
   integration.credential = sealToken('synthetic-token-value', credentialContext(sessionHash, integration), apiEnv);
-  const run = async (funding, { detail = { id: 'c1', reason: 'payment_method_required' }, refuse } = {}) => {
+  const run = async (funding, { detail = { id: 'c1', reason: 'payment_method_required' }, refuse, body = {} } = {}) => {
     const calls = [],
       asked = [];
     const res = response();
@@ -427,7 +427,7 @@ test('check again asks Meta for the payment method and clears the payment alert 
         asked.push(args.integration.waba);
         return funding();
       },
-    })(request('POST', { action: 'campaign_billing_check', campaignId: 'c1' }), res);
+    })(request('POST', { action: 'campaign_billing_check', campaignId: 'c1', ...body }), res);
     return { res, ops: calls.map(c => c[0]), calls, asked };
   };
   const args = { sessionHash, actorAccountId: 'acct', campaignId: 'c1' };
@@ -445,11 +445,22 @@ test('check again asks Meta for the payment method and clears the payment alert 
   assert.equal(missing.res.body.funded, false);
   assert.deepEqual(missing.ops, ['campaign_detail'], 'nothing is cleared while Meta shows no payment method');
 
+  // A timeout or network failure: Meta never answered, so the owner is told to try again.
   const down = await run(async () => {
     throw new PilotError('meta_connection_unavailable', 502);
   });
   assert.equal(down.res.body.reason, 'meta_connection_unavailable');
   assert.deepEqual(down.ops, ['campaign_detail']);
+
+  // Meta answered but refused the field: it can't confirm either way, and nothing is cleared.
+  const refused = await run(async () => {
+    const error = new PilotError('meta_connection_unavailable', 502);
+    error.providerCode = 200;
+    throw error;
+  });
+  assert.equal(refused.res.statusCode, 200);
+  assert.equal(refused.res.body.funded, null);
+  assert.deepEqual(refused.ops, ['campaign_detail']);
 
   // Plan, role and ownership are settled in Convex before anyone's Meta account is read.
   const employee = await run(async () => '555', { refuse: 'manager_required' });
@@ -458,4 +469,13 @@ test('check again asks Meta for the payment method and clears the payment alert 
   const other = await run(async () => '555', { detail: { id: 'c1', reason: null } });
   assert.equal(other.res.body.reason, 'campaign_not_payment_stopped');
   assert.deepEqual(other.asked, []);
+
+  // The owner's own confirmation hides the alert without asking Meta.
+  const owner = await run(async () => null, { body: { confirm: true } });
+  assert.deepEqual(owner.asked, []);
+  assert.deepEqual(owner.calls, [
+    ['campaign_detail', args],
+    ['campaign_billing_checked', { ...args, confirm: true }],
+  ]);
+  assert.equal(owner.res.body.funded, true);
 });

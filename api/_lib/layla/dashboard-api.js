@@ -106,6 +106,22 @@ export function createDashboardApi({
     const token = openToken(row.integration.credential, credentialContext(sessionHash, row.integration), env);
     return { integration: row.integration, token, c: { ...GRAPH, secret: env.LAYLA_META_APP_SECRET } };
   }
+  /**
+   * true when Meta shows a payment method, false when it shows none, null when Meta answered with an
+   * error (it won't tell this connection). A timeout or network failure still throws, so the owner retries.
+   * @returns {Promise<boolean|null>}
+   */
+  async function fundingSourceOrUnknown(sessionHash) {
+    const { integration, token, c } = await graphContext(sessionHash);
+    try {
+      return !!(await fundingSource({ c, integration, token, fetcher }));
+    } catch (e) {
+      if (!Number.isSafeInteger(e?.providerCode)) throw e;
+      // Meta's numeric code only; never its message, the token or account ids.
+      console.warn(`[billing-check] Meta refused primary_funding_id: code ${e.providerCode}`);
+      return null;
+    }
+  }
   return async (req, res) => {
     try {
       if (!isSameSite(req, env, { write: req.method !== 'GET' })) throw new PilotError('origin', 403);
@@ -357,8 +373,11 @@ export function createDashboardApi({
         // Convex settles plan, role and ownership before anyone's Meta account is read.
         const { campaign } = await store('campaign_detail', args);
         if (campaign.reason !== 'payment_method_required') throw new PilotError('campaign_not_payment_stopped', 409);
-        const { integration, token, c } = await graphContext(sessionHash);
-        if (!(await fundingSource({ c, integration, token, fetcher }))) return reply({ funded: false });
+        // Meta wouldn't say, and the owner confirms they added a card: their word clears the alert.
+        if (body.confirm === true)
+          return reply({ funded: true, ...(await store('campaign_billing_checked', { ...args, confirm: true })) });
+        const funded = await fundingSourceOrUnknown(sessionHash);
+        if (!funded) return reply({ funded });
         return reply({ funded: true, ...(await store('campaign_billing_checked', args)) });
       }
       if (action === 'campaign_cancel')

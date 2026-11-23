@@ -105,6 +105,7 @@ async function publicCampaign(ctx, c, withRecipients = false) {
     completedAt: c.completedAt || null,
     cancelledAt: c.cancelledAt || null,
     billingCheckedAt: c.billingCheckedAt || null,
+    billingCheckedBy: c.billingCheckedBy || null,
     counts: await counts(ctx, c._id),
     resendOf: c.resendOf || null,
     // How many people did not get this broadcast and can still be sent it again.
@@ -382,12 +383,17 @@ export async function executeCampaigns(ctx, a, now = Date.now()) {
       await ctx.db.patch(r._id, { status: 'cancelled', updatedAt: now });
     return ok({ campaign: await publicCampaign(ctx, await ctx.db.get(c._id)) });
   }
-  // The API calls this only after Meta showed a payment method on the Messaging account.
+  // The API calls this after Meta showed a payment method, or with `confirm` when Meta wouldn't say
+  // and the owner confirmed they added one.
   if (a.operation === 'campaign_billing_checked') {
     const c = await owned(ctx, a.campaignId, accountId, 'blueCampaigns');
     if (!c) return fail('campaign_not_found');
     if (c.reason !== 'payment_method_required') return fail('campaign_not_payment_stopped');
-    await ctx.db.patch(c._id, { billingCheckedAt: now, updatedAt: now });
+    await ctx.db.patch(c._id, {
+      billingCheckedAt: now,
+      billingCheckedBy: a.confirm === true ? 'owner' : 'meta',
+      updatedAt: now,
+    });
     return ok({ campaign: await publicCampaign(ctx, await ctx.db.get(c._id)) });
   }
   return fail('invalid_action');
