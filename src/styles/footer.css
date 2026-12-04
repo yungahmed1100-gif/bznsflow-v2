@@ -52,7 +52,7 @@
 .social-link:hover {
   background: var(--whatsapp);
   border-color: var(--whatsapp);
-  color: var(--text-primary);
+  color: var(--ink-on-accent);
   transform: translateY(-2px);
 }
 
@@ -192,7 +192,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--text-primary);
+  color: var(--ink-on-accent);
   border: 1px solid var(--text-primary);
   box-shadow: calc(4px * var(--x-sign, 1)) 4px 0 var(--text-primary);
   transition:

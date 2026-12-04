@@ -246,7 +246,7 @@
 
 /* ---- One left edge for every section (2026-10-10 polish) ----
    Headings, lists and buttons share the container's start edge; the FAQ list used
-   to sit centred under a start-aligned heading. The hero pipeline meets the end edge. */
+   to sit centred under a start-aligned heading. */
 .faq-list {
   margin-inline: 0;
 }
@@ -255,36 +255,13 @@
     border-color var(--transition),
     box-shadow var(--transition);
 }
-@media (min-width: 1025px) {
-  .hero-visual {
-    justify-content: flex-end;
-  }
-}
 
 /* ---- Consistent widths and alignment once the hero stacks ---- */
 @media (max-width: 1024px) {
-  /* The caption is centred with the rest of the hero, so its side rule goes. */
-  .hero-caption {
-    border-inline-start: 0;
-    padding-inline-start: 0;
-    margin-inline: auto;
-  }
-  .hero-image-block {
-    width: 100%;
-  }
   .about-visual {
     width: 100%;
   }
 }
-@media (max-width: 640px) {
-  /* Label above value, so "Hands you" never wraps beside its value. */
-  .hero-spec-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .tier-status.is-available::before {
     animation: none;

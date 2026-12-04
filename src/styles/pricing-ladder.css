@@ -274,7 +274,7 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--text-primary);
+  color: var(--ink-on-accent);
   padding: 5px 12px;
   border: 1px solid var(--text-primary);
   background: var(--orange);
@@ -496,12 +496,7 @@
   content: '← مرّر للمقارنة';
 }
 
-/* Pipeline diagram never overflows a phone viewport */
 @media (max-width: 480px) {
-  .pipeline-node {
-    min-width: 0;
-    flex: 1 1 calc(50% - 8px);
-  }
   .btn {
     white-space: normal;
   }
@@ -513,18 +508,8 @@
   }
 }
 @media (max-width: 375px) {
-  .pipeline-diagram {
-    flex-direction: column;
-  }
-  .pipeline-node {
-    flex: 1 1 100%;
-    width: 100%;
-  }
   .container {
     padding: 0 14px;
-  }
-  .hero-content {
-    padding: 104px 14px 56px;
   }
   .section {
     padding: 52px 0;

@@ -28,16 +28,6 @@
   background-size: 160px 160px;
 }
 
-/* Layering only — keep the overlay layer ABSOLUTE (out of flow) so it does
-   not become a flex item and push the content sideways. */
-.hero .hero-content {
-  position: relative;
-  z-index: 3;
-}
-.hero .hero-overlay {
-  z-index: 2;
-}
-
 /* ---- Chip hover-pop (track verticals + industry chips) ---- */
 
 /* ---- Accent bar transition for track cards ----

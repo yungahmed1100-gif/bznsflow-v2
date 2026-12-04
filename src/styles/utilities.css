@@ -166,12 +166,6 @@ html {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  /* The pipeline never cycles under reduced motion (HeroSection), and nothing slides. */
-  .pipeline-node,
-  .pipeline-node-icon,
-  .pipeline-arrow-fill {
-    transition: none !important;
-  }
 }
 
 /* ============================================================

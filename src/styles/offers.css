@@ -119,10 +119,7 @@
     .btn,
     .section-label,
     .section-title,
-    .hero-headline,
-    .hero-spec dt,
     .meta-verified,
-    .client-tape-label,
     .footer-heading,
     .tier-stage-tag,
     .tier-status,
@@ -135,9 +132,6 @@
   text-transform: none;
 }
 /* Latin display tracking at the DESIGN values. */
-.hero-headline {
-  letter-spacing: -0.02em;
-}
 .section-title {
   letter-spacing: -0.015em;
 }

@@ -1,5 +1,5 @@
-// Browser checks for the public home page: the live hero pipeline, colour meanings,
-// accessibility and overflow, in English and Arabic.
+// Browser checks for the public home page: the Block Valley hero, the day/night theme
+// for the whole page, colour meanings, accessibility and overflow, in English and Arabic.
 // Usage: node tests/home-browser.mjs http://127.0.0.1:5199
 // All non-local requests are aborted; the API is never called.
 import { chromium } from 'playwright';
@@ -19,10 +19,20 @@ async function open(path, width, reducedMotion = 'no-preference') {
     new URL(route.request().url()).origin === new URL(base).origin ? route.continue() : route.abort(),
   );
   await page.goto(base + path);
-  await page.locator('.pipeline').waitFor();
+  await page.locator('.lp-hero-title').waitFor();
   return { page, context, errors };
 }
-const activeLabel = page => page.locator('.pipeline-step[data-state=active] .pipeline-node-label').textContent();
+const PAGE_GROUND = { dark: 'rgb(23, 22, 20)', light: 'rgb(246, 239, 223)' };
+// Reads after the next frames: the site's reduced-motion rule gives every element a 0.01ms
+// transition, so a read in the same frame as the change still sees the old colour.
+const pageGround = page =>
+  page.evaluate(
+    () =>
+      new Promise(done =>
+        requestAnimationFrame(() => requestAnimationFrame(() => done(getComputedStyle(document.body).backgroundColor))),
+      ),
+  );
+const themeSwitch = page => page.getByRole('switch');
 const serious = async page =>
   (await new AxeBuilder({ page }).analyze()).violations
     .filter(v => ['serious', 'critical'].includes(v.impact))
@@ -108,13 +118,12 @@ async function checkApexDisclosure(page, lang, width) {
 }
 
 try {
-  for (const [lang, path, first, record] of [
-    ['en', '/en', 'A customer asks', 'Need'],
-    ['ar', '/', 'العميل يسأل', 'الاحتياج'],
+  for (const [lang, path, headline, switchName] of [
+    ['en', '/en', 'Qualified inquiries.', 'Dark theme'],
+    ['ar', '/', 'استفسارات مؤهلة', 'الوضع الداكن'],
   ]) {
-    // The pipeline cycles on its own, one step every few seconds.
     const { page, context, errors } = await open(path, 1440);
-    assert.equal(await activeLabel(page), first);
+    assert.match(await page.locator('h1.lp-hero-title').textContent(), new RegExp(headline));
     count++;
     // Every "book the audit" link opens our own booking page, in the same tab (2026-10-24).
     const audit = lang === 'en' ? '/en/audit' : '/audit';
@@ -125,33 +134,28 @@ try {
     count++;
     assert.deepEqual([...new Set(booking.map(([href, target]) => `${href}|${target}`))], [`${audit}|null`]);
     count++;
-    await page.waitForFunction(
-      f => document.querySelector('.pipeline-step[data-state=active] .pipeline-node-label')?.textContent !== f,
-      first,
-      { timeout: 6000 },
-    );
+    // Dark is the default and covers the whole page; the switch turns all of it to paper,
+    // and the choice survives a reload (2026-12-04).
+    const toggle = themeSwitch(page);
+    assert.equal(await toggle.getAttribute('aria-label'), switchName);
     count++;
-    // Picking a step shows its example and stops the cycle.
-    await page.mouse.move(0, 0);
-    const fourth = page.locator('.pipeline-node').nth(3);
-    await fourth.click();
-    assert.equal(await fourth.getAttribute('aria-pressed'), 'true');
+    assert.equal(await toggle.getAttribute('aria-checked'), 'true', `${lang}: dark by default`);
     count++;
-    assert.equal(
-      await page.locator('.pipeline-record li').count(),
-      4,
-      `${lang}: the record example shows four details`,
-    );
+    assert.equal(await pageGround(page), PAGE_GROUND.dark, `${lang}: the whole page is dark`);
     count++;
-    assert.match(await page.locator('.pipeline-record').textContent(), new RegExp(record));
+    assert.deepEqual(await serious(page), [], `${lang} 1440 accessibility, dark`);
     count++;
-    await page.mouse.move(0, 0);
-    await page.waitForTimeout(3200);
-    assert.equal(
-      await page.locator('.pipeline-node').nth(3).getAttribute('aria-pressed'),
-      'true',
-      'a picked step stays',
-    );
+    await toggle.click();
+    await page.waitForFunction(() => !document.documentElement.classList.contains('is-theme-revealing'));
+    assert.equal(await toggle.getAttribute('aria-checked'), 'false');
+    count++;
+    assert.equal(await pageGround(page), PAGE_GROUND.light, `${lang}: the whole page turns light`);
+    count++;
+    await page.reload();
+    await page.locator('.lp-hero-title').waitFor();
+    assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'light', `${lang}: choice kept`);
+    count++;
+    assert.equal(await themeSwitch(page).getAttribute('aria-checked'), 'false');
     count++;
     // Each section underlines in its own colour, and plans show their status in colour.
     const markColour = id =>
@@ -235,20 +239,23 @@ try {
       `${lang}: local font is available`,
     );
     count++;
-    assert.deepEqual(await serious(page), [], `${lang} 1440 accessibility`);
+    assert.deepEqual(await serious(page), [], `${lang} 1440 accessibility, light`);
     count++;
     assert.deepEqual(errors, []);
     count++;
     await context.close();
 
-    // Reduced motion: nothing cycles; the visitor clicks through.
+    // Reduced motion: no WebGL valley, no entrance animation, and the theme changes at once.
     const still = await open(path, 375, 'reduce');
-    await still.page.waitForTimeout(3200);
-    assert.equal(await activeLabel(still.page), first, `${lang}: no cycle under reduced motion`);
+    await still.page.waitForTimeout(2500);
+    assert.equal(await still.page.locator('.lp-valley.is-ready').count(), 0, `${lang}: no valley under reduced motion`);
     count++;
-    await still.page.locator('.pipeline-node').nth(1).click();
-    assert.equal(await still.page.locator('.pipeline-bubble.is-out').count(), 1);
+    assert.equal(await still.page.locator('.lp-hero-title').evaluate(el => el.getAnimations().length), 0);
     count++;
+    await themeSwitch(still.page).click();
+    assert.equal(await pageGround(still.page), PAGE_GROUND.light, `${lang}: the theme changes at once`);
+    count++;
+    await themeSwitch(still.page).click();
     for (const width of [320, 375, 768, 1024, 1280]) {
       await still.page.setViewportSize({ width, height: 900 });
       assert.equal(
@@ -564,7 +571,7 @@ try {
     await context.close();
   }
   console.log(
-    `${count} home page checks passed (pipeline, pricing, Apex disclosure and holder, visitor checkout, EN/AR, 320–1440).`,
+    `${count} home page checks passed (hero, day/night theme, pricing, Apex disclosure and holder, visitor checkout, EN/AR, 320–1440).`,
   );
 } finally {
   await browser.close();

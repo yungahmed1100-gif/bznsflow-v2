@@ -591,9 +591,6 @@
   "src/components/sections/AboutSection.jsx": {
     "no-unused-vars": 1
   },
-  "src/components/sections/ClientTape.jsx": {
-    "no-unused-vars": 1
-  },
   "src/components/sections/FAQSection.jsx": {
     "no-unused-vars": 1
   },

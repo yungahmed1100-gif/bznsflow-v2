@@ -7,11 +7,10 @@
  * Directional variants are pure CSS via `data-reveal-dir`.
  */
 
+import { prefersReducedMotion } from './reduced-motion.js';
+
 const STAGGER_MS = 60;
 const VIEWPORT = { rootMargin: '0px 0px -10% 0px', threshold: 0.1 };
-
-const prefersReducedMotion = () =>
-  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function show(el) {
   el.classList.add('is-visible');

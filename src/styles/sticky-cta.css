@@ -34,7 +34,7 @@
 /* WhatsApp green is light: ink clears 7:1 on it where white sits under 2:1. */
 .sticky-mobile-btn--wa {
   background: var(--whatsapp);
-  color: var(--text-primary);
+  color: var(--ink-on-accent);
 }
 .sticky-mobile-btn--book {
   background: var(--text-primary);

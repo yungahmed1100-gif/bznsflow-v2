@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { getStrings } from '../i18n';
 import { initReveals } from '../lib/reveal';
+import { scrollToElement, setScrollLocked } from '../lib/scroll/smoothScroll';
+import { useLandingScroll, NAVBAR_HEIGHT } from '../hooks/useLandingScroll';
 import { trackEvent } from '../lib/analytics';
 import { useExitIntent } from '../hooks/useExitIntent';
 import { useAccount } from '../hooks/useAccount';
@@ -15,7 +17,6 @@ import { NavBar } from '../components/layout/NavBar';
 import { HeroSection } from '../components/sections/HeroSection';
 import { SolutionsSection } from '../components/sections/SolutionsSection';
 import { ChatWidget } from '../components/chat/ChatWidget';
-import { ClientTape } from '../components/sections/ClientTape';
 import { TiersSection } from '../components/sections/TiersSection';
 import { AboutSection } from '../components/sections/AboutSection';
 import { FAQSection } from '../components/sections/FAQSection';
@@ -23,6 +24,7 @@ import { Footer } from '../components/layout/Footer';
 import { StickyMobileCTA } from '../components/ui/StickyMobileCTA';
 import { PlaybookModal } from '../components/ui/PlaybookModal';
 import { auditPath } from '../lib/paths';
+import { ValleyProvider } from '../components/hero/BlockValley';
 
 // ─── Home page ───────────────────────────────────────────────────────────────
 // `lang` is the locale of THIS prerendered route ('ar' at /, 'en' at /en).
@@ -30,9 +32,7 @@ export default function Home({ lang: routeLang = 'ar' }) {
   const lang = routeLang;
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [activeLink, setActiveLink] = useState('');
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const { isScrolled, activeLink } = useLandingScroll();
   const [isChatOpen, setIsChatOpen] = useState(false);
 
   // The popup must never stack on top of another surface that already
@@ -49,28 +49,6 @@ export default function Home({ lang: routeLang = 'ar' }) {
   const jsonLd = buildSchemas(t, routeLang);
 
   // ── Effects (all browser-only work lives here — never runs during SSG) ──────
-
-  useEffect(() => {
-    const sections = Array.from(document.querySelectorAll('section[id]'));
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-      const scrollable = document.body.scrollHeight - window.innerHeight;
-      setScrollProgress(scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0);
-
-      const navbarHeight = 72;
-      let current = '';
-      sections.forEach(section => {
-        const top = section.offsetTop - navbarHeight - 80;
-        if (window.scrollY >= top && window.scrollY < top + section.offsetHeight) {
-          current = section.getAttribute('id');
-        }
-      });
-      setActiveLink(current);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   // Scroll reveals (single site-wide primitive). Re-runs on language switch.
   useEffect(() => initReveals(), [lang]);
@@ -93,30 +71,33 @@ export default function Home({ lang: routeLang = 'ar' }) {
   const closeMenu = () => {
     setIsMenuOpen(false);
     document.body.style.overflow = '';
+    setScrollLocked(false);
   };
   const openMenu = () => {
     setIsMenuOpen(true);
     document.body.style.overflow = 'hidden';
+    setScrollLocked(true);
   };
 
   const handleSmoothScroll = (e, targetId) => {
     e.preventDefault();
     const el = document.querySelector(targetId);
     if (!el) return;
-    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 72, behavior: 'smooth' });
+    scrollToElement(el, NAVBAR_HEIGHT);
     closeMenu();
   };
 
   // ── Render ─────────────────────────────────────────────────────────────────
   return (
-    <>
+    <ValleyProvider>
       <NavBar
         t={t}
         lang={lang}
         isScrolled={isScrolled}
+        onInk={!isScrolled}
+        showThemeToggle
         isMenuOpen={isMenuOpen}
         activeLink={activeLink}
-        scrollProgress={scrollProgress}
         LANGUAGES={LANGUAGES}
         account={account}
         onOpenMenu={openMenu}
@@ -125,28 +106,31 @@ export default function Home({ lang: routeLang = 'ar' }) {
         onSetLanguage={setLanguage}
       />
 
-      <main id="main-content">
+      <main id="main-content" className="lp-page">
         <HeroSection t={t} auditHref={auditPath(lang)} trackEvent={trackEvent} />
-        <ClientTape t={t} />
-        <TiersSection t={t} tiers={activeTiers} lang={lang} trackEvent={trackEvent} />
-        <AboutSection t={t} auditHref={auditPath(lang)} trackEvent={trackEvent} />
-        <FAQSection t={t} trackEvent={trackEvent} />
-        <SolutionsSection t={t} trackEvent={trackEvent} />
+        <div className="lp-sheets">
+          <TiersSection t={t} tiers={activeTiers} lang={lang} trackEvent={trackEvent} />
+          <AboutSection t={t} auditHref={auditPath(lang)} trackEvent={trackEvent} />
+          <FAQSection t={t} trackEvent={trackEvent} />
+          <SolutionsSection t={t} trackEvent={trackEvent} />
+        </div>
       </main>
 
-      <Footer
-        t={t}
-        lang={lang}
-        auditHref={auditPath(lang)}
-        WHATSAPP_URL={WHATSAPP_URL}
-        onSmoothScroll={handleSmoothScroll}
-      />
+      <div className="lp-page">
+        <Footer
+          t={t}
+          lang={lang}
+          auditHref={auditPath(lang)}
+          WHATSAPP_URL={WHATSAPP_URL}
+          onSmoothScroll={handleSmoothScroll}
+        />
+      </div>
 
       <StickyMobileCTA t={t} auditHref={auditPath(lang)} trackEvent={trackEvent} />
 
       <ChatWidget t={t} lang={lang} trackEvent={trackEvent} onOpenChange={setIsChatOpen} />
 
       <PlaybookModal t={t} lang={lang} open={playbook.armed} onClose={playbook.dismiss} trackEvent={trackEvent} />
-    </>
+    </ValleyProvider>
   );
 }

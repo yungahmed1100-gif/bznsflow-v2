@@ -23,7 +23,7 @@
 @import './styles/navbar.css';
 
 /* Hero section */
-@import './styles/hero.css';
+@import './styles/meta-verified.css';
 
 /* Problem/solution, benefits, service tiers */
 @import './styles/offer-sections.css';
@@ -61,9 +61,6 @@
 /* Playbook exit-intent capture (appended last — new classes only) */
 @import './styles/playbook.css';
 
-/* Client logo tape (appended last — new classes only) */
-@import './styles/client-tape.css';
-
 /* Plans without prices and approved client quotes (appended last; new classes only) */
 @import './styles/offers.css';
 
@@ -72,3 +69,10 @@
 
 /* Loading dots: shared by every dashboard screen, so they live here and never change a page chunk's stylesheet order */
 @import './styles/loading-dots.css';
+
+/* Landing — Block Valley (2026-12-04; appended last, lp- and tt- classes only).
+   Order matters: tokens, then the valley and hero, the switch, smoothness. */
+@import './styles/landing/tokens.css';
+@import './styles/landing/valley-hero.css';
+@import './styles/landing/theme-toggle.css';
+@import './styles/landing/smoothness.css';

@@ -1,0 +1,272 @@
+/* ============================================================
+   LANDING — the valley, the hero and the navbar over it
+   The fixed WebGL valley behind the page, the first viewport laid over it,
+   its buttons and entrance, and the glass that keeps type legible above it.
+ ============================================================ */
+
+/* ---- The valley ---- */
+.lp-valley {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: var(--valley-ground);
+  pointer-events: none;
+  transition: background-color 0.6s var(--ease-sheet);
+}
+.lp-valley-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  filter: blur(18px);
+  transform: scale(1.06);
+  transition:
+    opacity 1.2s var(--ease-sheet),
+    filter 1.8s var(--ease-sheet),
+    transform 2.4s var(--ease-sheet);
+}
+/* The valley pulls into focus as it arrives; filter ends at none, so no
+   full-screen filter layer stays behind. */
+.lp-valley.is-ready .lp-valley-canvas {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+
+/* Everything after the hero is a sheet laid over the valley. */
+.lp-page {
+  position: relative;
+  z-index: 1;
+}
+.lp-sheets {
+  position: relative;
+  background: var(--bg-primary);
+  border-radius: var(--sheet-radius) var(--sheet-radius) 0 0;
+  box-shadow: var(--sheet-shadow);
+}
+
+/* ---- Hero ---- */
+.lp-hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  padding-block: calc(var(--navbar-height) + 48px) clamp(88px, 12vh, 140px);
+  color: var(--on-valley);
+  transition: color 0.4s var(--ease-sheet);
+}
+.lp-hero-inner {
+  width: 100%;
+}
+.lp-hero-title {
+  max-width: 14ch;
+  margin: 0;
+  font-size: clamp(2.9rem, 1.6rem + 5.4vw, 6rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  color: var(--on-valley);
+}
+[dir='rtl'] .lp-hero-title {
+  max-width: 16ch;
+  line-height: 1.22;
+  letter-spacing: normal;
+}
+.lp-hero-title .mark {
+  color: var(--orange);
+  text-decoration: none;
+}
+.lp-hero-sub {
+  max-width: 52ch;
+  margin: 28px 0 0;
+  font-size: clamp(1.02rem, 0.95rem + 0.35vw, 1.2rem);
+  line-height: 1.7;
+  color: var(--on-valley-soft);
+}
+.lp-hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 36px;
+}
+.lp-hero-caption {
+  max-width: 60ch;
+  margin: 28px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--on-valley-rule);
+  font-size: 0.88rem;
+  color: var(--on-valley-soft);
+}
+.lp-hero .meta-verified {
+  color: var(--on-valley-soft);
+}
+.lp-hero .meta-verified-logo {
+  color: var(--on-valley);
+}
+
+/* ---- Buttons ---- */
+.lp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 26px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.98rem;
+  text-decoration: none;
+  transition:
+    transform var(--transition-press),
+    box-shadow var(--transition-press),
+    background-color var(--transition),
+    color var(--transition);
+}
+.lp-btn--paper {
+  background: var(--on-valley);
+  color: var(--valley-ground);
+  box-shadow: calc(4px * var(--x-sign)) 4px 0 var(--orange);
+}
+.lp-btn--paper:hover {
+  transform: translate(calc(-2px * var(--x-sign)), -2px);
+  box-shadow: calc(6px * var(--x-sign)) 6px 0 var(--orange);
+}
+.lp-btn--paper:active {
+  transform: translate(calc(4px * var(--x-sign)), 4px);
+  box-shadow: 0 0 0 var(--orange);
+}
+.lp-btn--line {
+  border: 1px solid var(--on-valley-soft);
+  color: var(--on-valley);
+  background: color-mix(in srgb, var(--valley-ground) 42%, transparent);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+.lp-btn--line:hover {
+  background: var(--on-valley);
+  color: var(--valley-ground);
+}
+.lp-btn:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 3px;
+}
+
+/* ---- Navbar over the valley ---- */
+.navbar.on-ink {
+  background: transparent;
+  border-bottom-color: transparent;
+}
+.navbar.on-ink .brand-name,
+.navbar.on-ink .nav-link,
+.navbar.on-ink .lang-toggle {
+  color: var(--on-valley);
+}
+.navbar.on-ink .brand-tagline {
+  color: var(--on-valley-soft);
+}
+.navbar.on-ink .nav-logo {
+  background: var(--paper-on-ink);
+  border-radius: var(--radius-sm);
+}
+.navbar.on-ink .hamburger span {
+  background: var(--on-valley);
+}
+
+/* ---- Hero entrance: copy pulls into focus ----
+   The headline stays fully opaque (it is the LCP element) and only sharpens. */
+.lp-hero-title {
+  animation: lp-focus-title 1.1s var(--ease-sheet) backwards;
+}
+.lp-hero-sub,
+.lp-hero-ctas,
+.lp-hero-caption,
+.lp-hero .meta-verified {
+  animation: lp-focus-in 0.9s var(--ease-sheet) backwards;
+}
+.lp-hero-sub {
+  animation-delay: 0.18s;
+}
+.lp-hero-ctas {
+  animation-delay: 0.3s;
+}
+.lp-hero-caption {
+  animation-delay: 0.42s;
+}
+.lp-hero .meta-verified {
+  animation-delay: 0.5s;
+}
+@keyframes lp-focus-title {
+  from {
+    filter: blur(16px);
+    transform: translateY(0.12em) scale(0.985);
+  }
+}
+@keyframes lp-focus-in {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(14px);
+  }
+}
+
+/* ---- Glass where type sits over the valley ---- */
+/* Over the hero: a frosted band that fades out downward, so links stay
+   legible above passing blocks without a visible bar. */
+body:has(.lp-hero) .navbar::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -28px;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-sheet);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  -webkit-mask-image: linear-gradient(#000 45%, transparent);
+  mask-image: linear-gradient(#000 45%, transparent);
+}
+.navbar.on-ink::before {
+  opacity: 1;
+}
+/* Scrolled on the landing page: paper glass over the sheets. */
+body:has(.lp-hero) .navbar.scrolled {
+  background: color-mix(in srgb, var(--bg-primary) 80%, transparent);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+@media (max-width: 768px) {
+  /* The valley owns the top of the phone screen; the copy sits below it. */
+  .lp-hero {
+    align-items: flex-start;
+    padding-top: max(42svh, 300px);
+    padding-bottom: 112px;
+  }
+  .lp-hero-title {
+    font-size: clamp(2.4rem, 1.4rem + 5vw, 3rem);
+  }
+  .lp-hero-sub {
+    margin-top: 20px;
+  }
+  .lp-hero-caption {
+    display: none;
+  }
+  .lp-hero-ctas .lp-btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-valley,
+  .lp-valley-canvas,
+  .lp-hero,
+  .lp-hero * {
+    transition: none !important;
+    animation: none !important;
+  }
+  .lp-valley-canvas {
+    filter: none;
+    transform: none;
+  }
+}

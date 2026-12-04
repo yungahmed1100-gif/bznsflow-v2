@@ -1,0 +1,166 @@
+/* ============================================================
+   LANDING — tokens and themes (Block Valley, 2026-12-04)
+   Depth, motion and glass tokens for the landing page, the colours that sit
+   on the valley in each theme, and the dark theme for the whole page.
+   Light is the paper Ledger; dark (the default) is set by <html data-theme>.
+ ============================================================ */
+
+:root {
+  --ink-ground: #1a1a1a;
+  --paper-on-ink: #f6efdf;
+  --paper-on-ink-soft: rgba(246, 239, 223, 0.72);
+  --rule-on-ink: rgba(246, 239, 223, 0.16);
+  /* Depth for sheets: a hard ink offset plus one soft ambient layer. */
+  --sheet-shadow: 0 -1px 0 var(--text-primary), 0 -24px 48px -24px rgba(0, 0, 0, 0.35);
+  --ease-sheet: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Springs sampled from real spring physics (stiffness/damping): knob 260/24
+     settles in 480ms with 3% overshoot; pop 200/16 in 690ms with 12%. */
+  --spring-knob: linear(
+    0,
+    0.021,
+    0.074,
+    0.15,
+    0.238,
+    0.332,
+    0.427,
+    0.518,
+    0.604,
+    0.681,
+    0.75,
+    0.81,
+    0.861,
+    0.903,
+    0.938,
+    0.966,
+    0.987,
+    1.003,
+    1.015,
+    1.022,
+    1.027,
+    1.03,
+    1.03,
+    1.029,
+    1.028,
+    1.025,
+    1.023,
+    1.02,
+    1.017,
+    1.014,
+    1.012,
+    1.009,
+    1.007,
+    1.006,
+    1.004,
+    1.003,
+    1
+  );
+  --spring-pop: linear(
+    0,
+    0.033,
+    0.118,
+    0.236,
+    0.371,
+    0.51,
+    0.643,
+    0.763,
+    0.867,
+    0.951,
+    1.017,
+    1.063,
+    1.094,
+    1.111,
+    1.116,
+    1.112,
+    1.103,
+    1.089,
+    1.074,
+    1.058,
+    1.042,
+    1.028,
+    1.016,
+    1.006,
+    0.998,
+    0.993,
+    0.989,
+    0.987,
+    0.987,
+    0.987,
+    0.988,
+    0.99,
+    0.991,
+    0.993,
+    0.995,
+    0.997,
+    1
+  );
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  /* Frosted glass, used only where type sits over moving blocks. */
+  --glass-blur: blur(14px) saturate(1.4);
+  --sheet-radius: 8px;
+
+  /* What sits on the valley. Dark (the default) is ink ground with paper type;
+     light is a paper ground with ink type. Set by <html data-theme>. */
+  --valley-ground: var(--ink-ground);
+  --on-valley: var(--paper-on-ink);
+  --on-valley-soft: var(--paper-on-ink-soft);
+  --on-valley-rule: var(--rule-on-ink);
+}
+:root[data-theme='light'] {
+  --valley-ground: #f6efdf;
+  --on-valley: var(--text-primary);
+  --on-valley-soft: rgba(26, 26, 26, 0.72);
+  --on-valley-rule: rgba(26, 26, 26, 0.16);
+}
+
+/* ---- Dark theme: the whole landing page at night ----
+   No attribute (the default) or data-theme="dark" turns the page's own tokens
+   to a warm ink; light keeps the paper Ledger. Scoped to pages that carry the
+   landing (body:has(.lp-page)) so the app and other pages are untouched.
+   Tints and shadows are redefined here because :root computed them from the
+   paper values, and custom properties inherit already resolved. */
+:root:not([data-theme='light']) body:has(.lp-page) {
+  color-scheme: dark;
+  --bg-primary: #171614;
+  --bg-secondary: #1f1d1a;
+  --bg-card: #242220;
+  --bg-card-hover: #2b2926;
+  --border: rgba(246, 239, 223, 0.09);
+  --border-hover: rgba(246, 239, 223, 0.18);
+  --text-primary: #f6efdf;
+  --text-secondary: #c8c1b2;
+  --text-muted: #aaa396;
+
+  --blue-tint: color-mix(in srgb, var(--accent-blue) 22%, #171614);
+  --green-tint: color-mix(in srgb, var(--green) 22%, #171614);
+  --yellow-tint: color-mix(in srgb, var(--yellow) 22%, #171614);
+  --orange-tint: color-mix(in srgb, var(--orange) 22%, #171614);
+  --coral-tint: color-mix(in srgb, var(--red) 22%, #171614);
+  --blue-ink: #a7c8e6;
+  --green-ink: #9ed3b6;
+  --yellow-ink: #f2cd8f;
+  --orange-ink: #f5b089;
+  --coral-ink: #eea0a5;
+
+  /* Hard offsets stay, cast in black: the light still rakes, just at night. */
+  --shadow-raised: calc(4px * var(--x-sign)) 4px 0 #000;
+  --shadow-lifted: calc(6px * var(--x-sign)) 6px 0 #000;
+  --shadow-overlay: calc(8px * var(--x-sign)) 8px 0 #000;
+  --sheet-shadow: 0 -1px 0 rgba(246, 239, 223, 0.12), 0 -24px 48px -24px rgba(0, 0, 0, 0.7);
+}
+
+/* Payment brand marks are drawn for paper: at night they sit on a paper chip,
+   with the paper ink tokens restored inside it. */
+:root:not([data-theme='light']) body:has(.lp-page) .paymob-badge {
+  --text-primary: #1a1a1a;
+  --text-secondary: #4b5563;
+  --text-muted: #565e6b;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--paper-on-ink);
+  color: var(--text-primary);
+}
+
+::selection {
+  background: var(--orange);
+  color: var(--ink-on-accent);
+}

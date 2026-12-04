@@ -14,24 +14,6 @@ export default {
   hero_sub:
     'Layla answers your WhatsApp and Instagram inquiries from the business facts you approve, asks your qualifying questions, and hands you the conversation and the customer record, ready for your next step.',
   hero_cta_primary: 'Get my free audit',
-  hero_pipeline_step1: 'A customer asks',
-  hero_pipeline_step1_sub: 'WhatsApp · Instagram',
-  hero_pipeline_step2: 'Layla answers',
-  hero_pipeline_step2_sub: 'From your approved facts',
-  hero_pipeline_step3: 'She qualifies',
-  hero_pipeline_step3_sub: 'Your questions, one at a time',
-  hero_pipeline_step4: 'You get the record',
-  hero_pipeline_step4_sub: 'Chat + customer details',
-  hero_pipeline_step5: 'You take the next step',
-  hero_pipeline_step5_sub: 'Or take over any time',
-  hero_demo_label: 'Example',
-  hero_demo_customer: 'Customer',
-  hero_demo_layla: 'Layla',
-  hero_demo_1: 'Do you have a 3-bedroom villa in Al Mouj?',
-  hero_demo_2: 'Yes, 3-bedroom villas in Al Mouj are on our list, and I can send you the details.',
-  hero_demo_3: 'Are you looking to buy or rent, and when would you like to move?',
-  hero_demo_4: 'Need: Buy · Area: Al Mouj · Bedrooms: 3 · Moving: This month',
-  hero_demo_5: 'Open the chat · Call back',
   stat_1: 'Answers from',
   stat_2: 'Asks',
   stat_3: 'Hands you',
@@ -269,7 +251,6 @@ export default {
   tier_pay_error: "We couldn't open the payment page. Please try again.",
   tier_pay_plan_active: 'Your account already has an active plan.',
   tier_pay_too_many: 'Too many payment attempts. Please try again in an hour.',
-  hero_pipeline_label: 'How Catalyst handles an inquiry',
   footer_privacy: 'Privacy Policy',
 
   // ── Social sign-in (api/auth-oauth.js → api/auth-callback.js) ──
@@ -291,4 +272,5 @@ export default {
   auth_err_email_unverified:
     "That provider hasn't verified this email address, so we can't sign you in with it. Please use your email instead.",
   auth_err_unavailable: 'Sign-in is temporarily unavailable. Please try again shortly.',
+  theme_dark_label: 'Dark theme',
 };

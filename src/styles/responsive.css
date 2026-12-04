@@ -2,24 +2,6 @@
    RESPONSIVE — TABLET (max 1024px)
  ============================================================ */
 @media (max-width: 1024px) {
-  .hero-layout {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    text-align: center;
-    gap: 40px;
-  }
-  .hero-text-block {
-    max-width: 620px;
-  }
-
-  .hero-subheadline {
-    margin: 0 auto 48px;
-  }
-
-  .hero-ctas {
-    justify-content: center;
-  }
-
   .pricing-grid {
     grid-template-columns: 1fr;
     max-width: 500px;
@@ -159,11 +141,6 @@
     min-height: 44px;
   }
 
-  /* Hero Mobile */
-  .hero-content {
-    padding: 120px 20px 80px;
-  }
-
   /* Allow button text to wrap on narrow screens */
   .btn {
     white-space: normal;
@@ -212,16 +189,6 @@
     text-align: center;
   }
 
-  /* Hero CTA Mobile */
-  .hero-ctas {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .hero-ctas .btn {
-    justify-content: center;
-  }
-
   /* WhatsApp Float Mobile */
   .whatsapp-float {
     bottom: 20px;
@@ -254,14 +221,6 @@
 @media (max-width: 480px) {
   .container {
     padding: 0 16px;
-  }
-
-  .hero-headline {
-    font-size: 2rem;
-  }
-
-  .hero-subheadline {
-    font-size: 0.95rem;
   }
 
   .benefit-card {

@@ -13,24 +13,6 @@ export default {
   hero_sub:
     'ليلى ترد على استفسارات واتساب وإنستغرام من معلومات نشاطك التي تعتمدها، وتسأل أسئلة التأهيل التي تحددها، ثم تسلّمك المحادثة وسجل العميل جاهزين لخطوتك التالية.',
   hero_cta_primary: 'احصل على التدقيق المجاني',
-  hero_pipeline_step1: 'العميل يسأل',
-  hero_pipeline_step1_sub: 'واتساب · إنستغرام',
-  hero_pipeline_step2: 'ليلى ترد',
-  hero_pipeline_step2_sub: 'من معلوماتك المعتمدة',
-  hero_pipeline_step3: 'تؤهّل العميل',
-  hero_pipeline_step3_sub: 'أسئلتك، سؤالاً في كل مرة',
-  hero_pipeline_step4: 'يصلك السجل',
-  hero_pipeline_step4_sub: 'المحادثة + بيانات العميل',
-  hero_pipeline_step5: 'تأخذ الخطوة التالية',
-  hero_pipeline_step5_sub: 'أو تستلم المحادثة متى شئت',
-  hero_demo_label: 'مثال',
-  hero_demo_customer: 'العميل',
-  hero_demo_layla: 'ليلى',
-  hero_demo_1: 'عندكم فيلا ٣ غرف في الموج؟',
-  hero_demo_2: 'نعم، فلل ٣ غرف في الموج ضمن قائمتنا، وأقدر أرسل لك التفاصيل.',
-  hero_demo_3: 'تبحث عن شراء أم إيجار، ومتى تحب تنتقل؟',
-  hero_demo_4: 'الاحتياج: شراء · المنطقة: الموج · الغرف: ٣ · الانتقال: هذا الشهر',
-  hero_demo_5: 'افتح المحادثة · اتصل به',
   stat_1: 'تجيب من',
   stat_2: 'تسأل',
   stat_3: 'تسلّمك',
@@ -264,7 +246,6 @@ export default {
   tier_pay_error: 'تعذّر فتح صفحة الدفع. يرجى المحاولة مرة أخرى.',
   tier_pay_plan_active: 'لحسابك خطة مفعّلة بالفعل.',
   tier_pay_too_many: 'محاولات دفع كثيرة. يرجى المحاولة بعد ساعة.',
-  hero_pipeline_label: 'كيف يتعامل كاتاليست مع الاستفسار',
   footer_privacy: 'سياسة الخصوصية',
 
   // ── تسجيل الدخول عبر المزوّدين (api/auth-oauth.js ← api/auth-callback.js) ──
@@ -286,4 +267,5 @@ export default {
   auth_err_email_unverified:
     'لم يتحقّق المزوّد من هذا البريد الإلكتروني، لذا لا يمكننا تسجيل دخولك به. يرجى استخدام بريدك الإلكتروني.',
   auth_err_unavailable: 'تسجيل الدخول غير متاح مؤقتاً. يرجى المحاولة بعد قليل.',
+  theme_dark_label: 'الوضع الداكن',
 };

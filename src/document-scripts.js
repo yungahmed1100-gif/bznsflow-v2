@@ -1,5 +1,10 @@
 export const documentScripts = [
   `
+    // The landing theme, before first paint: no attribute means dark (the default).
+    try {
+      var bfTheme = localStorage.getItem('bf-theme');
+      if (bfTheme === 'light' || bfTheme === 'dark') document.documentElement.setAttribute('data-theme', bfTheme);
+    } catch (themeError) {}
     if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.documentElement.classList.add('js-reveal');
       setTimeout(function () { document.documentElement.classList.add('reveal-failsafe'); }, 4000);

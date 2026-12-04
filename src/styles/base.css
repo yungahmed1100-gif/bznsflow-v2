@@ -31,6 +31,10 @@
   --text-primary: #1a1a1a;
   --text-secondary: #4b5563;
   --text-muted: #565e6b;
+  /* Text on an accent fill (a WhatsApp or orange button, a badge). Ink in every
+     theme: the landing's dark theme turns --text-primary to paper, which fails
+     on an accent. Guarded by tests/ink-on-accent.test.mjs. */
+  --ink-on-accent: #1a1a1a;
 
   /* ---- ANNOTATION ----
      These mark the page; they never build it. No accent is a section

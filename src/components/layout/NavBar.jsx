@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import logoImg from '../../assets/logo_bznsflow.png';
 import { Icon } from '../ui/Icon';
+import { ThemeToggle } from '../ui/ThemeToggle';
 import { dashboardPath, homePath, localePath, signInPath } from '../../lib/paths';
 import { isPlainClick } from '../../lib/plain-click';
 
@@ -22,9 +23,10 @@ export function NavBar({
   t,
   lang,
   isScrolled,
+  onInk = false,
+  showThemeToggle = false,
   isMenuOpen,
   activeLink,
-  scrollProgress,
   LANGUAGES,
   account,
   onOpenMenu,
@@ -102,9 +104,10 @@ export function NavBar({
       <a href="#main-content" className="skip-to-content">
         {t.skip_to_content || 'Skip to main content'}
       </a>
-      <div className="scroll-progress" style={{ '--scroll-progress': scrollProgress / 100 }} aria-hidden="true" />
+      {/* Home writes --scroll-progress (0..1) straight onto this element. */}
+      <div className="scroll-progress" aria-hidden="true" />
 
-      <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`} id="navbar">
+      <nav className={`navbar ${isScrolled ? 'scrolled' : ''}${onInk && !isMenuOpen ? ' on-ink' : ''}`} id="navbar">
         <div className="nav-container">
           <a href="#hero" className="nav-brand" onClick={e => onSmoothScroll(e, '#hero')}>
             <img src={logoImg} alt="BznsFlow" className="nav-logo" width="120" height="120" />
@@ -113,6 +116,8 @@ export function NavBar({
               <span className="brand-tagline">{t.nav_tagline}</span>
             </div>
           </a>
+
+          {showThemeToggle && <ThemeToggle label={t.theme_dark_label} />}
 
           <button
             className={`hamburger ${isMenuOpen ? 'active' : ''}`}

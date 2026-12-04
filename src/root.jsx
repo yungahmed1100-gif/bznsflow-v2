@@ -10,7 +10,7 @@ export function Layout({ children }) {
   const { pathname } = useLocation();
   const seo = routeSeo(pathname);
   return (
-    <html lang={seo.lang} dir={seo.lang === 'ar' ? 'rtl' : 'ltr'}>
+    <html lang={seo.lang} dir={seo.lang === 'ar' ? 'rtl' : 'ltr'} suppressHydrationWarning>
       <head>
         <meta charSet="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
