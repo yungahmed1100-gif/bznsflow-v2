@@ -1,5 +1,5 @@
 // /api/lead?op=audit — the public free-audit booking (config/audit.js, convex/auditState.js).
-// GET lists open times; POST books one and emails Ahmed. No session and no CSRF: like the lead form it
+// GET lists open times; POST books one, emails Ahmed and (when switched on) alerts him on WhatsApp. No session and no CSRF: like the lead form it
 // grants nothing, so the origin check, a honeypot and per-IP metering bound abuse.
 import { auditStore } from './convex.js';
 import { checkRate } from './db.js';
@@ -7,6 +7,7 @@ import { clientIp, isAllowedOrigin } from './guard.js';
 import { readBody, send } from './http.js';
 import { sendEmail } from './resend.js';
 import { auditEmail } from './audit-email.js';
+import { sendAuditWhatsApp } from './audit-whatsapp.js';
 
 const BOOKINGS_PER_MIN = 5;
 const buckets = (ip, now) => ({
@@ -20,6 +21,7 @@ export function createAuditApi({
   store = auditStore({ env, fetcher }),
   rate = checkRate,
   email = sendEmail,
+  whatsapp = sendAuditWhatsApp,
   now = Date.now,
 } = {}) {
   return async function auditApi(req, res) {
@@ -57,20 +59,29 @@ export function createAuditApi({
           lang: body.lang === 'ar' ? 'ar' : 'en',
         },
       });
-      // The booking stands even if the email fails: it is in Ahmed's Audits tab either way.
-      let emailed = true;
-      try {
-        await email({
+      // The booking stands even if the email or the WhatsApp alert fails: it is in Ahmed's Audits tab
+      // either way. Both run at once, so the alert adds no wait for the visitor.
+      const [mailed, alerted] = await Promise.allSettled([
+        email({
           env,
           fetcher,
           idempotencyKey: `audit-${booking.id}`,
           failure: 'audit_email_failed',
           message: auditEmail(booking, at),
-        });
-      } catch (error) {
-        emailed = false;
-        console.error('[audit] booking saved but email failed:', error.code || error.message);
-      }
+        }),
+        whatsapp({ env, fetcher, booking }),
+      ]);
+      const emailed = mailed.status === 'fulfilled';
+      if (!emailed)
+        console.error('[audit] booking saved but email failed:', mailed.reason?.code || mailed.reason?.message);
+      if (alerted.status === 'rejected')
+        console.error(
+          '[audit] booking saved but WhatsApp alert failed:',
+          alerted.reason?.code || alerted.reason?.message,
+          alerted.reason?.metaCode || '',
+        );
+      else if (alerted.value?.sent === false && alerted.value.reason !== 'disabled')
+        console.error('[audit] WhatsApp alert not sent:', alerted.value.reason);
       return send(res, 200, { ok: true, booking: { startAt: booking.startAt }, emailed });
     } catch (error) {
       const reason = /^[a-z_]{1,60}$/.test(error?.code || '') ? error.code : 'audit_unavailable';
