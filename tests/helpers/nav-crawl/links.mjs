@@ -10,6 +10,7 @@ export const EXTERNAL_HOSTS = {
   'wa.me': 'WhatsApp chat with BznsFlow support',
   'business.facebook.com': 'Meta Business settings the owner is sent to',
   'developers.facebook.com': 'Meta platform terms and docs',
+  'faq.whatsapp.com': 'WhatsApp help (click-to-chat link format, cited by /whatsapp-link-generator)',
   'www.instagram.com': 'BznsFlow on Instagram',
   'www.linkedin.com': 'BznsFlow on LinkedIn',
   'support.claude.com': 'Claude connector help',

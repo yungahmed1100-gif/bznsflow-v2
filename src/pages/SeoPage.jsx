@@ -131,9 +131,10 @@ function CtaRow({ lang, source }) {
 
 /**
  * @param {{ lang?: 'ar'|'en', page: object, parent?: { path: string, ar: { crumb: string }, en: { crumb: string } },
- *           childPages?: object[] }} props
+ *           childPages?: object[], children?: import('react').ReactNode }} props
+ * `children` renders an interactive tool under the answer (e.g. /whatsapp-link-generator).
  */
-export default function SeoPage({ lang = 'ar', page, parent, childPages = [] }) {
+export default function SeoPage({ lang = 'ar', page, parent, childPages = [], children }) {
   const doc = page[lang];
   const ui = SEO_UI[lang];
   const source = page.path.slice(1).replace(/\//g, '-');
@@ -215,6 +216,8 @@ export default function SeoPage({ lang = 'ar', page, parent, childPages = [] }) 
             </div>
             <CtaRow lang={lang} source={source} />
           </header>
+
+          {children}
 
           {doc.facts && (
             <ul className="sp-facts" aria-label={ui.keyFacts}>

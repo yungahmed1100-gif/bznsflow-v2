@@ -26,6 +26,13 @@ export const PREVIEW_PACKS = [
 /** The sector pages under /industries; tests/seo-pages.test.mjs checks it against src/content/seo-pages/industries.js. */
 export const INDUSTRY_PAGES = ['real-estate', 'retail', 'automotive', 'air-conditioning', 'fitness'];
 
+/** The guides under /guides; tests/seo-pages.test.mjs checks it against src/content/seo-pages/guides.js. */
+export const GUIDE_PAGES = [
+  'whatsapp-business-verification',
+  'whatsapp-message-templates',
+  'whatsapp-greeting-away-messages',
+];
+
 /**
  * @typedef {{ changefreq: string, priority: number, lastmod: string }} Seo
  * @typedef {{ path: string, module: string, englishModule?: string, seo?: Seo,
@@ -88,6 +95,19 @@ export const PAGES = [
   },
   { path: '/customers', module: 'customers', seo: { changefreq: 'monthly', priority: 0.7, lastmod: '2026-12-05' } },
   { path: '/about', module: 'about', seo: { changefreq: 'yearly', priority: 0.6, lastmod: '2026-12-05' } },
+  // Discoverability (2026-12-06): a free tool and WhatsApp guides, the page types every competitor ranks with.
+  {
+    path: '/whatsapp-link-generator',
+    module: 'whatsapp-link-generator',
+    seo: { changefreq: 'monthly', priority: 0.8, lastmod: '2026-12-06' },
+  },
+  { path: '/guides', module: 'guides', seo: { changefreq: 'weekly', priority: 0.7, lastmod: '2026-12-06' } },
+  {
+    path: '/guides/:guide',
+    module: 'guides-guide',
+    params: { guide: GUIDE_PAGES },
+    seo: { changefreq: 'monthly', priority: 0.7, lastmod: '2026-12-06' },
+  },
 
   // Not in the sitemap: accounts, setup and administration.
   { path: '/mcp', module: 'mcp' },

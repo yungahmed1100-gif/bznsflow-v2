@@ -6,10 +6,11 @@ import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { SEO_CONTENT_PAGES } from '../src/content/seo-pages/index.js';
 import { SECTORS } from '../src/content/seo-pages/industries.js';
+import { GUIDE_SLUGS } from '../src/content/seo-pages/guides.js';
 import { SEO_NAV, SEO_FOOTER, SEO_UI } from '../src/content/seo-pages/chrome.js';
 import { PRICES, TESTIMONIALS, TESTIMONIAL_ORDER } from '../src/content/seo-pages/shared.js';
 import { SEO_META } from '../src/content/seo-meta.generated.js';
-import { INDUSTRY_PAGES, SEO_PAGES } from '../src/lib/route-table.js';
+import { GUIDE_PAGES, INDUSTRY_PAGES, SEO_PAGES } from '../src/lib/route-table.js';
 import { routeSeo } from '../src/lib/route-seo.js';
 import { seoPageSchemas } from '../src/lib/seo-page-schema.js';
 import { BILLING_PLANS } from '../config/billing-plans.js';
@@ -36,6 +37,7 @@ function claimText(page, lang) {
 test('every content page is in the route table, and the sector list agrees', () => {
   for (const page of pages) assert.ok(sitemapPaths.has(page.path), `${page.path} is not in the sitemap`);
   assert.deepEqual(INDUSTRY_PAGES, SECTORS);
+  assert.deepEqual(GUIDE_PAGES, GUIDE_SLUGS);
 });
 
 test('every page has complete copy in both languages', () => {

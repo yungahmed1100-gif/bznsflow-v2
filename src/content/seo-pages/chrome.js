@@ -10,6 +10,7 @@ export const SEO_NAV = [
   { path: '/whatsapp-ai-assistant', ar: 'ليلى على واتساب', en: 'WhatsApp assistant' },
   { path: '/industries', ar: 'القطاعات', en: 'Industries' },
   { path: '/customers', ar: 'عملاؤنا', en: 'Customers' },
+  { path: '/guides', ar: 'أدلة', en: 'Guides' },
 ];
 
 /** The footer, grouped. */
@@ -22,7 +23,7 @@ export const SEO_FOOTER = [
   {
     ar: 'تعلّم',
     en: 'Learn',
-    paths: ['/whatsapp-business-api', '/compare', '/customers', '/playbook'],
+    paths: ['/guides', '/whatsapp-link-generator', '/whatsapp-business-api', '/compare', '/customers', '/playbook'],
   },
   {
     ar: 'الشركة',
@@ -53,6 +54,11 @@ const PAGE_NAMES = [
   ['/industries/fitness', 'الصالات الرياضية', 'Gyms & fitness'],
   ['/customers', 'عملاؤنا', 'Customers'],
   ['/about', 'عن BznsFlow', 'About BznsFlow'],
+  ['/whatsapp-link-generator', 'إنشاء رابط واتساب مجاناً', 'Free WhatsApp link generator'],
+  ['/guides', 'أدلة واتساب للأعمال', 'WhatsApp Business guides'],
+  ['/guides/whatsapp-business-verification', 'توثيق واتساب للأعمال', 'WhatsApp business verification'],
+  ['/guides/whatsapp-message-templates', 'قوالب رسائل واتساب', 'WhatsApp message templates'],
+  ['/guides/whatsapp-greeting-away-messages', 'رسالة الترحيب والغياب', 'Greeting and away messages'],
   ['/contact', 'التواصل', 'Contact'],
   ['/services', 'نطاق الخدمات', 'Service scope'],
   ['/support', 'المساعدة والدعم', 'Help & support'],

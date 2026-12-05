@@ -134,6 +134,22 @@ export function seoPageSchemas(page, lang, trail) {
       image: `${SITE}/og-image.jpg`,
     });
 
+  if (page.schema === 'tool')
+    blocks.push({
+      '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      '@id': `${url}#app`,
+      name: doc.h1,
+      description: doc.description,
+      url,
+      inLanguage: lang,
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Any (web browser)',
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'OMR' },
+      provider: ORG,
+    });
+
   const faq = faqSchema(doc.faq, lang);
   return faq ? [...blocks, faq] : blocks;
 }

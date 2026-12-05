@@ -206,5 +206,55 @@ export const SEO_META = {
       "title": "About BznsFlow: AI for WhatsApp & Instagram in Oman, GCC",
       "description": "BznsFlow builds and runs AI and automation for small and medium businesses in Oman and the GCC. A Meta Verified Tech Provider. Meet the team and services."
     }
+  },
+  "/whatsapp-link-generator": {
+    "ar": {
+      "title": "إنشاء رابط واتساب مباشر مع رسالة ورمز QR مجاناً | BznsFlow",
+      "description": "أداة مجانية لإنشاء رابط واتساب مباشر wa.me لرقمك مع رسالة جاهزة، ورمز QR للطباعة، وكود زر لموقعك. تعمل في متصفحك ولا نحفظ رقمك."
+    },
+    "en": {
+      "title": "Free WhatsApp link generator with message and QR code",
+      "description": "Create a free wa.me WhatsApp link for your number with a pre-filled message, a printable QR code and a website button. Runs in your browser; nothing is stored."
+    }
+  },
+  "/guides": {
+    "ar": {
+      "title": "أدلة واتساب للأعمال بالعربي: التوثيق والقوالب والردود | BznsFlow",
+      "description": "أدلة عملية بالعربي لأصحاب الأنشطة في عُمان والخليج: توثيق واتساب للأعمال، وقوالب الرسائل وموافقة Meta، ورسائل الترحيب والغياب."
+    },
+    "en": {
+      "title": "WhatsApp Business guides: verification, templates, replies",
+      "description": "Practical WhatsApp Business guides for business owners in Oman and the GCC: verification, message templates and Meta approval, greeting and away messages."
+    }
+  },
+  "/guides/whatsapp-business-verification": {
+    "ar": {
+      "title": "توثيق واتساب للأعمال: كيف تحصل على العلامة الزرقاء؟ | BznsFlow",
+      "description": "كيف تحصل على علامة التوثيق في واتساب للأعمال (العلامة الخضراء سابقاً): الشروط من Meta، وخطوات الطلب، والفرق بين التطبيق ومنصة واتساب للأعمال."
+    },
+    "en": {
+      "title": "WhatsApp green tick in 2026: how to get the verified badge",
+      "description": "How to get the WhatsApp verified badge (formerly the green tick): Meta’s eligibility rules, how to request it, and how the app differs from the platform."
+    }
+  },
+  "/guides/whatsapp-message-templates": {
+    "ar": {
+      "title": "قوالب رسائل واتساب للأعمال: الأنواع والموافقة وأمثلة | BznsFlow",
+      "description": "دليل قوالب رسائل واتساب: متى تحتاجها، والفرق بين التسويقية والخدمية وقوالب التحقق، وكيف تراجعها Meta، وأشهر أسباب الرفض، مع أمثلة عربية."
+    },
+    "en": {
+      "title": "WhatsApp message templates: categories, approval, examples",
+      "description": "A guide to WhatsApp message templates: when you need one, marketing vs utility vs authentication, how Meta reviews them, common rejections and examples."
+    }
+  },
+  "/guides/whatsapp-greeting-away-messages": {
+    "ar": {
+      "title": "رسالة الترحيب والغياب في واتساب للأعمال مع أمثلة | BznsFlow",
+      "description": "كيف تفعّل رسالة الترحيب ورسالة الغياب والردود السريعة في تطبيق واتساب للأعمال، مع أمثلة عربية جاهزة، ومتى تحتاج مساعداً ذكياً بدلاً منها."
+    },
+    "en": {
+      "title": "WhatsApp Business greeting and away messages: steps, examples",
+      "description": "How to turn on greeting messages, away messages and quick replies in the WhatsApp Business app, with ready examples, and when you need an AI assistant instead."
+    }
   }
 };

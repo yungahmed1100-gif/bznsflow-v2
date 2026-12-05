@@ -9,7 +9,13 @@ export default {
   path: '/whatsapp-business-api',
   updatedIso: '2026-12-05',
   schema: 'article',
-  related: ['/whatsapp-ai-assistant', '/pricing', '/compare', '/about'],
+  related: [
+    '/whatsapp-ai-assistant',
+    '/pricing',
+    '/guides/whatsapp-message-templates',
+    '/guides/whatsapp-business-verification',
+    '/compare',
+  ],
   ar: {
     crumb: 'ما هو واتساب API؟',
     seoTitle: 'ما هو واتساب API للأعمال؟ الفرق والسعر والربط | BznsFlow',

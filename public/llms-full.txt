@@ -645,6 +645,281 @@ We serve businesses in Oman and the GCC, in Arabic and English.
 
 ---
 
+## Free WhatsApp link generator, with a message and QR code
+
+URL: https://www.bznsflowai.com/en/whatsapp-link-generator · Updated 6 December 2026
+
+Type your number and an optional message to get a wa.me click-to-chat link that opens a WhatsApp chat with you in one tap, without the customer saving your number. You also get a printable QR code and a button you can paste into your website. The tool is free and runs in your browser; we do not store the number or the message.
+
+- The link format comes from WhatsApp itself: wa.me followed by the full international number
+- Write the number without +, 00 or spaces. An Omani example: 96891234567
+- The pre-filled message appears in the customer’s text box; they send it
+- The link works with WhatsApp and WhatsApp Business
+
+### How do I write the number in a WhatsApp link?
+
+WhatsApp asks for the full number in international format: the country code, then the number, digits only. Remove the +, the leading 00, spaces, dashes and brackets, and drop the trunk 0 in front of a local number if it has one.
+
+In Oman the country code is 968 and local numbers have eight digits, so a link looks like wa.me/96891234567. The tool above does this for you when you choose the country and type your number.
+
+[WhatsApp’s official click-to-chat help](https://faq.whatsapp.com/5913398998672934/)
+
+### Where should I use a WhatsApp link?
+
+| Where | How to use it |
+| --- | --- |
+| Instagram profile | Put the link in your profile’s website field or a story link |
+| Google Business Profile | Add it as your website or booking link |
+| Ads and posts | Use it as the ad’s destination or put it in the caption |
+| Print and your shop | Print the QR code on receipts, signs or business cards |
+| Your website | Paste the button code into any page |
+
+Write a different pre-filled message for each place, such as "I came from your Instagram ad", so the first message tells you where the customer found you.
+
+### What happens when the messages start arriving?
+
+A link makes it easy for customers to message you, but it does not reply for you. As inquiries grow, the same questions repeat: price, location, timings. That is why we built Layla. She replies on WhatsApp and Instagram from the facts you approve, asks the qualifying questions you set, and hands you the chat with the customer’s details.
+
+[How Layla answers on WhatsApp](https://www.bznsflowai.com/en/whatsapp-ai-assistant) · [Free greeting and away messages in the app](https://www.bznsflowai.com/en/guides/whatsapp-greeting-away-messages)
+
+### Frequently asked questions
+
+**Is the WhatsApp link generator free?**
+Yes, completely free, with no sign-up. The link, QR code and button code are yours to use as you like.
+
+**Does a WhatsApp link expire?**
+The link has no expiry date. It works as long as the number is active on WhatsApp.
+
+**Do you store my number or message?**
+No. The link is made in your browser, and neither the number nor the message is sent to BznsFlow.
+
+**Does the link work with WhatsApp Business?**
+Yes. The wa.me format works with any number active on WhatsApp, whether in WhatsApp, the WhatsApp Business app or the WhatsApp Business Platform.
+
+---
+
+## WhatsApp Business guides
+
+URL: https://www.bznsflowai.com/en/guides · Updated 6 December 2026
+
+Short guides that answer the questions business owners in Oman and the GCC ask about WhatsApp Business. Each one opens with the answer, is based on Meta’s and WhatsApp’s official documentation, and shows when it was last updated.
+
+### Where should I start?
+
+If you use the WhatsApp Business app today, start with greeting and away messages and a direct WhatsApp link. If you are thinking about connecting your number to a system or an AI assistant, read the WhatsApp API explainer and then the templates guide.
+
+[Create a WhatsApp link and QR code](https://www.bznsflowai.com/en/whatsapp-link-generator) · [What is the WhatsApp Business API?](https://www.bznsflowai.com/en/whatsapp-business-api)
+
+### Frequently asked questions
+
+**Who writes these guides?**
+The BznsFlow team, a Meta Verified Tech Provider in Oman. We check every fact against Meta’s and WhatsApp’s official documentation and show the review date.
+
+---
+
+## WhatsApp business verification: how to get the verified badge
+
+URL: https://www.bznsflowai.com/en/guides/whatsapp-business-verification · Updated 6 December 2026
+
+The verification badge once known as the green tick now shows as a blue checkmark beside a business’s name. For numbers on the WhatsApp Business Platform (the API) it is called an Official Business Account, and Meta grants it after a request and review if conditions are met, including business verification and two-step verification. WhatsApp Business app numbers cannot get this status; they have a separate route, the paid Meta Verified subscription, where it is available.
+
+- The badge appears beside the business name in chats and contacts
+- You request it in WhatsApp Manager or through the API
+- The number must have been on the platform for at least 30 days
+- After a rejection you can reapply in 30 days
+- Meta does not grant it to WhatsApp Business app numbers or test numbers
+
+### What are Meta’s requirements for the verified badge?
+
+According to Meta’s documentation, all of these must be true before you request it:
+
+1. The business complies with the WhatsApp Business Messaging Policy.
+2. The number has been registered on the WhatsApp Business Platform for at least 30 days.
+3. The business portfolio that owns the number is verified through Business Verification.
+4. Two-step verification is enabled on the number.
+5. The number’s display name has been approved.
+
+Meeting the requirements does not mean approval: Meta decides after its review. If you meet them but see no option to apply, Meta suggests contacting your solution provider or Meta Support.
+
+[Meta’s documentation on Official Business Accounts](https://developers.facebook.com/documentation/business-messaging/whatsapp/official-business-accounts)
+
+### How do I request verification in WhatsApp Manager?
+
+1. Open WhatsApp Manager, go to Overview and choose your business number.
+2. Turn on two-step verification if it is not on already.
+3. Under Phone numbers, then Profile, then Official business account, click Submit Request.
+4. Wait for Meta’s notification. If it is rejected, you can apply again after 30 days.
+
+While you wait, your business profile is still yours to edit at any time: picture, description, email and website.
+
+### Does my number appear in WhatsApp search without verification?
+
+Meta says a number that is not an Official Business Account does not appear in WhatsApp search results, except for people who have saved it in their contacts. Meta recommends applying if you want customers to find you by searching. Until then, make yourself easy to reach with a direct WhatsApp link or QR code.
+
+[Create a free WhatsApp link and QR code](https://www.bznsflowai.com/en/whatsapp-link-generator)
+
+### What about the WhatsApp Business app?
+
+Official Business Account status is for numbers on the WhatsApp Business Platform. For app numbers, Meta offers a paid subscription called Meta Verified in some countries, which adds the badge and other features. Check availability and price inside your app, because both vary by country.
+
+If you are thinking about moving your number to the platform, read how the app and the API differ first.
+
+[What is the WhatsApp Business API?](https://www.bznsflowai.com/en/whatsapp-business-api)
+
+### How does BznsFlow help?
+
+BznsFlow is a Meta Verified Tech Provider. We connect your number through Meta’s official signup, the account stays owned by your business, and we go through the requirements above with you. The verification decision itself stays with Meta, and we do not promise it.
+
+[About BznsFlow](https://www.bznsflowai.com/en/about) · [Free audit](https://www.bznsflowai.com/en/audit)
+
+### Frequently asked questions
+
+**Does the WhatsApp green tick still exist?**
+The badge still exists, but it is now blue. Meta describes it as a blue checkmark beside an Official Business Account’s name.
+
+**Can a WhatsApp Business app number be verified?**
+Meta does not grant Official Business Account status to app numbers. They can use the paid Meta Verified subscription where it is available.
+
+**When can I reapply after a rejection?**
+After 30 days from the rejection, according to Meta’s documentation.
+
+**Do I need Meta business verification first?**
+Yes. The business portfolio that owns the number must be verified through Business Verification before you request the badge.
+
+---
+
+## WhatsApp message templates: categories, approval and examples
+
+URL: https://www.bznsflowai.com/en/guides/whatsapp-message-templates · Updated 6 December 2026
+
+A WhatsApp message template is text you write in advance and Meta approves before you send it. It is the only kind of message you can send a customer outside the customer service window (24 hours from their last message), so it is what you use for reminders, follow-ups and bulk messages. Every template has one of three categories, marketing, utility or authentication, and the category decides how Meta charges for it. Review can take up to 24 hours.
+
+- Templates are for numbers on the WhatsApp Business Platform (the API)
+- Three categories: marketing, utility and authentication
+- Review is automated plus human, and can take up to 24 hours
+- Variables go in double curly brackets like {{1}}, each with a sample value
+- A rejected template can be edited and resubmitted, or appealed
+
+### When do I need a message template?
+
+When a customer messages you, a 24-hour customer service window opens and you can reply with any text. Outside that window, or when you start the conversation, only an approved template is allowed. Examples: an appointment reminder, an order confirmation, or an offer to customers who agreed to hear from you.
+
+[The 24-hour window and the WhatsApp API](https://www.bznsflowai.com/en/whatsapp-business-api)
+
+### Marketing vs utility vs authentication templates: what is the difference?
+
+| Category | Used for | Example |
+| --- | --- | --- |
+| Marketing | Offers, announcements and bringing customers back | A weekend discount |
+| Utility | An update about an order or transaction the customer started | An appointment or order confirmation |
+| Authentication | One-time verification codes | A login code |
+
+Choose the category honestly: if Meta decides a template filed as utility is really marketing, it can change the category. The category affects the price.
+
+[Meta’s template documentation](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview)
+
+### How does Meta review templates, and why are they rejected?
+
+Templates are reviewed automatically when you create or edit them, by a mix of automated systems and human review, and a decision can take up to 24 hours. Once approved, a template shows as active with a quality rating that changes with customer feedback. The most common rejection reasons, according to Meta:
+
+1. Variables with the wrong format, out of sequence, or containing characters such as #, $ or %.
+2. A template that starts or ends with a variable, or has too many variables for its length.
+3. Asking for sensitive identifiers, such as a full card number or a national ID number.
+4. Content that breaks WhatsApp’s Commerce or Business policy, or threatens the customer.
+5. A duplicate of an existing template’s wording.
+
+[Meta’s template review guide](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-review)
+
+### Illustrative examples: templates to start from
+
+1. Utility: "Hi {{1}}, a reminder of your appointment on {{2}} at {{3}}. Reply to this message to change it."
+2. Utility: "We have received your order {{1}} and will let you know when it is ready. Thank you for choosing {{2}}."
+3. Marketing: "Hi {{1}}, this week’s offer: a discount on maintenance services until the end of the month. Reply YES for details."
+
+These are examples only. Adapt the wording to your business, and add a sample value for each variable when you submit it for review.
+
+### How do you send templates with BznsFlow?
+
+In Catalyst you send WhatsApp campaigns with Meta-approved templates to customers who agreed to receive them, and follow the results in your dashboard. Meta’s per-message charges are separate from your plan.
+
+[Pricing](https://www.bznsflowai.com/en/pricing) · [How Layla works on WhatsApp](https://www.bznsflowai.com/en/whatsapp-ai-assistant)
+
+### Frequently asked questions
+
+**How long does Meta take to approve a template?**
+A decision can take up to 24 hours. You get a notification in WhatsApp Manager and an email to your business account admins.
+
+**Can I send a template to any number?**
+Send templates only to customers who agreed to receive your messages, and follow the WhatsApp Business Messaging Policy.
+
+**What should I do if a template is rejected?**
+Edit it and resubmit, or file an appeal with sample values. Meta says appeals are reviewed within 24 hours.
+
+**Do I need templates in the WhatsApp Business app?**
+No. Approved templates are for the WhatsApp Business Platform (the API). The app has greeting messages, away messages and quick replies instead.
+
+---
+
+## WhatsApp Business greeting and away messages, with examples
+
+URL: https://www.bznsflowai.com/en/guides/whatsapp-greeting-away-messages · Updated 6 December 2026
+
+The WhatsApp Business app has three free reply tools: a greeting message sent when a customer messages you, an away message sent at times you set, and quick replies that store your common answers. You find them under Business tools in the app. All three are fixed text: every customer gets the same reply, whatever they asked.
+
+- All three tools are free in the WhatsApp Business app
+- They are under Business tools; the menu name can vary by app version
+- You choose who receives the message: everyone, people not in your contacts, or a list you pick
+- The away message can be scheduled outside business hours or at times you set
+
+### How do I turn on a greeting message in WhatsApp Business?
+
+1. Open the WhatsApp Business app, then Tools, or Settings and then Business tools.
+2. Choose Greeting message and turn it on.
+3. Write the message, choose the recipients and save.
+
+Menu names differ slightly between Android, iPhone and app versions, so follow what you see on your screen.
+
+### How do I set an away message?
+
+1. In Business tools, choose Away message and turn it on.
+2. Write the message, then pick a schedule: always, a custom time, or outside the business hours in your profile.
+3. Choose the recipients and save.
+
+To use "outside business hours", add your hours to your business profile first.
+
+### Illustrative examples: greeting and away messages to copy
+
+1. Greeting: "Welcome to {business name}! Send your request or question and we will reply as soon as we can. For prices, type: prices."
+2. Greeting for a shop: "Hello! Send the product name or a photo, and tell us your area so we can confirm delivery."
+3. Away: "Thanks for contacting {business name}. We are outside working hours now and will reply tomorrow morning."
+4. Holiday away: "We are closed for Eid and back on {date}. Leave your message and we will reply when we return."
+
+These are examples only. Replace the parts in brackets with your business details.
+
+### What are the limits of the app’s auto-replies?
+
+Greeting and away messages are fixed text sent as written. They do not answer the customer’s actual question, ask about their budget or location, or save their details in a record. They work when messages are few and you reply quickly yourself.
+
+When inquiries grow and the same questions repeat, a business needs an assistant that replies from its facts and asks the qualifying questions. That is what Layla does on WhatsApp and Instagram, and she hands you the chat with the customer’s details.
+
+[How Layla answers on WhatsApp](https://www.bznsflowai.com/en/whatsapp-ai-assistant) · [Compare options](https://www.bznsflowai.com/en/compare)
+
+### Frequently asked questions
+
+**Are greeting and away messages free?**
+Yes. They are free tools in the WhatsApp Business app.
+
+**Do away messages work in regular WhatsApp?**
+No. Greeting messages, away messages and quick replies are only in the WhatsApp Business app.
+
+**Can the app’s auto-reply answer customer questions?**
+No. It sends one fixed text. To answer questions from your business facts you need an AI assistant connected to the WhatsApp API.
+
+**How do I get customers to message me in the first place?**
+Share a direct WhatsApp link or QR code on Instagram, Google Maps and print. You can create both free with the BznsFlow tool.
+
+---
+
 ## Client quotes
 
 > 242 enquiries in two months, one missed. I used to answer between meetings. Now every one gets a reply in two seconds and I read the summary at 9pm.
@@ -1307,6 +1582,281 @@ BznsFlow تبني وتشغّل الذكاء الاصطناعي والأتمتة 
 
 **أين تعمل BznsFlow؟**
 نخدم الأعمال في عُمان ودول الخليج، بالعربية والإنجليزية.
+
+---
+
+## إنشاء رابط واتساب مباشر مع رسالة جاهزة ورمز QR
+
+URL: https://www.bznsflowai.com/whatsapp-link-generator · آخر تحديث: ٦ ديسمبر ٢٠٢٦
+
+اكتب رقمك واختر رسالة جاهزة، فتحصل على رابط واتساب مباشر بصيغة wa.me يفتح محادثة معك بضغطة واحدة، دون أن يحفظ العميل رقمك. تحصل أيضاً على رمز QR للطباعة وكود زر تضعه في موقعك. الأداة مجانية وتعمل في متصفحك، ولا نحفظ الرقم ولا الرسالة.
+
+- صيغة الرابط من واتساب نفسه: wa.me ثم الرقم الدولي كاملاً
+- الرقم بدون علامة + أو 00 أو مسافات. مثال عُماني: 96891234567
+- الرسالة الجاهزة تظهر في خانة الكتابة عند العميل، وهو من يرسلها
+- يعمل الرابط مع واتساب العادي وواتساب للأعمال
+
+### كيف أكتب الرقم في رابط واتساب؟
+
+تطلب واتساب الرقم بصيغته الدولية الكاملة: رمز الدولة ثم الرقم، بأرقام فقط. احذف علامة + والصفرين 00 والمسافات والشرطات والأقواس، واحذف الصفر الذي يسبق الرقم المحلي إن وُجد.
+
+في عُمان رمز الدولة 968 والرقم المحلي ثمانية أرقام، فيصبح الرابط مثلاً wa.me/96891234567. الأداة أعلاه تفعل هذا تلقائياً عندما تختار الدولة وتكتب رقمك.
+
+[شرح واتساب الرسمي لروابط الدردشة](https://faq.whatsapp.com/5913398998672934/)
+
+### أين أستخدم رابط واتساب؟
+
+| المكان | كيف تستخدمه |
+| --- | --- |
+| حساب إنستغرام | ضع الرابط في خانة الموقع في الملف الشخصي أو في رابط الستوري |
+| ملف نشاطك في خرائط Google | أضفه في خانة الموقع أو رابط الحجز |
+| الإعلانات والمنشورات | اجعله وجهة زر الإعلان أو ضعه في الوصف |
+| المطبوعات والمحل | اطبع رمز QR على الفاتورة أو اللافتة أو بطاقة العمل |
+| موقعك الإلكتروني | الصق كود الزر في أي صفحة |
+
+اكتب رسالة جاهزة مختلفة لكل مكان، مثل "وصلت من إعلان إنستغرام"، فتعرف من أول رسالة من أين جاء العميل.
+
+### ماذا يحدث عندما تبدأ الرسائل بالوصول؟
+
+الرابط يسهّل على العميل أن يراسلك، لكنه لا يرد عنك. عندما تكثر الاستفسارات يتكرر السؤال نفسه: السعر، والموقع، والمواعيد. لهذا بنينا ليلى: ترد على واتساب وإنستغرام من المعلومات التي تعتمدها، وتسأل أسئلة التأهيل التي تحددها، ثم تسلّمك المحادثة مع تفاصيل العميل.
+
+[كيف ترد ليلى على واتساب](https://www.bznsflowai.com/whatsapp-ai-assistant) · [رسائل الترحيب والغياب المجانية في التطبيق](https://www.bznsflowai.com/guides/whatsapp-greeting-away-messages)
+
+### أسئلة شائعة
+
+**هل أداة إنشاء رابط واتساب مجانية؟**
+نعم، مجانية بالكامل ولا تحتاج تسجيلاً. الرابط ورمز QR وكود الزر لك تستخدمها كما تشاء.
+
+**هل تنتهي صلاحية رابط واتساب؟**
+لا يحمل الرابط تاريخ انتهاء. يعمل ما دام الرقم مفعّلاً على واتساب.
+
+**هل تحفظون رقمي أو رسالتي؟**
+لا. يُنشأ الرابط في متصفحك، ولا يُرسل الرقم ولا الرسالة إلى BznsFlow.
+
+**هل يعمل الرابط مع واتساب للأعمال؟**
+نعم. صيغة wa.me تعمل مع أي رقم مفعّل على واتساب، سواء في التطبيق العادي أو تطبيق واتساب للأعمال أو منصة واتساب للأعمال.
+
+---
+
+## أدلة واتساب للأعمال
+
+URL: https://www.bznsflowai.com/guides · آخر تحديث: ٦ ديسمبر ٢٠٢٦
+
+أدلة قصيرة تجيب عن أسئلة يطرحها أصحاب الأنشطة في عُمان والخليج عن واتساب للأعمال. كل دليل يبدأ بالجواب، ويعتمد على وثائق Meta وواتساب الرسمية، ويذكر تاريخ آخر تحديث.
+
+### من أين أبدأ؟
+
+إن كنت تستخدم تطبيق واتساب للأعمال اليوم، ابدأ برسائل الترحيب والغياب ورابط واتساب مباشر. وإن كنت تفكر في ربط رقمك بنظام أو مساعد ذكي، اقرأ شرح واتساب API ثم دليل القوالب.
+
+[أنشئ رابط واتساب ورمز QR](https://www.bznsflowai.com/whatsapp-link-generator) · [ما هو واتساب API؟](https://www.bznsflowai.com/whatsapp-business-api)
+
+### أسئلة شائعة
+
+**من يكتب هذه الأدلة؟**
+فريق BznsFlow، وهو مزوّد تقني موثّق من Meta في عُمان. نراجع كل معلومة مع وثائق Meta وواتساب الرسمية ونذكر تاريخ المراجعة.
+
+---
+
+## توثيق واتساب للأعمال: كيف تحصل على علامة التوثيق؟
+
+URL: https://www.bznsflowai.com/guides/whatsapp-business-verification · آخر تحديث: ٦ ديسمبر ٢٠٢٦
+
+علامة التوثيق التي كانت تُعرف بالعلامة الخضراء تظهر اليوم بلون أزرق بجانب اسم النشاط. للأرقام المربوطة بمنصة واتساب للأعمال (واتساب API) تُسمّى حساب الأعمال الرسمي (Official Business Account)، وتمنحها Meta بعد طلب ومراجعة إذا تحققت شروط منها توثيق النشاط في Meta وتفعيل التحقق بخطوتين. أرقام تطبيق واتساب للأعمال لا تحصل على هذه الحالة، ولها مسار آخر هو اشتراك Meta Verified المدفوع حيث يتوفر.
+
+- العلامة تظهر بجانب اسم النشاط في المحادثة وجهات الاتصال
+- الطلب يكون من مدير واتساب (WhatsApp Manager) أو عبر الـAPI
+- يجب أن يمضي 30 يوماً على الأقل على تسجيل الرقم في المنصة
+- إذا رُفض الطلب يمكن إعادة التقديم بعد 30 يوماً
+- Meta لا تمنح هذه الحالة لأرقام تطبيق واتساب للأعمال أو أرقام الاختبار
+
+### ما شروط Meta للحصول على علامة التوثيق؟
+
+بحسب وثائق Meta، يجب أن تتحقق كل الشروط التالية قبل الطلب:
+
+1. أن يلتزم النشاط بسياسة واتساب لرسائل الأعمال.
+2. أن يكون الرقم مسجّلاً في منصة واتساب للأعمال منذ 30 يوماً على الأقل.
+3. أن يكون حساب الأعمال (Business portfolio) المالك للرقم موثّقاً عبر Business Verification.
+4. أن يكون التحقق بخطوتين مفعّلاً على الرقم.
+5. أن يكون اسم العرض (Display name) للرقم معتمداً.
+
+تحقّق الشروط لا يضمن الموافقة: القرار لـMeta بعد المراجعة. وإن لم تجد خيار الطلب رغم تحقق الشروط، تنصح Meta بالتواصل مع مزوّد الحلول أو دعم Meta.
+
+[وثائق Meta عن حسابات الأعمال الرسمية](https://developers.facebook.com/documentation/business-messaging/whatsapp/official-business-accounts)
+
+### ما خطوات طلب التوثيق من مدير واتساب؟
+
+1. افتح مدير واتساب (WhatsApp Manager) ثم Overview، واختر رقم نشاطك.
+2. فعّل التحقق بخطوتين إن لم يكن مفعّلاً.
+3. من Phone numbers ثم Profile ثم Official business account، اضغط Submit Request.
+4. انتظر إشعار Meta بالقرار. إن رُفض الطلب، يمكنك التقديم مرة أخرى بعد 30 يوماً.
+
+خلال الانتظار يبقى ملف النشاط متاحاً لك: الصورة والوصف والبريد والموقع، وكلها تعدّلها متى شئت.
+
+### هل يظهر رقمي في بحث واتساب دون توثيق؟
+
+تذكر Meta أن الرقم غير الموثّق لا يظهر في نتائج البحث داخل واتساب، إلا عند من حفظه في جهات الاتصال. لذلك تنصح بطلب التوثيق لمن يريد أن يجده العملاء بالبحث. وحتى يحدث ذلك، اجعل الوصول إليك سهلاً برابط واتساب مباشر أو رمز QR.
+
+[أنشئ رابط واتساب ورمز QR مجاناً](https://www.bznsflowai.com/whatsapp-link-generator)
+
+### ماذا عن تطبيق واتساب للأعمال؟
+
+حالة حساب الأعمال الرسمي خاصة بأرقام منصة واتساب للأعمال. لأرقام التطبيق توفّر Meta اشتراكاً مدفوعاً باسم Meta Verified في بعض الدول، يضيف علامة التوثيق ومزايا أخرى. تحقّق من توفّره وسعره من داخل تطبيقك، لأنهما يختلفان حسب الدولة.
+
+إن كنت تفكر في ربط رقمك بالمنصة، اقرأ الفرق بين التطبيق وواتساب API أولاً.
+
+[ما هو واتساب API؟](https://www.bznsflowai.com/whatsapp-business-api)
+
+### كيف تساعدك BznsFlow؟
+
+BznsFlow مزوّد تقني موثّق من Meta. نربط رقمك عبر تسجيل Meta الرسمي ويبقى الحساب ملكاً لنشاطك، ونراجع معك الشروط أعلاه. قرار التوثيق نفسه يبقى لـMeta، ولا نعد به.
+
+[عن BznsFlow](https://www.bznsflowai.com/about) · [التدقيق المجاني](https://www.bznsflowai.com/audit)
+
+### أسئلة شائعة
+
+**هل ما زالت العلامة الخضراء موجودة في واتساب؟**
+العلامة نفسها ما زالت موجودة لكن لونها اليوم أزرق. تصفها Meta بأنها علامة زرقاء بجانب اسم حساب الأعمال الرسمي.
+
+**هل يمكن توثيق رقم تطبيق واتساب للأعمال؟**
+لا تمنح Meta حالة حساب الأعمال الرسمي لأرقام التطبيق. لها اشتراك Meta Verified المدفوع حيث يتوفر.
+
+**متى أستطيع إعادة الطلب بعد الرفض؟**
+بعد 30 يوماً من قرار الرفض، بحسب وثائق Meta.
+
+**هل أحتاج توثيق النشاط في Meta أولاً؟**
+نعم. يجب أن يكون حساب الأعمال المالك للرقم موثّقاً عبر Business Verification قبل طلب علامة التوثيق.
+
+---
+
+## قوالب رسائل واتساب للأعمال: الأنواع والموافقة وأمثلة جاهزة
+
+URL: https://www.bznsflowai.com/guides/whatsapp-message-templates · آخر تحديث: ٦ ديسمبر ٢٠٢٦
+
+قالب رسالة واتساب نص تكتبه مسبقاً وتعتمده Meta قبل الإرسال. هو النوع الوحيد من الرسائل الذي يمكن إرساله للعميل خارج نافذة الخدمة (24 ساعة من آخر رسالة منه)، ويُستخدم للتذكيرات والمتابعات والرسائل الجماعية. لكل قالب فئة من ثلاث: تسويقية، أو خدمية، أو للتحقق، والفئة تحدد طريقة احتساب Meta للرسالة. المراجعة قد تستغرق حتى 24 ساعة.
+
+- القوالب للأرقام المربوطة بمنصة واتساب للأعمال (واتساب API)
+- ثلاث فئات: تسويقية (Marketing) وخدمية (Utility) وتحقق (Authentication)
+- المراجعة آلية مع مراجعة بشرية، وقد تستغرق حتى 24 ساعة
+- المتغيرات تُكتب بين قوسين مزدوجين مثل {{1}} ويلزم مثال لكل متغير
+- القالب المرفوض يمكن تعديله وإعادة إرساله أو الاعتراض عليه
+
+### متى أحتاج قالب رسالة؟
+
+عندما يراسلك العميل تُفتح نافذة خدمة مدتها 24 ساعة تستطيع خلالها الرد بأي نص. خارج هذه النافذة، أو عندما تبدأ أنت المحادثة، لا يُسمح إلا بقالب معتمد. أمثلة ذلك: تذكير بموعد، أو تأكيد طلب، أو عرض لعملاء وافقوا على استلام رسائلك.
+
+[نافذة الـ24 ساعة وواتساب API](https://www.bznsflowai.com/whatsapp-business-api)
+
+### ما الفرق بين القالب التسويقي والخدمي وقالب التحقق؟
+
+| الفئة | تُستخدم لـ | مثال |
+| --- | --- | --- |
+| تسويقية (Marketing) | العروض والإعلانات وإعادة العملاء | خصم لنهاية الأسبوع |
+| خدمية (Utility) | تحديث يخص طلباً أو معاملة بدأها العميل | تأكيد موعد أو حالة طلب |
+| تحقق (Authentication) | رموز التحقق لمرة واحدة | رمز دخول إلى حسابك |
+
+اختر الفئة بأمانة: إن رأت Meta أن قالباً مصنّفاً خدمياً هو في الحقيقة تسويقي، فقد تغيّر فئته. والفئة تؤثر في السعر.
+
+[وثائق Meta عن القوالب](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview)
+
+### كيف تراجع Meta القوالب، وما أسباب الرفض الشائعة؟
+
+تُراجَع القوالب تلقائياً عند إنشائها أو تعديلها، بمزيج من الأنظمة الآلية والمراجعة البشرية، وقد يستغرق القرار حتى 24 ساعة. بعد الموافقة تظهر حالة القالب "نشط" مع تقييم للجودة يتغير حسب تفاعل العملاء. أشهر أسباب الرفض بحسب Meta:
+
+1. متغيرات بصيغة خاطئة أو غير متسلسلة، أو تحتوي رموزاً مثل # أو $ أو %.
+2. قالب يبدأ أو ينتهي بمتغير، أو فيه متغيرات كثيرة مقارنة بطول النص.
+3. طلب بيانات حساسة مثل رقم البطاقة كاملاً أو رقم الهوية.
+4. محتوى يخالف سياسة التجارة أو سياسة الأعمال في واتساب، أو فيه تهديد للعميل.
+5. قالب مكرر بنفس نص قالب موجود.
+
+[شرح Meta لمراجعة القوالب](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-review)
+
+### مثال توضيحي: قوالب يمكنك البدء منها
+
+1. خدمي: "مرحباً {{1}}، نذكّرك بموعدك يوم {{2}} الساعة {{3}}. للتعديل رد على هذه الرسالة."
+2. خدمي: "تم استلام طلبك رقم {{1}}، وسنبلغك عند تجهيزه. شكراً لاختيارك {{2}}."
+3. تسويقي: "مرحباً {{1}}، عرض هذا الأسبوع: خصم على خدمات الصيانة حتى نهاية الشهر. رد بكلمة نعم لمعرفة التفاصيل."
+
+هذه أمثلة للتوضيح فقط. عدّل النص ليناسب نشاطك، وأرفق مثالاً لكل متغير عند الإرسال للمراجعة.
+
+### كيف ترسل القوالب مع BznsFlow؟
+
+في كاتاليست ترسل حملات واتساب بالقوالب التي وافقت عليها Meta لعملائك الذين وافقوا على استلامها، وتتابع النتائج من لوحتك. رسوم Meta لكل رسالة منفصلة عن اشتراكك.
+
+[الأسعار](https://www.bznsflowai.com/pricing) · [كيف تعمل ليلى على واتساب](https://www.bznsflowai.com/whatsapp-ai-assistant)
+
+### أسئلة شائعة
+
+**كم تستغرق موافقة Meta على القالب؟**
+قد يستغرق القرار حتى 24 ساعة، ويصلك إشعار في مدير واتساب وبريد إلكتروني لمسؤولي حساب الأعمال.
+
+**هل أستطيع إرسال قالب لأي رقم؟**
+أرسل القوالب فقط لعملاء وافقوا على استلام رسائلك، والتزم بسياسة واتساب لرسائل الأعمال.
+
+**ماذا أفعل إذا رُفض القالب؟**
+عدّل النص وأعد إرساله، أو قدّم اعتراضاً مع مثال للمتغيرات. تقول Meta إن الاعتراض يُراجع خلال 24 ساعة.
+
+**هل أحتاج قوالب في تطبيق واتساب للأعمال؟**
+لا. القوالب المعتمدة خاصة بمنصة واتساب للأعمال (واتساب API). التطبيق له رسائل ترحيب وغياب وردود سريعة.
+
+---
+
+## رسالة الترحيب ورسالة الغياب في واتساب للأعمال، مع أمثلة
+
+URL: https://www.bznsflowai.com/guides/whatsapp-greeting-away-messages · آخر تحديث: ٦ ديسمبر ٢٠٢٦
+
+تطبيق واتساب للأعمال فيه ثلاث أدوات رد مجانية: رسالة ترحيب تصل العميل عندما يراسلك، ورسالة غياب تُرسل في الأوقات التي تحددها، وردود سريعة تحفظ فيها إجاباتك المتكررة. تجدها في أدوات الأعمال داخل التطبيق. كلها نص ثابت: نفس الرد لكل عميل مهما كان سؤاله.
+
+- الأدوات الثلاث مجانية داخل تطبيق واتساب للأعمال
+- تجدها في أدوات الأعمال (Business tools)، وقد يختلف اسم القائمة حسب إصدار التطبيق
+- تختار من يستلم الرسالة: الجميع، أو من ليسوا في جهات الاتصال، أو قائمة تحددها
+- رسالة الغياب يمكن جدولتها خارج ساعات العمل أو في وقت تحدده
+
+### كيف أفعّل رسالة الترحيب في واتساب للأعمال؟
+
+1. افتح تطبيق واتساب للأعمال، ثم الأدوات (Tools) أو الإعدادات ثم أدوات الأعمال.
+2. اختر رسالة الترحيب (Greeting message) وفعّل إرسالها.
+3. اكتب نص الرسالة، ثم اختر المستلمين، واحفظ.
+
+أسماء القوائم تختلف قليلاً بين أندرويد وآيفون وبين إصدارات التطبيق، فاتبع ما تراه على شاشتك.
+
+### كيف أفعّل رسالة الغياب؟
+
+1. من أدوات الأعمال اختر رسالة الغياب (Away message) وفعّلها.
+2. اكتب النص، ثم اختر الجدول: دائماً، أو وقت مخصص، أو خارج ساعات العمل المحددة في ملف نشاطك.
+3. اختر المستلمين واحفظ.
+
+لاستخدام خيار "خارج ساعات العمل" أضف ساعات العمل في ملف النشاط أولاً.
+
+### مثال توضيحي: رسائل ترحيب وغياب جاهزة
+
+1. ترحيب: "أهلاً بك في {اسم النشاط}! اكتب طلبك أو سؤالك، وسنرد عليك في أقرب وقت. لمعرفة الأسعار اكتب: الأسعار."
+2. ترحيب لمتجر: "مرحباً بك! أرسل اسم المنتج أو صورته، وأخبرنا بولايتك لنؤكد التوصيل."
+3. غياب: "شكراً لتواصلك مع {اسم النشاط}. نحن خارج ساعات العمل الآن، وسنرد عليك صباح الغد إن شاء الله."
+4. غياب في عطلة: "مغلقون بمناسبة العيد ونعود يوم {التاريخ}. اترك رسالتك وسنرد عليك فور عودتنا."
+
+هذه أمثلة للتوضيح. استبدل ما بين القوسين بمعلومات نشاطك.
+
+### ما حدود الرد الآلي في التطبيق؟
+
+رسائل الترحيب والغياب نص ثابت يُرسل كما هو. لا تجيب عن سؤال العميل الفعلي، ولا تسأله عن ميزانيته أو موقعه، ولا تحفظ تفاصيله في سجل. هي مناسبة عندما تكون الرسائل قليلة وترد عليها بنفسك سريعاً.
+
+عندما تكثر الاستفسارات وتتكرر الأسئلة، يحتاج النشاط مساعداً يرد من معلوماته ويسأل أسئلة التأهيل. هذا ما تفعله ليلى على واتساب وإنستغرام، وتسلّمك المحادثة مع تفاصيل العميل.
+
+[كيف ترد ليلى على واتساب](https://www.bznsflowai.com/whatsapp-ai-assistant) · [مقارنة الخيارات](https://www.bznsflowai.com/compare)
+
+### أسئلة شائعة
+
+**هل رسالة الترحيب والغياب مجانية؟**
+نعم. هي من أدوات تطبيق واتساب للأعمال المجانية.
+
+**هل تعمل رسالة الغياب في تطبيق واتساب العادي؟**
+لا. رسائل الترحيب والغياب والردود السريعة في تطبيق واتساب للأعمال فقط.
+
+**هل يستطيع الرد الآلي في التطبيق الإجابة عن أسئلة العملاء؟**
+لا. يرسل نصاً ثابتاً واحداً. للإجابة عن الأسئلة من معلومات نشاطك تحتاج مساعداً ذكياً مربوطاً بواتساب API.
+
+**كيف أجعل العملاء يراسلونني أصلاً؟**
+شارك رابط واتساب مباشراً أو رمز QR في إنستغرام وخرائط Google والمطبوعات، ويمكنك إنشاؤهما مجاناً من أداة BznsFlow.
 
 ---
 

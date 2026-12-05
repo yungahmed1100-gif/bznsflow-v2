@@ -1,0 +1,145 @@
+/* The free tools on the buyer-intent pages (src/components/tools). Ledger rules:
+ * base.css tokens, hard ink borders, no gradients or blur, blue only for what is
+ * interactive. Logical properties, so RTL needs no overrides. */
+
+.tool {
+  margin-block: var(--space-8) 0;
+  padding: var(--space-6);
+  background: var(--bg-card);
+  border: 1px solid var(--text-primary);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-raised);
+}
+
+.tool-title {
+  margin: 0 0 var(--space-5);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.tool-form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.tool-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.tool-field {
+  display: grid;
+  gap: var(--space-2);
+  min-inline-size: 0;
+}
+.tool-field-grow {
+  flex: 1 1 14rem;
+}
+.tool-field-code {
+  flex: 0 0 7rem;
+}
+.tool-field > span {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.tool-field small {
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+.tool-field input,
+.tool-field select,
+.tool-field textarea {
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: var(--space-2) var(--space-3);
+  font: inherit;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  border: 1px solid var(--border-hover);
+  border-radius: var(--radius-sm);
+}
+.tool-field textarea {
+  resize: vertical;
+}
+.tool-field input:focus-visible,
+.tool-field select:focus-visible,
+.tool-field textarea:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 1px;
+  border-color: var(--text-primary);
+}
+.tool-field input[aria-invalid='true'] {
+  border-color: var(--x-sign);
+}
+.tool-field input[aria-invalid='true'] + small {
+  color: var(--x-sign);
+}
+
+.tool-out {
+  display: grid;
+  gap: var(--space-4);
+  margin-block-start: var(--space-5);
+}
+.tool-out:empty {
+  display: none;
+}
+
+.tool-result {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.tool-result-qr {
+  justify-items: start;
+}
+
+.tool-label {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text-secondary);
+}
+
+.tool-link {
+  margin: 0;
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+  color: var(--text-primary);
+}
+
+.tool-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.tool-qr {
+  inline-size: min(220px, 100%);
+  block-size: auto;
+  border: 1px solid var(--border);
+}
+
+.tool-code {
+  margin: 0;
+  padding: var(--space-3);
+  max-block-size: 10rem;
+  overflow: auto;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-sm);
+}
+
+.tool-privacy {
+  margin: var(--space-4) 0 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
