@@ -28,6 +28,7 @@ export const INDUSTRY_PAGES = ['real-estate', 'retail', 'automotive', 'air-condi
 
 /** The guides under /guides; tests/seo-pages.test.mjs checks it against src/content/seo-pages/guides.js. */
 export const GUIDE_PAGES = [
+  'click-to-whatsapp-ads',
   'whatsapp-business-verification',
   'whatsapp-message-templates',
   'whatsapp-greeting-away-messages',

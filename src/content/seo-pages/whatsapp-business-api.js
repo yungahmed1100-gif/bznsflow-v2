@@ -14,6 +14,7 @@ export default {
     '/pricing',
     '/guides/whatsapp-message-templates',
     '/guides/whatsapp-business-verification',
+    '/guides/click-to-whatsapp-ads',
     '/compare',
   ],
   ar: {

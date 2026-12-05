@@ -717,6 +717,69 @@ The BznsFlow team, a Meta Verified Tech Provider in Oman. We check every fact ag
 
 ---
 
+## Click-to-WhatsApp ads: how they work, and when messages are free
+
+URL: https://www.bznsflowai.com/en/guides/click-to-whatsapp-ads · Updated 6 December 2026
+
+Click-to-WhatsApp ads are Facebook and Instagram ads whose button opens a WhatsApp chat with your business. You pay Meta for the ad itself, and the messages get a benefit: if a customer messages you from the ad on the phone app and you reply within 24 hours, your reply is free and opens a free entry point window of up to 7 days in which Meta does not charge for your messages to them. The benefit applies to numbers on the WhatsApp Business Platform (the API).
+
+- The ad runs on Facebook and Instagram, and its button opens a WhatsApp chat
+- You pay Meta for the ad separately from WhatsApp messages
+- Replying within 24 hours to a message from the ad is free and opens a window of up to 7 days
+- It applies when the customer messages from the WhatsApp phone app, not the web
+- Outside that window, Oman has its own rate on Meta’s rate card
+
+### How do click-to-WhatsApp ads work?
+
+1. Link your business’s WhatsApp number to your Facebook Page in the Page settings.
+2. In Ads Manager, choose WhatsApp as where conversations happen, and write a greeting or ready-made questions for the customer.
+3. The customer taps the ad, a WhatsApp chat with your number opens, and they send the first message.
+4. You or your assistant reply in WhatsApp.
+
+Step names in Ads Manager change from time to time, but the idea is the same: the ad’s destination is a WhatsApp chat instead of a website or a form.
+
+### When are WhatsApp messages free after an ad?
+
+Meta charges per message on the WhatsApp Business Platform, and never for messages a customer sends you. Meta’s pricing page explains what happens after a click-to-WhatsApp ad:
+
+1. The customer messages you from the ad in the WhatsApp app on Android or iPhone, which opens a 24-hour customer service window.
+2. If you reply inside that window, your reply is not charged and opens a free entry point window that can stay open for up to 7 days.
+3. While it is open, Meta does not charge for the marketing, utility, authentication or service messages you send that customer.
+
+The key condition is replying inside the 24-hour window. An inquiry left unanswered loses the free window, and can lose the customer too.
+
+[Meta’s WhatsApp pricing page](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing)
+
+### What do WhatsApp messages cost outside that window?
+
+Outside the free window, Meta charges each message by its category and the country of the customer’s number, and Oman has its own rate on the rate card. Since 1 October 2026 every number gets 1,000 free service messages a month, and messages after that are charged. Check Meta’s rate card for current figures, because they change.
+
+[What is the WhatsApp Business API?](https://www.bznsflowai.com/en/whatsapp-business-api) · [WhatsApp message templates](https://www.bznsflowai.com/en/guides/whatsapp-message-templates)
+
+### How do you make the most of every chat an ad brings?
+
+The ad brings the chat, but the result depends on what happens next: did someone reply, was the customer asked what they want, their budget and their location, and did their details reach you so you can close the sale?
+
+Layla replies to WhatsApp inquiries from the facts you approve, asks the qualifying questions you set, and hands you the chat with the customer’s details. To know which ad a customer came from, use a WhatsApp link with a different pre-filled message for each campaign.
+
+[How Layla answers on WhatsApp](https://www.bznsflowai.com/en/whatsapp-ai-assistant) · [Create a WhatsApp link with a message](https://www.bznsflowai.com/en/whatsapp-link-generator)
+
+### Frequently asked questions
+
+**Are click-to-WhatsApp ads free?**
+No. You pay Meta for the ad. But replying within 24 hours to a customer who messaged you from the ad is free, and opens a window of up to 7 days in which your messages to them are not charged.
+
+**Does the free window apply if the customer uses WhatsApp Web?**
+No. According to Meta, it applies only when the customer messages you from the WhatsApp app on Android or iPhone.
+
+**Do I need the WhatsApp API for click-to-WhatsApp ads?**
+An ad can also point to a WhatsApp Business app number. Per-message charges and the free entry point window are part of the WhatsApp Business Platform (the API).
+
+**How do I know which ad a customer came from?**
+Write a different greeting or pre-filled message for each campaign, so the first message tells you where the customer came from.
+
+---
+
 ## WhatsApp business verification: how to get the verified badge
 
 URL: https://www.bznsflowai.com/en/guides/whatsapp-business-verification · Updated 6 December 2026
@@ -1654,6 +1717,69 @@ URL: https://www.bznsflowai.com/guides · آخر تحديث: ٦ ديسمبر ٢�
 
 **من يكتب هذه الأدلة؟**
 فريق BznsFlow، وهو مزوّد تقني موثّق من Meta في عُمان. نراجع كل معلومة مع وثائق Meta وواتساب الرسمية ونذكر تاريخ المراجعة.
+
+---
+
+## إعلانات واتساب: كيف تعمل، ومتى تصبح رسائلك مجانية؟
+
+URL: https://www.bznsflowai.com/guides/click-to-whatsapp-ads · آخر تحديث: ٦ ديسمبر ٢٠٢٦
+
+إعلانات النقر إلى واتساب (Click to WhatsApp) إعلانات على فيسبوك وإنستغرام يفتح زرها محادثة واتساب مع نشاطك مباشرة. تدفع لـMeta ثمن الإعلان نفسه، أما الرسائل فلها ميزة: إذا راسلك العميل من الإعلان عبر تطبيق الهاتف ورددت عليه خلال 24 ساعة، فردّك مجاني ويفتح نافذة دخول مجانية تصل إلى 7 أيام لا تحتسب فيها Meta رسائلك إليه. هذه الميزة لأرقام منصة واتساب للأعمال (واتساب API).
+
+- الإعلان يظهر في فيسبوك وإنستغرام، وزره يفتح محادثة واتساب
+- ثمن الإعلان يُدفع لـMeta بشكل منفصل عن رسائل واتساب
+- ردّك خلال 24 ساعة على رسالة من الإعلان مجاني ويفتح نافذة تصل إلى 7 أيام
+- الميزة تعمل عندما يراسلك العميل من تطبيق واتساب على الهاتف، لا من الويب
+- لعُمان سعر خاص بها في جدول أسعار Meta خارج هذه النافذة
+
+### كيف تعمل إعلانات النقر إلى واتساب؟
+
+1. اربط رقم واتساب نشاطك بصفحة فيسبوك من إعدادات الصفحة.
+2. في مدير الإعلانات (Ads Manager) اختر واتساب مكاناً للمحادثة، واكتب رسالة ترحيب أو أسئلة جاهزة تظهر للعميل.
+3. يضغط العميل على الإعلان فتُفتح محادثة واتساب مع رقمك، ويكتب رسالته الأولى.
+4. ترد أنت أو مساعدك على المحادثة من واتساب.
+
+أسماء الخطوات في مدير الإعلانات تتغير من وقت لآخر، لكن الفكرة واحدة: الإعلان وجهته محادثة واتساب بدلاً من موقع أو نموذج.
+
+### متى تكون رسائل واتساب مجانية بعد الإعلان؟
+
+تحتسب Meta رسائل منصة واتساب للأعمال لكل رسالة، ولا تحتسب أبداً الرسائل التي يرسلها العميل إليك. وتشرح Meta في صفحة الأسعار ما يحدث بعد إعلان النقر إلى واتساب:
+
+1. يراسلك العميل من الإعلان عبر تطبيق واتساب على أندرويد أو آيفون، فتُفتح نافذة خدمة مدتها 24 ساعة.
+2. إذا رددت داخل هذه النافذة، فلا يُحتسب ردّك، ويفتح نافذة دخول مجانية (Free Entry Point) قد تبقى مفتوحة حتى 7 أيام.
+3. خلال هذه النافذة لا تحتسب Meta الرسائل التسويقية أو الخدمية أو رسائل التحديث أو التحقق التي ترسلها لهذا العميل.
+
+الشرط الأساسي هو الرد داخل نافذة الـ24 ساعة. الاستفسار الذي يُترك دون رد يُفقدك هذه الميزة، وقد يُفقدك العميل نفسه.
+
+[صفحة أسعار Meta لواتساب](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing)
+
+### كم تكلّف رسائل واتساب خارج هذه النافذة؟
+
+خارج النافذة المجانية تحتسب Meta كل رسالة حسب فئتها وحسب بلد رقم العميل، ولعُمان سعر خاص بها في جدول الأسعار. منذ 1 أكتوبر 2026 يحصل كل رقم على 1,000 رسالة خدمة مجانية شهرياً، ثم تُحتسب الرسائل بعدها. راجع جدول Meta للأرقام الحالية لأنها تتغير.
+
+[ما هو واتساب API؟](https://www.bznsflowai.com/whatsapp-business-api) · [قوالب رسائل واتساب](https://www.bznsflowai.com/guides/whatsapp-message-templates)
+
+### كيف تستفيد من كل محادثة يجلبها الإعلان؟
+
+الإعلان يجلب المحادثة، لكن النتيجة تعتمد على ما يحدث بعدها: هل رد أحد؟ وهل سُئل العميل عن طلبه وميزانيته وموقعه؟ وهل وصلتك تفاصيله لتكمل البيع؟
+
+ليلى ترد على استفسارات واتساب من المعلومات التي تعتمدها، وتسأل أسئلة التأهيل التي تحددها، ثم تسلّمك المحادثة مع تفاصيل العميل. وإن أردت أن تعرف من أي إعلان جاء العميل، استخدم رابط واتساب برسالة جاهزة مختلفة لكل حملة.
+
+[كيف ترد ليلى على واتساب](https://www.bznsflowai.com/whatsapp-ai-assistant) · [أنشئ رابط واتساب برسالة جاهزة](https://www.bznsflowai.com/whatsapp-link-generator)
+
+### أسئلة شائعة
+
+**هل إعلانات واتساب مجانية؟**
+لا. ثمن الإعلان يُدفع لـMeta. لكن ردّك على العميل الذي راسلك من الإعلان خلال 24 ساعة مجاني، ويفتح نافذة تصل إلى 7 أيام لا تُحتسب فيها رسائلك إليه.
+
+**هل تعمل النافذة المجانية إذا راسلني العميل من واتساب ويب؟**
+لا. بحسب Meta، تعمل عندما يراسلك العميل من تطبيق واتساب على أندرويد أو آيفون فقط.
+
+**هل أحتاج واتساب API لإعلانات النقر إلى واتساب؟**
+يمكن توجيه الإعلان إلى رقم تطبيق واتساب للأعمال أيضاً. أما احتساب الرسائل والنافذة المجانية فخاصان بمنصة واتساب للأعمال (واتساب API).
+
+**كيف أعرف أي إعلان جاء منه العميل؟**
+اكتب رسالة ترحيب أو رسالة جاهزة مختلفة لكل حملة، فتعرف من أول رسالة من أين وصل العميل.
 
 ---
 

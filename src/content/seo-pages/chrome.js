@@ -56,6 +56,7 @@ const PAGE_NAMES = [
   ['/about', 'عن BznsFlow', 'About BznsFlow'],
   ['/whatsapp-link-generator', 'إنشاء رابط واتساب مجاناً', 'Free WhatsApp link generator'],
   ['/guides', 'أدلة واتساب للأعمال', 'WhatsApp Business guides'],
+  ['/guides/click-to-whatsapp-ads', 'إعلانات واتساب', 'Click-to-WhatsApp ads'],
   ['/guides/whatsapp-business-verification', 'توثيق واتساب للأعمال', 'WhatsApp business verification'],
   ['/guides/whatsapp-message-templates', 'قوالب رسائل واتساب', 'WhatsApp message templates'],
   ['/guides/whatsapp-greeting-away-messages', 'رسالة الترحيب والغياب', 'Greeting and away messages'],

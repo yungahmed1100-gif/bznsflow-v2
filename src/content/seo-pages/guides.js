@@ -11,8 +11,11 @@
 //   vary by app version, so the steps say so.
 // Examples are labelled illustrative and are never a client's messages.
 
-/** The guides, in hub order. */
+import clickToWhatsappAds from './guide-click-to-whatsapp-ads.js';
+
+/** The guides, in hub order. Longer guides live in their own guide-*.js module. */
 export const GUIDE_SLUGS = [
+  'click-to-whatsapp-ads',
   'whatsapp-business-verification',
   'whatsapp-message-templates',
   'whatsapp-greeting-away-messages',
@@ -222,7 +225,7 @@ const templates = {
     '/whatsapp-business-api',
     '/guides/whatsapp-business-verification',
     '/guides/whatsapp-greeting-away-messages',
-    '/pricing',
+    '/guides/click-to-whatsapp-ads',
   ],
   ar: {
     crumb: 'قوالب رسائل واتساب',
@@ -593,6 +596,7 @@ const greeting = {
 
 /** The guide pages by slug. */
 export const GUIDE_PAGES = {
+  'click-to-whatsapp-ads': clickToWhatsappAds,
   'whatsapp-business-verification': verification,
   'whatsapp-message-templates': templates,
   'whatsapp-greeting-away-messages': greeting,

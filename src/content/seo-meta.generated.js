@@ -227,6 +227,16 @@ export const SEO_META = {
       "description": "Practical WhatsApp Business guides for business owners in Oman and the GCC: verification, message templates and Meta approval, greeting and away messages."
     }
   },
+  "/guides/click-to-whatsapp-ads": {
+    "ar": {
+      "title": "إعلانات واتساب: كيف تعمل وكم تكلّف رسائلها؟ | BznsFlow",
+      "description": "دليل إعلانات النقر إلى واتساب من فيسبوك وإنستغرام: كيف تعمل، ومتى تصبح رسائلك مجانية لمدة تصل إلى 7 أيام بحسب Meta، وكيف تستفيد من كل محادثة تصلك."
+    },
+    "en": {
+      "title": "Click-to-WhatsApp ads: how they work and what messages cost",
+      "description": "A guide to click-to-WhatsApp ads on Facebook and Instagram: how they work, when Meta makes your replies free for up to 7 days, and how to use every chat."
+    }
+  },
   "/guides/whatsapp-business-verification": {
     "ar": {
       "title": "توثيق واتساب للأعمال: كيف تحصل على العلامة الزرقاء؟ | BznsFlow",
