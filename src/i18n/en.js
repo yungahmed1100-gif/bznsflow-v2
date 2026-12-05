@@ -11,10 +11,10 @@ export default {
   nav_account: 'Your account',
   skip_to_content: 'Skip to main content',
   lang_label: 'Choose language',
-  hero_badge: 'Done-for-you AI and automation for businesses in Oman and across the GCC, in Arabic and English.',
+  hero_badge: 'AI and automation we set up and run for businesses in Oman and across the GCC, in Arabic and English.',
   hero_headline: 'Qualified inquiries. <br /><span class="mark">A clear next step.</span>',
   hero_sub:
-    'Layla answers your WhatsApp and Instagram inquiries from the business facts you approve, asks your qualifying questions, and hands you the conversation and the customer record, ready for your next step.',
+    "Layla replies to your WhatsApp and Instagram inquiries using the facts you approve, asks the qualifying questions you set, and hands you the chat with the customer's details filled in. You know what they want before you step in.",
   hero_cta_primary: 'Get my free audit',
   stat_1: 'Answers from',
   stat_2: 'Asks',
@@ -30,18 +30,18 @@ export default {
   tiers_label: 'Plans',
   tiers_title: 'Start with <span class="mark">Catalyst</span>',
   tiers_sub:
-    'Catalyst and Ascend are available today. Apex is built to order for companies that name the agent functions they need.',
+    'Catalyst and Ascend are ready to buy today. Apex is built to order, once you tell us which jobs you want agents to take on.',
   about_title: 'Built with you, <span class="mark">run by us</span>',
   about_location: 'Oman first · across the GCC',
   about_team_alt: 'Illustration of the BznsFlow team planning work together around a table',
   about_role: 'Done-for-you AI and automation',
   about_founder_role: 'Arabic & English, native',
   about_p1:
-    'BznsFlow builds and runs AI and automation for small and medium businesses in the GCC, starting in Oman. We start where inquiries arrive: WhatsApp and Instagram.',
+    'BznsFlow builds and runs AI and automation for small and medium businesses in the GCC, starting in Oman. We start where your customers already write to you: WhatsApp and Instagram.',
   about_p2:
-    'We are not a software vendor. We set up Catalyst with you: your facts, your qualifying questions, your channel. Then we run it with you and adjust it as you learn what your customers ask.',
+    'We set up Catalyst with you, using your facts, your qualifying questions and your channel. Then we keep running it with you and adjust it as you see what customers actually ask.',
   about_p3:
-    'Arabic first, with English alongside. Beyond Catalyst, we scope projects separately: customer acquisition, reorder and loyalty journeys, outreach, websites and custom systems.',
+    'Everything works in Arabic first, with English alongside. Bigger projects are scoped and quoted separately: customer acquisition, reorder and loyalty journeys, outreach, websites and custom systems.',
   about_cta1: 'Get my free audit',
   footer_desc:
     'Done-for-you AI and automation for GCC businesses. Today: Catalyst, Layla on WhatsApp and Instagram, in Arabic and English.',
@@ -64,17 +64,17 @@ export default {
   sticky_chat: 'WhatsApp Us',
   clients_label: 'Selected work',
   playbook_eyebrow: 'For growing businesses in the Gulf',
-  playbook_title: 'Three things quietly cap your <span class="mark">growth</span>',
+  playbook_title: 'Three things that hold back your <span class="mark">growth</span>',
   playbook_sub: 'None of them are about your product or your team.',
   playbook_problem_1:
-    'You are invisible where the decision happens. People compare and ask online long before they ever contact you.',
+    "People compare options and ask questions online long before they contact you, and you aren't there when they decide.",
   playbook_problem_2:
     "Nothing holds the business together. Leads sit in five places: WhatsApp, a spreadsheet, a notebook, two personal phones, someone's memory.",
   playbook_problem_3: 'Output depends on who is working. Response time, tone and follow-up all change with the shift.',
   playbook_cost:
-    'The third one is the real ceiling: it makes you the system. Hiring does not fix it, because every new hire inherits the same missing process.',
+    "The third does the most damage, because it makes you the system. Hiring more people doesn't fix it: each new hire inherits the same missing process.",
   playbook_solution:
-    'The playbook covers the infrastructure that closes all three: a front office that answers from your approved facts, one place that holds every customer, and reporting you can act on.',
+    'The playbook shows what fixes each one: a front office that answers from your approved facts, one place that holds every customer, and reports you can act on.',
   playbook_name_label: 'Your name',
   playbook_name_ph: 'First and last name',
   playbook_email_label: 'Your email',
@@ -98,7 +98,7 @@ export default {
   faq_title: 'Before you <span class="mark">book the audit</span>',
   faq_q1: 'Is this just a chatbot?',
   faq_a1:
-    'No. Layla answers from the facts you approve, asks your qualifying questions, and gives you each conversation and customer record. You can take over any chat.',
+    'No. Layla answers from the facts you approve, asks your qualifying questions and gives you each conversation with the customer record. You can take over any chat.',
   faq_q2: 'Does it work in Arabic?',
   faq_a2: 'Yes. Arabic first, with English alongside. She replies in the language the customer writes in.',
   faq_q3: 'Will it sound like us?',
@@ -124,7 +124,7 @@ export default {
   sol_title: 'Scoped projects <span class="mark">beyond Catalyst</span>',
   sol_sub: 'Separately scoped and quoted in writing. Tell us the problem; we will tell you what we would build.',
   sol_1_title: 'Customer acquisition',
-  sol_1_desc: 'Systems that capture and qualify new opportunities from the channels your customers already use.',
+  sol_1_desc: 'Capture and qualify new leads from the channels your customers already use.',
   sol_2_title: 'Websites',
   sol_2_desc: 'Fast, Arabic-first websites built to turn visitors into inquiries.',
   sol_3_title: 'CRM and pipeline',
@@ -132,13 +132,13 @@ export default {
   sol_4_title: 'Automation and integrations',
   sol_4_desc: 'Connect the tools you already use and remove repeated manual work.',
   sol_5_title: 'Reorder journeys',
-  sol_5_desc: 'Agreed WhatsApp journeys that support repeat purchases from past customers.',
+  sol_5_desc: 'WhatsApp messages, agreed with you, that bring past customers back to buy again.',
   sol_6_title: 'Custom apps',
-  sol_6_desc: 'Web and mobile apps built around your exact workflow.',
+  sol_6_desc: 'Web and mobile apps built around how your team actually works.',
   sol_7_title: 'Loyalty journeys',
-  sol_7_desc: 'Repeat visits, referrals and reactivation journeys, designed with you.',
+  sol_7_desc: 'Journeys that bring customers back, earn referrals and win back quiet accounts, designed with you.',
   sol_8_title: 'WhatsApp and email outreach',
-  sol_8_desc: 'Targeted contact and follow-up through agreed channels and approved templates.',
+  sol_8_desc: 'Follow-up with the right contacts through the channels and templates you approve.',
   sol_cta: 'Ask about this on WhatsApp',
 
   chat_open_aria: 'Chat with Layla',
@@ -216,7 +216,7 @@ export default {
   stat_2_value: 'Your qualifying questions',
   stat_3_value: 'The chat and customer record',
   tiers_note:
-    'Catalyst and Ascend are paid online by card; Catalyst has no setup fee and no minimum term. Apex is quoted after scoping.',
+    'Catalyst and Ascend are paid online by card. Catalyst has no setup fee and no minimum term. Apex is quoted after we scope it with you.',
   tiers_pricing_link: 'Full pricing and what each plan includes',
   tier_available: 'Available now',
   tier_soon: 'In preparation',

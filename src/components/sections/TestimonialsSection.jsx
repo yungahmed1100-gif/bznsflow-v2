@@ -1,6 +1,6 @@
 import { Icon } from '../ui/Icon';
 import { localePath } from '../../lib/paths';
-import { TESTIMONIALS } from '../../content/seo-pages/shared';
+import { MYBIZBAY, TESTIMONIALS } from '../../content/seo-pages/shared';
 
 // Client quotes on the home page (2026-12-05), the "testimonials" section the
 // 2026-12-04 redesign planned. Quotes are approved wording, verbatim and always
@@ -9,15 +9,18 @@ import { TESTIMONIALS } from '../../content/seo-pages/shared';
 
 const HOME_QUOTES = ['bizbay', 'mawa', 'fivegates', 'wildmuscat'];
 
+// The measured result leads, with its figures read from MYBIZBAY (one source); the
+// closing clause keeps one client's log from reading as a promise.
+const { answered, inquiries, medianSeconds } = MYBIZBAY;
 const COPY = {
   ar: {
     title: 'بكلمات <span class="mark">عملائنا</span>',
-    sub: 'آراء منشورة بنصّها كما وافق عليها أصحابها. الأرقام في الآراء من كلام العملاء أنفسهم؛ النتيجة التي قسناها، بمصدرها وفترتها، في صفحة عملائنا.',
+    sub: `بين 6 يونيو و4 أغسطس 2026 ردّ متجر mybizbay.com على ${answered} من ${inquiries} استفساراً وصلته على واتساب، وكان الوسيط لزمن الرد الأول ${medianSeconds} ثانية بحسب سجلات الرسائل. هذه نتيجة عميل واحد وليست وعداً لنشاطك. الآراء أدناه بنصّها كما وافق عليها أصحابها، والأرقام داخلها من كلامهم.`,
     more: 'كل الآراء والنتيجة الموثّقة',
   },
   en: {
     title: 'In our <span class="mark">clients’</span> words',
-    sub: 'Published word for word, as each business approved it. Figures in a quote are the client’s own words; the result we measured, with its source and window, is on our customers page.',
+    sub: `Between 6 June and 4 August 2026, mybizbay.com answered ${answered} of the ${inquiries} WhatsApp inquiries it received, and the median first reply took ${medianSeconds} seconds in the message logs. That is one client's result, not a promise for yours. The quotes below are word for word, as each business approved them, and any figures in them are the client's own.`,
     more: 'All quotes and the measured result',
   },
 };

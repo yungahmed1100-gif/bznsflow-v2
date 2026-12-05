@@ -10,20 +10,20 @@ export const TIERS = [
     available: true,
     problem: 'Inquiries go unanswered or arrive unqualified',
     intro:
-      'Spend less time answering the same questions. Get customer details and the conversation together, ready for your next step.',
+      "Stop answering the same questions by hand. Each inquiry reaches you with the customer's details and the full conversation, so you know what to do next.",
     insideLabel: 'What you gain',
     inside: [
       {
         agent: 'layla',
         name: 'Layla',
         description:
-          'Customer needs and details in front of you. Less time repeating answers and collecting information on WhatsApp and Instagram.',
+          "Answers the routine questions on WhatsApp and Instagram and collects what each customer needs, so you don't have to.",
       },
-      'Consistent answers based on the business information and prices you approve',
-      'Customer needs collected through the questions you choose',
-      'Conversations and customer details together, with less searching between chats',
-      'Control when it matters: take over any conversation',
-      'Customer data deletion on request',
+      'The same answer every time, taken from the information and prices you approve',
+      'Your qualifying questions, asked for you',
+      "Each customer's chat and details in one record, not scattered across chats",
+      'Take over any conversation whenever you want',
+      'Customer data deleted on request',
     ],
     cta: 'Get my free audit',
   },
@@ -34,7 +34,7 @@ export const TIERS = [
     available: true,
     problem: 'Answered inquiries still need follow-up',
     intro:
-      'Give customers a clear way to reach you, see where work stands and review offers ready for your decision. Less daily chasing, and email campaigns you approve.',
+      'Customers get a website to reach you. You see where work stands, review quotes that are already drafted and send email campaigns you approve. Less of your day goes to chasing.',
     insideLabel: 'What you gain',
     inside: [
       'Everything in Catalyst',
@@ -42,31 +42,30 @@ export const TIERS = [
         gift: true,
         label: 'Gift included',
         title: 'Free lead capture website',
-        description: 'Present your services and collect customer inquiries.',
+        description: 'Shows your services and collects inquiries.',
       },
       {
         agent: 'layla',
         name: 'Layla',
-        description:
-          'Customer needs and details in front of you. Less time repeating answers and collecting information.',
+        description: "Answers the routine questions and collects what each customer needs, so you don't have to.",
       },
       {
         agent: 'hasib',
         name: 'Hasib',
         description:
-          'A clear view of progress, stalled work and recorded payments. Less time chasing updates and checking separate records.',
+          "Shows what's moving, what's stuck and what's been paid, so you stop chasing updates across separate records.",
       },
       {
         agent: 'adiba',
         name: 'Adiba',
         description:
-          'Quotes ready for your review, with pricing under your control. Less time drafting each offer from scratch.',
+          'Drafts quotes for your review. You set the prices and approve each one, instead of writing every offer from scratch.',
       },
       {
         agent: 'rasil',
         name: 'Rasil',
         description:
-          'Keep in touch with subscribers and consenting customers through email campaigns you approve. Less time writing and sending each message yourself.',
+          "Sends the email campaigns you approve to subscribers and customers who agreed to hear from you, so you're not writing and sending each one yourself.",
       },
     ],
     cta: 'Contact us on WhatsApp',
@@ -79,7 +78,7 @@ export const TIERS = [
     byRequest: true,
     problem: 'You keep chasing stock, staff and unfinished jobs',
     intro:
-      'When a sale needs a stock check, a branch handoff or your approval, work can stall between messages. We scope custom agents around that specific bottleneck, so your team has a clear next step and you spend less time chasing updates.',
+      'Sales stall when they wait on a stock check, another branch or your approval. We find where yours get stuck and build agents for that step, so your team knows what to do next and you stop chasing updates.',
     insideLabel: 'What this could look like in your business',
     scopeNote: 'Examples to scope with you. Systems, channels and deliverables are agreed before we build.',
     outcomeLabel: 'Target outcome',
@@ -138,18 +137,18 @@ export const TIERS_AR = [
     stage: 'الالتقاط',
     available: true,
     problem: 'استفسارات بلا رد أو تصل غير مؤهلة',
-    intro: 'وقت أقل في الإجابة عن الأسئلة المتكررة. تفاصيل العميل والمحادثة أمامك، لتبدأ من الخطوة التالية.',
+    intro: 'كفاك تكرار الإجابات نفسها يدوياً. يصلك كل استفسار مع تفاصيل العميل والمحادثة كاملة، فتعرف خطوتك التالية.',
     insideLabel: 'ما تكسبه أنت',
     inside: [
       {
         agent: 'layla',
         name: 'ليلى',
-        description: 'احتياج العميل وتفاصيله أمامك. توفّر وقت الردود المتكررة وجمع المعلومات على واتساب وإنستغرام.',
+        description: 'تجيب عن الأسئلة المعتادة على واتساب وإنستغرام وتجمع احتياج كل عميل بدلاً منك.',
       },
-      'إجابات متّسقة من معلومات نشاطك وأسعارك المعتمدة',
-      'احتياجات العميل تُجمع بالأسئلة التي تختارها',
-      'المحادثات وتفاصيل العملاء معاً، لتقلّل البحث بين الرسائل',
-      'التحكّم بيدك: استلم أي محادثة عندما تحتاج',
+      'الإجابة نفسها كل مرة، من معلومات نشاطك وأسعارك المعتمدة',
+      'أسئلة التأهيل الخاصة بك، تُطرح نيابةً عنك',
+      'محادثة كل عميل وتفاصيله في سجل واحد، لا مبعثرة بين الرسائل',
+      'استلم أي محادثة متى شئت',
       'حذف بيانات العميل عند الطلب',
     ],
     cta: 'احصل على التدقيق المجاني',
@@ -161,7 +160,7 @@ export const TIERS_AR = [
     available: true,
     problem: 'استفسارات مُجابة ما زالت تحتاج متابعة',
     intro:
-      'طريق واضح للعميل ليصل إليك، وصورة واضحة لتقدّم العمل، وعروض جاهزة لقرارك. متابعة يومية أقل، وحملات بريد إلكتروني تعتمدها أنت.',
+      'موقع يصل منه العملاء إليك. ترى أين وصل العمل، وتراجع عروض أسعار مكتوبة مسبقاً، وترسل حملات بريد تعتمدها. ويقلّ ما يضيع من يومك في الملاحقة.',
     insideLabel: 'ما تكسبه أنت',
     inside: [
       'كل ما في كاتاليست',
@@ -169,29 +168,28 @@ export const TIERS_AR = [
         gift: true,
         label: 'هدية مع الباقة',
         title: 'موقع مجاني لجمع بيانات العملاء المحتملين',
-        description: 'يعرض خدماتك ويستقبل استفساراتهم.',
+        description: 'يعرض خدماتك ويستقبل الاستفسارات.',
       },
       {
         agent: 'layla',
         name: 'ليلى',
-        description: 'احتياج العميل وتفاصيله أمامك. توفّر وقت الردود المتكررة وجمع المعلومات.',
+        description: 'تجيب عن الأسئلة المعتادة وتجمع احتياج كل عميل بدلاً منك.',
       },
       {
         agent: 'hasib',
         name: 'حاسب',
-        description:
-          'تعرف أين وصل العمل، وما تعطّل، وما سُجّل من دفعات. تقلّل وقت ملاحقة التحديثات والبحث بين السجلات.',
+        description: 'يبيّن ما يتقدّم وما تعطّل وما دُفع، فتتوقف عن ملاحقة التحديثات بين السجلات.',
       },
       {
         agent: 'adiba',
         name: 'أديبة',
-        description: 'عروض أسعار جاهزة لمراجعتك، والقرار بالسعر لك. توفّر وقت صياغة كل عرض من البداية.',
+        description: 'تكتب مسودات عروض الأسعار لمراجعتك. أنت تحدد السعر وتعتمد كل عرض، بدل كتابته من البداية.',
       },
       {
         agent: 'rasil',
         name: 'راسل',
         description:
-          'تواصل مستمر مع المشتركين والعملاء الموافقين عبر حملات بريد تعتمدها أنت. توفّر وقت كتابة كل رسالة وإرسالها يدوياً.',
+          'يرسل حملات البريد التي تعتمدها إلى المشتركين والعملاء الذين وافقوا على التواصل، فلا تكتب كل رسالة وترسلها بنفسك.',
       },
     ],
     cta: 'تواصل معنا على واتساب',
@@ -204,7 +202,7 @@ export const TIERS_AR = [
     byRequest: true,
     problem: 'يومك يضيع في متابعة المخزون والموظفين والمهام المتأخرة',
     intro:
-      'البيعة تنتظر تأكيد المخزون، والطلب ينتقل بين الفروع، والعمل يتوقّف على موافقتك. نحدّد معك أين يتعطّل العمل ونبني وكلاء لهذه المهمة، ليعرف فريقك الخطوة التالية ويقلّ وقتك في ملاحقة التحديثات.',
+      'البيعة تتوقف حين تنتظر تأكيد المخزون أو فرعاً آخر أو موافقتك. نحدد معك أين تتعطل ونبني وكلاء لتلك الخطوة، فيعرف فريقك ما يفعله وتتوقف عن ملاحقة التحديثات.',
     insideLabel: 'كيف يمكن أن يخدم نشاطك',
     scopeNote: 'أمثلة ندرسها معك. نتّفق على الأنظمة والقنوات والتسليمات قبل البناء.',
     outcomeLabel: 'النتيجة المستهدفة',
