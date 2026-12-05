@@ -72,3 +72,22 @@
   - 14 audit tests with a fake fetcher: the alert stays off by default, Layla's credentials are never borrowed, and a refusal never affects the booking or email.
   - Staged and live: the booking slots API answers normally.
 - **To switch on:** once Meta approves the template, set `AUDIT_WHATSAPP_ALERT_ENABLED=true`, redeploy, make one test booking, then cancel it in the Audits tab. Setting it back to `false` stops alerts after the next redeploy.
+
+## Follow-up release: free WhatsApp link tool, guides and plainer homepage copy (6 December 2026)
+
+| | |
+| --- | --- |
+| Request | Ahmed: optimise discoverability, SEO, AEO and GEO against competitors and similar apps, using mcp-gsc; then "deploy". |
+| Source | `07d46a8` on `seo/geo-buyer-pages` (also carries `cfdf114`, the humanized homepage copy), on top of the live `eacacba`. |
+| Website | `dpl_2TB8jLdRdzU3LpMTvHADrkYcJfXf`, from a clean `git archive`, staged with `--skip-domain` and promoted at 21:17:28Z. Rollback: `npx vercel promote dpl_ANgbwrMyxUY6gvjDVcdTmXuavGFj --yes`. No backend change. |
+
+- **What changed:** `/whatsapp-link-generator` (wa.me link, QR code, website button, runs in the browser), the `/guides` hub and three guides checked against Meta's documentation, nav, footer, `llms.txt`, and a sitemap of 58 URLs. Gap analysis: `seo/competitors/gap-analysis-2026-12-06.md`.
+- **Evidence:**
+  - The release check passed. The first run found one new external host (`faq.whatsapp.com`), which is now on the reviewed list; the rerun passed in full.
+  - Navigation crawl: 7,850 checks on 90 pages and 11 dashboards.
+  - Ascend end-to-end: 107 checks.
+  - On the staged and live deployments, every new URL returns 200 and an unknown path returns 404.
+  - Live: the sitemap has 58 URLs and the new homepage copy is served.
+- **IndexNow:** 18 URLs submitted (HTTP 200).
+- **Search Console baseline (mcp-gsc, 6 Dec, 28 days):** 13 clicks, 95 impressions, average position 11.4, almost all brand queries. Google last fetched the sitemap on 2 December.
+- **Not done:** resubmit the sitemap and delete the stale `/` entry in Search Console (Ahmed, or mcp-gsc with write scope); a decision on named-competitor comparison pages.
