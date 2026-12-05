@@ -1,39 +1,56 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, follow" />
-    <title>Page not found | BznsFlow</title>
+    <title>الصفحة غير موجودة · Page not found | BznsFlow</title>
     <link rel="icon" href="/favicon.ico" />
     <style>
+      /* Self-contained: Vercel serves this for any path that is not prerendered.
+         The Ledger palette (base.css), system fonts, no gradients. */
       :root { color-scheme: light; }
+      * { box-sizing: border-box; }
       body {
-        margin: 0; min-height: 100vh; display: grid; place-items: center;
-        background: #F6EFDF; color: #1A1A1A;
-        font-family: 'Outfit', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-        text-align: center; padding: 24px;
+        margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+        background: #ebe1c9; color: #1a1a1a;
+        font-family: 'IBM Plex Sans Arabic', 'Noto Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
       }
-      .wrap { max-width: 32rem; }
-      .code { font-size: clamp(4rem, 12vw, 7rem); font-weight: 800; line-height: 1;
-        background: linear-gradient(90deg, #5C95C6, #51A47B);
-        -webkit-background-clip: text; background-clip: text; color: transparent; }
-      h1 { font-size: clamp(1.25rem, 4vw, 1.75rem); font-weight: 700; margin: 0.5rem 0 0.75rem; }
-      p { color: #4B5563; margin: 0 0 1.75rem; line-height: 1.6; }
-      a.home {
-        display: inline-block; padding: 0.85rem 1.6rem; border-radius: 12px;
-        background: linear-gradient(90deg, #5C95C6, #51A47B); color: #fff;
-        font-weight: 600; text-decoration: none;
-        box-shadow: 0 8px 24px rgba(92, 149, 198, 0.25);
+      main {
+        width: 100%; max-width: 40rem; padding: 32px; background: #fff;
+        border: 1px solid #1a1a1a; border-radius: 8px; box-shadow: -4px 4px 0 #1a1a1a;
       }
+      .code { margin: 0; font-size: 3.5rem; font-weight: 800; line-height: 1; color: #9a4a1c; }
+      h1 { margin: 12px 0 8px; font-size: 1.5rem; }
+      p { margin: 0 0 16px; color: #4b5563; line-height: 1.7; }
+      ul { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0 0 8px; padding: 0; list-style: none; }
+      a { display: inline-flex; align-items: center; min-height: 44px; color: #2f6ea3; font-weight: 700; }
+      a:focus-visible { outline: 2px solid #2f6ea3; outline-offset: 3px; }
+      .en { margin-top: 24px; padding-top: 24px; border-top: 1px solid rgba(0, 0, 0, 0.12); direction: ltr; text-align: left;
+        font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif; }
     </style>
   </head>
   <body>
-    <div class="wrap">
-      <div class="code">404</div>
-      <h1>This page took a wrong turn</h1>
-      <p>The page you're looking for doesn't exist or has moved. Let's get you back to capturing leads.</p>
-      <a class="home" href="/">Back to BznsFlow</a>
-    </div>
+    <main>
+      <p class="code">404</p>
+      <h1>لم نجد هذه الصفحة</h1>
+      <p>ربما تغيّر الرابط أو لم يعد موجوداً. هذه أهم الصفحات:</p>
+      <ul>
+        <li><a href="/">الرئيسية</a></li>
+        <li><a href="/pricing">الأسعار</a></li>
+        <li><a href="/whatsapp-ai-assistant">رد آلي ذكي على واتساب</a></li>
+        <li><a href="/audit">احجز التدقيق المجاني</a></li>
+      </ul>
+      <section class="en" lang="en">
+        <h1>We couldn’t find this page</h1>
+        <p>The link may have changed or no longer exists. These are the main pages:</p>
+        <ul>
+          <li><a href="/en">Home</a></li>
+          <li><a href="/en/pricing">Pricing</a></li>
+          <li><a href="/en/whatsapp-ai-assistant">WhatsApp AI assistant</a></li>
+          <li><a href="/en/audit">Book the free audit</a></li>
+        </ul>
+      </section>
+    </main>
   </body>
 </html>

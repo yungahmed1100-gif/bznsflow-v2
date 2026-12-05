@@ -13,8 +13,9 @@ export function Seo({
   const canonical = urlFor(path, lang);
   const enUrl = urlFor(path, 'en');
   const arUrl = urlFor(path, 'ar');
-  const ogLocale = lang === 'ar' ? 'ar_AE' : 'en_US';
-  const ogLocaleAlt = lang === 'ar' ? 'en_US' : 'ar_AE';
+  // ar_AR is Facebook's Arabic locale; ar_AE is not one it recognises.
+  const ogLocale = lang === 'ar' ? 'ar_AR' : 'en_US';
+  const ogLocaleAlt = lang === 'ar' ? 'en_US' : 'ar_AR';
 
   return (
     <>
@@ -31,8 +32,8 @@ export function Seo({
         }
       />
 
-      {/* Reciprocal hreflang — English is the primary/default language
-          (worldwide English-first targeting); Arabic is the alternate. */}
+      {/* Reciprocal hreflang. Arabic is the primary language (no prefix);
+          x-default sends visitors who read neither to English. */}
       <link rel="alternate" hrefLang="ar" href={arUrl} />
       <link rel="alternate" hrefLang="en" href={enUrl} />
       <link rel="alternate" hrefLang="x-default" href={enUrl} />

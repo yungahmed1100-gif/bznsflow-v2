@@ -235,3 +235,68 @@
     justify-content: center;
   }
 }
+
+/* What the audit is (AuditInfo, 2026-12-05): a plain document under the card. */
+.audit-info {
+  max-inline-size: 760px;
+  margin: var(--space-10) auto 0;
+  padding-inline: var(--space-2);
+  color: var(--text-secondary);
+}
+.audit-info h2 {
+  margin: var(--space-8) 0 var(--space-3);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+.audit-info h2:first-child {
+  margin-block-start: 0;
+}
+.audit-info-steps {
+  display: grid;
+  gap: var(--space-2);
+  padding-inline-start: var(--space-5);
+  line-height: 1.7;
+  list-style: decimal;
+}
+.audit-info-quote {
+  margin: var(--space-6) 0 0;
+  padding: var(--space-5);
+  background: var(--bg-card);
+  border: 1px solid var(--border-hover);
+  border-radius: var(--radius-md);
+}
+.audit-info-quote blockquote {
+  margin: 0 0 var(--space-2);
+}
+.audit-info-quote p {
+  margin: 0;
+  line-height: 1.7;
+  color: var(--text-primary);
+}
+.audit-info-quote figcaption {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.audit-info-faq {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+}
+.audit-info-faq dt {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.audit-info-faq dd {
+  margin: var(--space-1, 4px) 0 0;
+  line-height: 1.7;
+}
+.audit-info a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  font-weight: 700;
+  color: var(--blue-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

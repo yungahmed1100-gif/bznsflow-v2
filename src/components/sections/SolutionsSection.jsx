@@ -40,7 +40,7 @@ export function SolutionsSection({ t, trackEvent }) {
 
         <div className="solutions-cta" data-reveal>
           <a
-            href={waLink(t.sol_cta)}
+            href={waLink(t.wa_msg_solutions)}
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-primary btn-large"

@@ -197,6 +197,24 @@
       ]
     },
     {
+      "source": "/__spa-fallback",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/__spa-fallback.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
       "source": "/mcp",
       "headers": [
         {

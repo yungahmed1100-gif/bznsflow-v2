@@ -32,6 +32,14 @@ const META_EVENTS = {
   // Booking a call on the Google calendar.
   HeroCallClick: { name: 'Schedule' },
   AboutCallClick: { name: 'Schedule' },
+  // Audit buttons on the buyer-intent pages (src/pages/SeoPage.jsx): the same
+  // booking intent as the home page's audit buttons.
+  PageAuditClick: { name: 'Schedule' },
+  // Completed outcomes (2026-12-05). Custom for now, so running campaigns that
+  // optimise for the click-level Schedule event are not disturbed; switch the
+  // ad optimisation to these deliberately.
+  AuditBooked: { name: 'AuditBooked', custom: true },
+  ApexRequestSubmit: { name: 'ApexRequestSubmitted', custom: true },
   // Engagement signals, not conversions — kept custom so they can never be
   // mistaken for one in Ads Manager.
   ChatOpen: { name: 'ChatOpened', custom: true },

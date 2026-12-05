@@ -6,6 +6,7 @@ import '../styles/legal.css';
 import '../styles/audit.css';
 import '../styles/apex.css';
 import { homePath, otherLanguagePath } from '../lib/paths';
+import { trackEvent } from '../lib/analytics';
 
 // Apex (Ahmed, 2026-10-27): custom enterprise solutions by request. A company names the agent functions it
 // needs; the request reaches Ahmed by email and in /owner/apex, and he scopes and quotes it. Same frame and
@@ -168,6 +169,7 @@ export default function ApexRequest({ lang = 'ar' }) {
       const body = await response.json();
       if (!response.ok || !body.ok) throw Object.assign(new Error('send'), { reason: body.reason });
       setSent(true);
+      trackEvent('ApexRequestSubmit', { lang });
     } catch (e) {
       setError(c.errors[e.reason] || c.errors.default);
     } finally {

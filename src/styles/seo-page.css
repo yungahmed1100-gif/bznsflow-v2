@@ -1,0 +1,585 @@
+/* Buyer-intent pages (src/pages/SeoPage.jsx). Built on legal.css: the same
+ * paper ground, card sheet and type, plus a header with the main pages, an
+ * answer-first summary, price cards, client quotes and an FAQ.
+ *
+ * The Ledger rules hold: tokens from base.css only, hard ink offsets instead of
+ * soft shadows, no gradients or blur, colour only where it carries meaning
+ * (blue = interactive, green = done/included). Logical properties throughout,
+ * so RTL needs no overrides beyond icon mirroring.
+ */
+
+.sp-page {
+  min-block-size: 100vh;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+/* The global [dir='rtl'] rule in base.css adds a header gap to every RTL
+   element; none of it belongs inside these pages. */
+.sp-page [dir='rtl'],
+.sp-page [lang='ar'] {
+  margin-bottom: 0;
+}
+
+.sp-skip {
+  position: absolute;
+  inset-inline-start: var(--space-4);
+  inset-block-start: -100px;
+  z-index: 10;
+  padding: var(--space-2) var(--space-4);
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  border-radius: var(--radius-sm);
+}
+.sp-skip:focus {
+  inset-block-start: var(--space-4);
+}
+
+/* ── Header ───────────────────────────────────────────────────────────────── */
+
+.sp-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+  max-inline-size: 1080px;
+  margin-inline: auto;
+  padding: var(--space-5) var(--container-pad);
+}
+
+.sp-nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  order: 3;
+  inline-size: 100%;
+}
+
+.sp-nav-links a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-block-end: 2px solid transparent;
+  transition:
+    color var(--transition),
+    border-color var(--transition);
+}
+.sp-nav-links a:hover,
+.sp-nav-links a[aria-current='page'] {
+  color: var(--text-primary);
+  border-block-end-color: var(--text-primary);
+}
+
+.sp-nav-end {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.sp-nav-cta {
+  padding: 10px 16px;
+}
+
+/* One header row on phones: the language pill shows a short code below 480px,
+   so the brand, pill and audit button fit without wrapping. */
+.sp-lang-short {
+  display: none;
+}
+@media (max-width: 479px) {
+  .sp-lang-long {
+    display: none;
+  }
+  .sp-lang-short {
+    display: inline;
+  }
+  .sp-nav-cta {
+    padding: 9px 12px;
+  }
+}
+
+@media (min-width: 900px) {
+  .sp-nav-links {
+    order: 0;
+    inline-size: auto;
+  }
+}
+
+.sp-page a:focus-visible,
+.sp-page summary:focus-visible {
+  outline: 2px solid #2f6ea3;
+  outline-offset: 3px;
+}
+
+/* ── Breadcrumbs ──────────────────────────────────────────────────────────── */
+
+.sp-main {
+  padding-inline: var(--container-pad);
+  padding-block-end: var(--space-16);
+}
+
+.sp-crumbs {
+  max-inline-size: 76ch;
+  margin-inline: auto;
+  margin-block-end: var(--space-4);
+  font-size: 0.85rem;
+}
+.sp-crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0;
+  list-style: none;
+}
+.sp-crumbs li:not(:last-child)::after {
+  content: '/';
+  margin-inline-start: 6px;
+  color: var(--text-muted);
+}
+.sp-crumbs a {
+  color: #2f6ea3;
+}
+.sp-crumbs [aria-current] {
+  color: var(--text-secondary);
+}
+
+/* ── The sheet ────────────────────────────────────────────────────────────── */
+
+.sp-article {
+  max-inline-size: 76ch;
+  margin-inline: auto;
+  padding: var(--space-10) var(--space-8);
+  color: var(--text-secondary);
+  background: var(--bg-card);
+  border: 1px solid var(--text-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-raised);
+}
+
+.sp-article p {
+  margin-block: 0 var(--space-4);
+  font-size: 1rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.sp-h1 {
+  font-size: clamp(1.8rem, 1.2rem + 2.4vw, 2.6rem);
+  text-wrap: balance;
+}
+
+/* The answer a search engine or an AI answer can quote whole. */
+.sp-answer {
+  margin-block: var(--space-2) var(--space-6);
+  padding: var(--space-5) var(--space-6);
+  background: var(--bg-primary);
+  border: 1px solid var(--border-hover);
+  border-radius: var(--radius-md);
+}
+.sp-answer p {
+  margin: 0;
+  font-size: 1.06rem;
+  color: var(--text-primary);
+}
+.sp-answer .sp-answer-label {
+  margin-block-end: var(--space-2);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+[lang='ar'] .sp-answer .sp-answer-label {
+  letter-spacing: normal;
+}
+
+.sp-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+  margin-block-end: var(--space-2);
+}
+
+[dir='rtl'] .sp-flip {
+  transform: scaleX(-1);
+}
+
+/* ── Facts ────────────────────────────────────────────────────────────────── */
+
+.sp-facts {
+  display: grid;
+  gap: var(--space-3);
+  margin-block: var(--space-8) 0;
+  padding: var(--space-5) 0;
+  list-style: none;
+  border-block: 1px solid var(--border);
+}
+.sp-facts li {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+.sp-facts svg {
+  flex: none;
+  margin-block-start: 4px;
+  color: var(--green-ink);
+}
+
+/* ── Price cards ──────────────────────────────────────────────────────────── */
+
+.sp-prices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: var(--space-4);
+  margin-block: var(--space-8) 0;
+  padding: 0;
+  list-style: none;
+}
+.sp-price {
+  padding: var(--space-5);
+  background: var(--bg-primary);
+  border: 1px solid var(--text-primary);
+  border-radius: var(--radius-md);
+}
+.sp-price:first-child {
+  background: var(--bg-card);
+  box-shadow: var(--shadow-raised);
+}
+.sp-price-name {
+  margin: 0 0 var(--space-2);
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+.sp-article .sp-price-amount {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+.sp-article .sp-price-alt {
+  margin-block: var(--space-1, 4px) var(--space-4);
+  font-size: 0.85rem;
+  color: var(--green-ink);
+}
+.sp-price ul {
+  display: grid;
+  gap: var(--space-2);
+  padding-inline-start: var(--space-4);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  list-style: disc;
+}
+
+/* ── Hub cards ────────────────────────────────────────────────────────────── */
+
+.sp-children {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-4);
+  margin-block: var(--space-8) 0;
+  padding: 0;
+  list-style: none;
+}
+.sp-children a {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  padding: var(--space-5);
+  color: inherit;
+  text-decoration: none;
+  background: var(--bg-primary);
+  border: 1px solid var(--text-primary);
+  border-radius: var(--radius-md);
+  transition:
+    box-shadow var(--transition-press),
+    transform var(--transition-press);
+}
+.sp-children a:hover {
+  box-shadow: var(--shadow-raised);
+  transform: translate(calc(-2px * var(--x-sign)), -2px);
+}
+.sp-children h2 {
+  margin: 0 0 var(--space-2);
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+.sp-children p {
+  flex: 1;
+  font-size: 0.92rem;
+}
+.sp-more {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  font-weight: 700;
+  color: #2f6ea3;
+}
+
+/* ── Sections ─────────────────────────────────────────────────────────────── */
+
+.sp-steps {
+  display: grid;
+  gap: var(--space-3);
+  margin-block: 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.sp-steps li {
+  position: relative;
+  padding-inline-start: 44px;
+  line-height: 1.7;
+  counter-increment: step;
+}
+.sp-steps li::before {
+  content: counter(step);
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0;
+  display: grid;
+  place-items: center;
+  inline-size: 30px;
+  block-size: 30px;
+  font-weight: 800;
+  color: var(--text-primary);
+  border: 1px solid var(--text-primary);
+  border-radius: 50%;
+}
+
+.sp-table td,
+.sp-table th {
+  min-inline-size: 110px;
+}
+
+/* ── Quotes ───────────────────────────────────────────────────────────────── */
+
+.sp-quote {
+  margin: var(--space-8) 0 0;
+  padding: var(--space-6);
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.sp-quote blockquote {
+  margin: 0 0 var(--space-4);
+}
+.sp-quote blockquote p {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.7;
+  color: var(--text-primary);
+}
+.sp-quote figcaption {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  font-size: 0.88rem;
+}
+.sp-quote figcaption img {
+  flex: none;
+  inline-size: 40px;
+  block-size: 40px;
+  object-fit: contain;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+}
+.sp-quote figcaption > span {
+  display: grid;
+}
+.sp-quote figcaption strong {
+  color: var(--text-primary);
+}
+.sp-quotes {
+  display: grid;
+  gap: var(--space-4);
+}
+.sp-quotes .sp-quote {
+  margin: 0;
+}
+
+/* ── FAQ ──────────────────────────────────────────────────────────────────── */
+
+.sp-faq details {
+  border-block-end: 1px solid var(--border);
+}
+.sp-faq summary {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: 56px;
+  padding-block: var(--space-3);
+  cursor: pointer;
+  list-style: none;
+}
+.sp-faq summary::-webkit-details-marker {
+  display: none;
+}
+.sp-faq summary h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+.sp-faq summary svg {
+  flex: none;
+  transition: transform var(--transition);
+}
+.sp-faq details[open] summary svg {
+  transform: rotate(180deg);
+}
+.sp-faq details p {
+  padding-block-end: var(--space-2);
+}
+
+/* ── Closing band and related links ───────────────────────────────────────── */
+
+.sp-band {
+  margin-block-start: var(--space-10);
+  padding: var(--space-8) var(--space-6);
+  color: var(--bg-primary);
+  background: var(--text-primary);
+  border-radius: var(--radius-md);
+}
+.sp-band h2 {
+  margin: 0 0 var(--space-2);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--bg-primary);
+}
+.sp-article .sp-band p {
+  color: var(--bg-primary);
+  opacity: 0.86;
+}
+.sp-band .btn-primary {
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  border-color: var(--bg-primary);
+  box-shadow: calc(4px * var(--x-sign)) 4px 0 var(--accent-blue);
+}
+.sp-band .btn-ghost {
+  color: var(--bg-primary);
+  border-color: var(--bg-primary);
+}
+.sp-band .btn-ghost:hover {
+  color: var(--text-primary);
+  background: var(--bg-primary);
+}
+.sp-band a:focus-visible {
+  outline-color: var(--bg-primary);
+}
+
+.sp-related {
+  margin-block-start: var(--space-8);
+}
+.sp-related h2 {
+  margin: 0 0 var(--space-3);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.sp-related ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+.sp-related a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 40px;
+  padding: 0 var(--space-4);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-decoration: none;
+  border: 1px solid var(--text-primary);
+  border-radius: var(--radius-pill);
+  transition:
+    background-color var(--transition),
+    color var(--transition);
+}
+.sp-related a:hover {
+  color: var(--bg-primary);
+  background: var(--text-primary);
+}
+
+/* ── Footer ───────────────────────────────────────────────────────────────── */
+
+.sp-footer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-6);
+  max-inline-size: 1080px;
+  margin-inline: auto;
+  padding: var(--space-10) var(--container-pad) var(--space-12);
+  border-block-start: 1px solid var(--border-hover);
+}
+.sp-footer h2 {
+  margin: 0 0 var(--space-3);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+[lang='ar'] .sp-footer h2 {
+  letter-spacing: normal;
+}
+.sp-footer ul {
+  display: grid;
+  gap: 2px;
+  padding: 0;
+  list-style: none;
+}
+.sp-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 36px;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+.sp-footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sp-copy {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* ── Small screens ────────────────────────────────────────────────────────── */
+
+@media (max-width: 560px) {
+  .sp-article {
+    padding: var(--space-6) var(--space-5);
+  }
+  .sp-cta-row .btn {
+    justify-content: center;
+    inline-size: 100%;
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-children a,
+  .sp-faq summary svg {
+    transition: none;
+  }
+}

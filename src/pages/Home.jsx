@@ -20,6 +20,7 @@ import { ChatWidget } from '../components/chat/ChatWidget';
 import { TiersSection } from '../components/sections/TiersSection';
 import { AboutSection } from '../components/sections/AboutSection';
 import { FAQSection } from '../components/sections/FAQSection';
+import { TestimonialsSection } from '../components/sections/TestimonialsSection';
 import { Footer } from '../components/layout/Footer';
 import { StickyMobileCTA } from '../components/ui/StickyMobileCTA';
 import { PlaybookModal } from '../components/ui/PlaybookModal';
@@ -110,6 +111,7 @@ export default function Home({ lang: routeLang = 'ar' }) {
         <HeroSection t={t} auditHref={auditPath(lang)} trackEvent={trackEvent} />
         <div className="lp-sheets">
           <TiersSection t={t} tiers={activeTiers} lang={lang} trackEvent={trackEvent} />
+          <TestimonialsSection lang={lang} />
           <AboutSection t={t} auditHref={auditPath(lang)} trackEvent={trackEvent} />
           <FAQSection t={t} trackEvent={trackEvent} />
           <SolutionsSection t={t} trackEvent={trackEvent} />

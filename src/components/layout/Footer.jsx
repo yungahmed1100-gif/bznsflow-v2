@@ -2,8 +2,19 @@ import React from 'react';
 import { Icon } from '../ui/Icon';
 import { MetaVerified } from '../ui/MetaVerified';
 import { localePath } from '../../lib/paths';
+import { SEO_UI } from '../../content/seo-pages/chrome';
+
+// The buyer-intent pages, linked from every home page footer so none is an orphan.
+const FOOTER_SERVICE_PAGES = [
+  '/whatsapp-ai-assistant',
+  '/instagram-ai-assistant',
+  '/whatsapp-business-api',
+  '/compare',
+];
+const FOOTER_COMPANY_PAGES = ['/pricing', '/industries', '/customers', '/about'];
 
 export function Footer({ t, lang, auditHref, WHATSAPP_URL, onSmoothScroll }) {
+  const pageName = path => SEO_UI[lang === 'en' ? 'en' : 'ar'].pageNames[path];
   return (
     <>
       <footer className="footer" id="footer">
@@ -47,6 +58,11 @@ export function Footer({ t, lang, auditHref, WHATSAPP_URL, onSmoothScroll }) {
                     {t.footer_nav_2}
                   </a>
                 </li>
+                {FOOTER_COMPANY_PAGES.map(path => (
+                  <li key={path}>
+                    <a href={localePath(lang, path)}>{pageName(path)}</a>
+                  </li>
+                ))}
                 <li>
                   <a href={localePath(lang, '/services')}>{lang === 'en' ? 'Service Scope' : 'نطاق الخدمات'}</a>
                 </li>
@@ -64,29 +80,14 @@ export function Footer({ t, lang, auditHref, WHATSAPP_URL, onSmoothScroll }) {
             <div className="footer-col">
               <h3 className="footer-heading">{t.footer_services_heading}</h3>
               <ul className="footer-links">
-                <li>
-                  <a href="#tiers" onClick={e => onSmoothScroll(e, '#tiers')}>
-                    {t.footer_svc_1}
-                  </a>
-                </li>
-                <li>
-                  <a href="#solutions" onClick={e => onSmoothScroll(e, '#solutions')}>
-                    {t.footer_svc_2}
-                  </a>
-                </li>
+                {FOOTER_SERVICE_PAGES.map(path => (
+                  <li key={path}>
+                    <a href={localePath(lang, path)}>{pageName(path)}</a>
+                  </li>
+                ))}
                 <li>
                   <a href="#solutions" onClick={e => onSmoothScroll(e, '#solutions')}>
-                    {t.footer_svc_3}
-                  </a>
-                </li>
-                <li>
-                  <a href="#solutions" onClick={e => onSmoothScroll(e, '#solutions')}>
-                    {t.footer_svc_4}
-                  </a>
-                </li>
-                <li>
-                  <a href="#solutions" onClick={e => onSmoothScroll(e, '#solutions')}>
-                    {t.footer_svc_5}
+                    {t.footer_nav_2}
                   </a>
                 </li>
               </ul>

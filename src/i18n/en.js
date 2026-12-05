@@ -3,6 +3,8 @@ export default {
   nav_tagline: 'Growth Engineers',
   nav_solution: 'Solutions',
   nav_about: 'Why Us',
+  nav_pricing: 'Pricing',
+  nav_industries: 'Industries',
   nav_signin: 'Sign in',
   nav_settings: 'Settings',
   nav_workspace: 'My workspace',
@@ -10,7 +12,7 @@ export default {
   skip_to_content: 'Skip to main content',
   lang_label: 'Choose language',
   hero_badge: 'Done-for-you AI and automation for businesses in Oman and across the GCC, in Arabic and English.',
-  hero_headline: 'Qualified inquiries.<br /><span class="mark">A clear next step.</span>',
+  hero_headline: 'Qualified inquiries. <br /><span class="mark">A clear next step.</span>',
   hero_sub:
     'Layla answers your WhatsApp and Instagram inquiries from the business facts you approve, asks your qualifying questions, and hands you the conversation and the customer record, ready for your next step.',
   hero_cta_primary: 'Get my free audit',
@@ -110,11 +112,12 @@ export default {
     'Your business facts, your services and prices, and a WhatsApp or Instagram account to connect. We set it up with you, and Layla starts once you approve and publish.',
   faq_q6: 'How is it priced?',
   faq_a6:
-    'A one-time setup and a monthly service, with a 90-day minimum. Messaging and AI usage are billed at cost. We share the price for your scope on the free audit.',
+    'Catalyst is OMR 9 a month or OMR 89 a year, paid online by card, with no setup fee and no minimum term. Ascend is OMR 29 a month or OMR 289 a year. Meta’s own WhatsApp charges are separate; we explain how they apply on the free audit.',
 
   wa_msg_hero: "Hi BznsFlow 👋 I'd like the free audit for my business.",
   wa_msg_plan: "Hi BznsFlow, I'd like to hear about {plan}.",
   wa_msg_faq: 'Hi BznsFlow, I have a quick question before we start.',
+  wa_msg_solutions: "Hi BznsFlow, I'd like to discuss a project beyond Catalyst for my business.",
   wa_msg_about: "Hi BznsFlow, I'd like to learn how you'd set this up for my business.",
   wa_cta: 'Chat on WhatsApp',
 
@@ -212,7 +215,9 @@ export default {
   stat_1_value: 'Your approved facts',
   stat_2_value: 'Your qualifying questions',
   stat_3_value: 'The chat and customer record',
-  tiers_note: 'Pricing is shared on your free audit, together with the scope agreed for your business.',
+  tiers_note:
+    'Catalyst and Ascend are paid online by card; Catalyst has no setup fee and no minimum term. Apex is quoted after scoping.',
+  tiers_pricing_link: 'Full pricing and what each plan includes',
   tier_available: 'Available now',
   tier_soon: 'In preparation',
   tier_show_details: 'Show examples and ROI',

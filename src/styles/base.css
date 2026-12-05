@@ -122,7 +122,7 @@ html {
 }
 
 body {
-  font-family: 'Poppins', 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'Poppins', 'Poppins Fallback', 'Helvetica Neue', Arial, sans-serif;
   background-color: var(--bg-primary);
   color: var(--text-primary);
   line-height: 1.6;

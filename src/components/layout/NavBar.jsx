@@ -172,6 +172,18 @@ export function NavBar({
                 {t.nav_solution}
               </a>
             </li>
+            {/* Real pages, not anchors: the pricing and industry pages answer the
+                questions people search for, and the nav is their strongest link. */}
+            <li>
+              <a href={localePath(lang, '/pricing')} className="nav-link">
+                {t.nav_pricing}
+              </a>
+            </li>
+            <li>
+              <a href={localePath(lang, '/industries')} className="nav-link">
+                {t.nav_industries}
+              </a>
+            </li>
 
             <li
               className={`lang-selector ${isLangOpen ? 'open' : ''}`}

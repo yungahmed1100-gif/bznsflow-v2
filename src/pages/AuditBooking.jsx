@@ -5,6 +5,8 @@ import { AUDIT_SLOT_MIN } from '../../config/audit.js';
 import '../styles/legal.css';
 import '../styles/audit.css';
 import { homePath, otherLanguagePath } from '../lib/paths';
+import { trackEvent } from '../lib/analytics';
+import { AuditInfo } from '../components/business/AuditInfo';
 
 const COPY = {
   en: {
@@ -164,6 +166,9 @@ export default function AuditBooking({ lang = 'ar' }) {
       const body = await response.json();
       if (!response.ok || !body.ok) throw Object.assign(new Error('book'), { reason: body.reason });
       setBooked(slot);
+      // The completed booking, not the click towards it. No personal data: the
+      // industry is a fixed list value and the language is the page's.
+      trackEvent('AuditBooked', { lang, industry: form.industry || 'unspecified' });
     } catch (e) {
       setError(c.errors[e.reason] || c.errors.default);
       if (['slot_taken', 'invalid_slot'].includes(e.reason)) {
@@ -340,6 +345,7 @@ export default function AuditBooking({ lang = 'ar' }) {
           </>
         )}
       </article>
+      {!booked && <AuditInfo lang={lang} />}
     </main>
   );
 }

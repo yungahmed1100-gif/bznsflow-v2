@@ -1,6 +1,6 @@
 # BznsFlow
 
-> BznsFlow builds and operates AI and automation for small and medium businesses in Oman and across the GCC. Catalyst handles customer inquiries on WhatsApp and Instagram. Ascend adds a free lead capture website as a gift, sector operations and owner-approved offers. Ascend also includes Rasil for owner-approved email campaigns. Arabic and English are supported. Scope, pricing and access are agreed with the team.
+> BznsFlow builds and operates AI and automation for small and medium businesses in Oman and across the GCC. Catalyst handles customer inquiries on WhatsApp and Instagram. Ascend adds a free lead capture website as a gift, sector operations and owner-approved offers. Ascend also includes Rasil for owner-approved email campaigns. Arabic and English are supported. Catalyst is OMR 9 a month or OMR 89 a year (no setup fee, no minimum term); Ascend is OMR 29 a month or OMR 289 a year; Apex is quoted after scoping.
 
 ## Available services
 
@@ -12,7 +12,21 @@ Quotes and offers that require approval are not sent as approved prices until th
 
 ## Sectors
 
-Ascend sector workspaces include retail, phones and electronics, dental, real estate, construction, automotive, fitness and media production. The workflow, acceptance checks and automatic actions are agreed per business. A sector workspace is not evidence of a customer's achieved result.
+Ascend sector workspaces include retail, phones and electronics, dental, real estate, construction, automotive, fitness, media production and air conditioning. The workflow, acceptance checks and automatic actions are agreed per business. A sector workspace is not evidence of a customer's achieved result.
+
+## Answers to common questions
+
+Each page opens with a short answer, then details, a table where useful and an FAQ. Full text of all of them: [llms-full.txt](https://www.bznsflowai.com/llms-full.txt).
+
+- [Pricing](https://www.bznsflowai.com/en/pricing) ([Arabic](https://www.bznsflowai.com/pricing)): what Catalyst, Ascend and Apex cost and include, and what is charged separately.
+- [WhatsApp AI assistant](https://www.bznsflowai.com/en/whatsapp-ai-assistant) ([Arabic](https://www.bznsflowai.com/whatsapp-ai-assistant)): how Layla answers and qualifies WhatsApp inquiries, setup steps and limits.
+- [Instagram DM assistant](https://www.bznsflowai.com/en/instagram-ai-assistant) ([Arabic](https://www.bznsflowai.com/instagram-ai-assistant)): Layla on Instagram direct messages; DMs only.
+- [WhatsApp Business API explained](https://www.bznsflowai.com/en/whatsapp-business-api) ([Arabic](https://www.bznsflowai.com/whatsapp-business-api)): app vs API, the 24-hour window, how Meta charges, connecting a number in Oman.
+- [Compare options](https://www.bznsflowai.com/en/compare) ([Arabic](https://www.bznsflowai.com/compare)): WhatsApp auto-replies vs chatbot builders vs hiring vs Layla.
+- [Industries](https://www.bznsflowai.com/en/industries) ([Arabic](https://www.bznsflowai.com/industries)): [real estate](https://www.bznsflowai.com/en/industries/real-estate), [retail](https://www.bznsflowai.com/en/industries/retail), [car workshops](https://www.bznsflowai.com/en/industries/automotive), [air conditioning](https://www.bznsflowai.com/en/industries/air-conditioning), [gyms](https://www.bznsflowai.com/en/industries/fitness).
+- [Customers](https://www.bznsflowai.com/en/customers) ([Arabic](https://www.bznsflowai.com/customers)): client quotes published with approval, and one measured result with its source and window.
+- [About BznsFlow](https://www.bznsflowai.com/en/about) ([Arabic](https://www.bznsflowai.com/about)): who we are, the founder and the Meta Verified Tech Provider credential.
+- [Free audit booking](https://www.bznsflowai.com/en/audit) ([Arabic](https://www.bznsflowai.com/audit)): a free 30-minute call about your business and customer inquiries.
 
 ## Learn about BznsFlow
 
@@ -24,6 +38,7 @@ Ascend sector workspaces include retail, phones and electronics, dental, real es
 - [Company and contact — English](https://www.bznsflowai.com/en/contact): sales, account and complaint contacts.
 - [Help and support — Arabic](https://www.bznsflowai.com/support): setup, troubleshooting and service requests.
 - [Help and support — English](https://www.bznsflowai.com/en/support): how to report an issue or request a change.
+- [Apex request — Arabic](https://www.bznsflowai.com/apex): custom enterprise solutions by request.
 - [SME operating playbook — Arabic](https://www.bznsflowai.com/playbook): business workflow guide.
 - [SME operating playbook — English](https://www.bznsflowai.com/en/playbook): English guide landing page.
 
@@ -39,4 +54,4 @@ Ascend sector workspaces include retail, phones and electronics, dental, real es
 - [WhatsApp](https://wa.me/201036755930): discuss a free audit of your business and customer funnel.
 - [Email](mailto:ahmed@bznsflowai.com): ahmed@bznsflowai.com.
 
-Pricing, usage charges, delivery, support, renewal and cancellation terms are confirmed in the written agreement. This summary does not replace that agreement or the policies above.
+Published plan prices are on the pricing page. Meta's own messaging charges, delivery, support and any engagement-specific terms are confirmed in writing. This summary does not replace that agreement or the policies above.

@@ -1,89 +1,53 @@
-# Keyword & page strategy — English-first, worldwide
+# Keyword and page strategy: Oman and the GCC, Arabic first
 
-Source: 2,690 unique Google autocomplete suggestions across 12 seeds (972 requests,
-0 failures). Full data in `keywords/all-keywords.txt`, clusters in
-`keywords/clusters.md`. No volume figures — no paid tool access — so **intent, not
-volume, sets the build order**. Intent is readable directly from the query.
+**Updated 2026-12-05.** This replaces the September plan, which aimed at English speakers worldwide and at "AI receptionist" and voice. BznsFlow does not offer voice. Its market is owner-run SMEs in Oman and the GCC, and they buy in Arabic first. The September data stays in `keywords/all-keywords.txt` and `keywords/clusters.md` for reference.
 
-## Cluster sizes
+## Where we start (Search Console, 1 Sep to 4 Dec 2026)
 
-| Intent | Queries | Owning page |
-|---|---|---|
-| Commercial ("best/top/software/for small business") | 427 | Service pages |
-| **Cost ("cost / pricing / how much")** | **379** | `/pricing` |
-| Question ("how/what/why…") | 274 | `/blog/*` |
-| Vertical (industry-named) | 93 | `/ai-receptionist/<industry>` |
-| Comparison ("vs / alternative") | 23 | `/vs/*`, `/alternatives/*` |
-| Excluded as wrong-intent (jobs, courses, salaries) | 131 | — |
+- **261 impressions and 70 clicks.** Every query was a brand search: "bzns", "bznsbuilder", "bzns whatsapp".
+- **No visibility for buyer queries.**
+- 86 of the impressions came from Oman, which also produced all 70 clicks. Egypt (66 impressions) and Saudi Arabia (21) follow.
+- **Sitemap:** Google reads `/sitemap.xml`. A stale homepage entry is still submitted as a second sitemap; Ahmed should delete it in Search Console.
 
-## What the data actually says
+## New data: `keywords/harvest-gcc.mjs`
 
-**1. Cost is the single largest buyer cluster (379 queries).** `ai receptionist cost`,
-`ai receptionist cost per month`, `ai receptionist pricing`, `ai answering service cost
-per month`, `ai voice agent cost per minute`, `average cost for ai receptionist`,
-`ai receptionist for small business cost`. The site currently has pricing tiers buried
-in a homepage anchor and **no indexable pricing page at all**. This is the biggest
-single gap between demand and what exists.
+Google autocomplete with `hl=ar&gl=om` and `hl=en&gl=om` returned 596 unique suggestions (`keywords/gcc-keywords.txt`). Autocomplete shows what people ask, not how often, so read it for intent, not volume.
 
-**2. `ai receptionist vs human receptionist` is a genuinely winnable #1.** It appears in
-several forms (`ai vs human receptionist`, and an Australia-qualified variant).
-Incumbent vendors avoid writing this page honestly because the honest answer is
-nuanced. That is exactly why it ranks for whoever writes it well.
+| Cluster (what people type) | Owning page |
+| --- | --- |
+| رد آلي واتساب، بوت رد آلي واتساب، كيف اسوي رد آلي واتساب، شات بوت واتساب، whatsapp chatbot for business, chatbot whatsapp arabic | `/whatsapp-ai-assistant` |
+| ما هو واتساب API، whatsapp api how it works, whatsapp api oman, whatsapp business api vs app | `/whatsapp-business-api` |
+| سعر واتساب API، whatsapp api pricing, whatsapp api how much, cost of whatsapp chatbot, ai customer service price | `/pricing` (Meta's own charges are explained on `/whatsapp-business-api`) |
+| بوت رد تلقائي انستقرام، instagram dm automation | `/instagram-ai-assistant` |
+| شات بوت واتساب مجاني، free whatsapp chatbot, ai customer service vs human, chatbot vs ai | `/compare` |
+| ai services for real estate agents, ai answering service for real estate | `/industries/real-estate` |
+| sector + WhatsApp (stores, workshops, AC, gyms) | `/industries/*` |
+| arabic ai customer service | `/whatsapp-ai-assistant`, `/about` |
 
-**3. There is a whole WhatsApp-API comparison cluster nobody here is serving.**
-`whatsapp business api vs twilio`, `whatsapp business api vs cloud api`,
-`whatsapp business api vs whatsapp business app`, `alternative to whatsapp business
-api`, `best alternatives to whatsapp business api`. BznsFlow does WhatsApp automation
-as a core service. These are high-intent, low-competition, and directly adjacent.
+Some clusters we ignore on purpose:
 
-**4. Verticals rank by real demand — and it is medical, not what the site targets.**
+- **"free" queries.** We don't offer a free plan. `/compare` answers them honestly: the app's auto-replies are free and fixed, and anything smarter costs at least Meta's charges.
+- **Navigational queries for other brands**, such as "oman air whatsapp".
 
-| Vertical | Queries |
-|---|---|
-| medical / healthcare / doctor / clinic | 33 |
-| dental / dentist | 15 |
-| real estate / property / realtor | 11 |
-| legal / law firm / lawyer / attorney | 7 |
-| hvac / plumbing / contractor | 7 |
-| hotel | 5 |
-| restaurant | 4 |
+## How every page is written
 
-The current `meta keywords` weighted restaurants, cafés and bakeries heavily. The
-demand data does not support that for a worldwide English audience — **medical and
-dental dominate**, then real estate. Build in demand order.
+1. **One page per question.** How closely a page answers the question asked is the strongest citation signal in the AEO research.
+2. **The answer comes first.** Every page opens with a two-to-three-sentence answer AI answer engines can quote whole. Prices and dates are stated outright, which the research links to more citations.
+3. **Each section stands alone,** under a heading phrased as a question. Tables only where a comparison helps.
+4. **The visible FAQ is mirrored in `FAQPage` schema,** alongside `BreadcrumbList`, `WebPage` and a schema type that fits the page (`OfferCatalog`, `Service`, `Article`, `AboutPage`, `CollectionPage`). No rating markup.
+5. **Claims come only from the vault:** `Market/Pricing`, `Market/Product-Marketing-Context`, `Resources/Tech-Stack` and verbatim `Testimonials`. `tests/seo-pages.test.mjs` checks prices against `config/billing-plans.js` and blocks forbidden claims.
+6. **No orphans:** at least three internal links in to every page. The header, footer and related links enforce this.
+7. **Arabic and English:** Arabic first, with the English page under `/en`. Both go into the sitemap with reciprocal hreflang.
 
-## Build order
+## Not done yet (in order)
 
-Ranked by (demand × intent) ÷ competition:
+1. **Off-site authority.** The research ranks earned media, reviews and directories above anything we can do on our own pages. Next steps: Google Business Profile, Omani business directories, LinkedIn articles, and answers in relevant Reddit and Arabic community threads.
+2. **Bing Webmaster Tools.** Import the site from Search Console; Bing feeds ChatGPT search and Copilot. After each release, run `node scripts/indexnow-ping.mjs`.
+3. **More pages, if the data supports them:** Saudi and UAE pages, more sectors (clinics only once that pack is released), and a case study per client who approves one.
+4. **Measurement:** the prompt set in `ai-visibility-prompts.md`, run three times a month.
 
-| # | Page | Targets | Why first |
-|---|---|---|---|
-| 1 | `/pricing` | 379-query cost cluster | Largest cluster, zero current coverage |
-| 2 | `/vs/human-receptionist` | `ai receptionist vs human receptionist` | Winnable #1; incumbents won't write it honestly |
-| 3 | `/ai-receptionist` | `ai receptionist`, `for small business` | Core money page; anchors the whole cluster |
-| 4 | `/whatsapp-automation` + `/vs/twilio` | WhatsApp API comparison cluster | Low competition, directly adjacent to the service |
-| 5 | `/ai-receptionist/medical` | 33 medical queries | Highest-demand vertical |
-| 6 | `/ai-receptionist/dental` | 15 dental queries | Second vertical |
-| 7 | `/ai-voice-agent` | `ai voice agent cost/pricing/per minute` | Distinct product, distinct cluster |
-| 8 | `/ai-receptionist/real-estate` | 11 queries | Third vertical |
-| 9 | Case studies ×8 | brand + proof | `public/clients/` already holds 8 logos, unused |
-| 10 | `/blog/*` | 274 question queries | Internal-link engine feeding 1–9 |
+## Expectations
 
-## Non-negotiable per page
-
-- One `<h1>` carrying the target query in natural language
-- Title ≤60 chars, description ≤160, both unique (the audit enforces this)
-- Real contextual internal links in **and** out — the site currently has zero
-  page-to-page links, only `#anchors`. New pages must not ship as orphans.
-- `BreadcrumbList` schema; `Offer` schema on `/pricing`
-- Answer the query in the first 100 words, in extractable form, so LLMs can quote it
-- Registered in `PAGES` in `src/routes-manifest.js` — sitemap and hreflang follow
-  automatically from that one entry
-
-## Honest expectations
-
-- `/pricing` and the comparison pages: movement in 4–8 weeks.
-- Vertical pages: 2–4 months.
-- The head term `ai receptionist` worldwide is owned by funded US SaaS. That is a
-  12–18 month play requiring off-site authority, not on-page work. The pages above win
-  the long tail underneath it, which is where the buyers with intent actually are.
+- Brand and long-tail Arabic queries with little competition: the first impressions in 2 to 6 weeks.
+- The pricing and WhatsApp API pages: 1 to 3 months.
+- AI citations depend more on third-party mentions than on these pages, so off-site work comes next. None of this is a ranking or traffic promise.

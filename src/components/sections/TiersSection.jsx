@@ -314,7 +314,10 @@ export function TiersSection({ t, tiers = [], lang = 'ar', trackEvent }) {
         </div>
 
         <p className="tiers-note" data-reveal>
-          {t.tiers_note}
+          {t.tiers_note}{' '}
+          <a href={localePath(lang, '/pricing')} className="tiers-pricing-link">
+            {t.tiers_pricing_link}
+          </a>
         </p>
       </div>
     </section>

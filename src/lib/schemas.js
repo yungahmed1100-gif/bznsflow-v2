@@ -1,11 +1,12 @@
 import { SITE, urlFor } from '../routes-manifest.js';
+import { breadcrumbSchema, planOffers } from './seo-page-schema.js';
+import { DEFINITION, PRICES } from '../content/seo-pages/shared.js';
 
 // Per-locale homepage SEO copy (en/ar are the prerendered locales).
 export const HOME_SEO = {
   en: {
     title: 'Qualified inquiries on WhatsApp & Instagram | BznsFlow',
-    description:
-      'Catalyst: Layla answers your WhatsApp and Instagram inquiries from the facts you approve, asks your qualifying questions and hands you the chat and customer record. Free audit.',
+    description: `Layla answers your WhatsApp and Instagram inquiries from the facts you approve, asks your qualifying questions and hands you the chat. From OMR ${PRICES.catalyst.monthly} a month.`,
   },
   ar: {
     title: 'استفسارات مؤهلة على واتساب وإنستغرام | BznsFlow',
@@ -27,9 +28,7 @@ export function buildSchemas(t, lang) {
     name: 'BznsFlow',
     url: SITE,
     logo: `${SITE}/logo.png`,
-    description: isAr
-      ? 'BznsFlow يبني ويشغّل الذكاء الاصطناعي والأتمتة للأعمال في عُمان والخليج. كاتاليست للاستفسارات وأسيند للعمليات القطاعية متاحان بالاتفاق مع الفريق. أبيكس قيد الإعداد.'
-      : 'BznsFlow builds and runs AI and automation for businesses in Oman and the GCC. Catalyst handles inquiries; Ascend adds sector operations. Access is arranged with the team. Apex is in preparation.',
+    description: isAr ? DEFINITION.ar : DEFINITION.en,
     founder: {
       '@type': 'Person',
       name: 'Ahmed Darwish',
@@ -37,7 +36,11 @@ export function buildSchemas(t, lang) {
       sameAs: ['https://www.linkedin.com/in/ahmed-darwish-723822230/'],
     },
     foundingDate: '2024',
-    areaServed: ['Oman', 'GCC'],
+    areaServed: [
+      { '@type': 'Country', name: 'Oman' },
+      { '@type': 'Place', name: 'Gulf Cooperation Council (GCC)' },
+    ],
+    knowsLanguage: ['ar', 'en'],
     knowsAbout: isAr
       ? [
           'تأهيل الاستفسارات',
@@ -109,7 +112,8 @@ export function buildSchemas(t, lang) {
     description: isAr
       ? 'كاتاليست: ليلى ترد من معلوماتك المعتمدة، وتسأل أسئلة التأهيل الخاصة بك، وتسلّمك المحادثة وسجل العميل مع إمكانية الاستلام في أي وقت.'
       : 'Catalyst: Layla answers from your approved facts, asks your qualifying questions and hands you the chat and customer record, with human takeover any time.',
-    provider: { '@type': 'Organization', name: 'BznsFlow', url: SITE },
+    provider: { '@id': `${SITE}/#organization` },
+    isRelatedTo: { '@id': `${SITE}/#catalyst` },
   };
 
   // Build FAQ schema from the active locale's translation strings.
@@ -123,7 +127,7 @@ export function buildSchemas(t, lang) {
     ? { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang, mainEntity: faqItems }
     : null;
 
-  // Available services have no invented price or self-serve purchase action.
+  // Prices are the published ones (config/billing-plans.js), linked to /pricing.
   const catalyst = {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -138,6 +142,8 @@ export function buildSchemas(t, lang) {
     provider: { '@id': `${SITE}/#organization` },
     areaServed: ['Oman', 'GCC'],
     availableChannel: { '@type': 'ServiceChannel', serviceUrl: SITE, availableLanguage: ['Arabic', 'English'] },
+    url: urlFor('/whatsapp-ai-assistant', lang),
+    offers: planOffers('catalyst', lang),
   };
 
   const ascend = {
@@ -151,7 +157,8 @@ export function buildSchemas(t, lang) {
       : 'Ascend includes a free lead capture website as a gift, Layla for inquiries, Hasib for sector work and enabled reminders, and Adiba for owner-approved offers. Rasil sends owner-approved email campaigns from the business’s own domain to subscribers and consenting customers. Access is granted by the team. Automation depends on the sector and agreed setup.',
     provider: { '@id': `${SITE}/#organization` },
     areaServed: ['Oman', 'GCC'],
-    url: `${urlFor('/', lang)}#tiers`,
+    url: urlFor('/pricing', lang),
+    offers: planOffers('ascend', lang),
   };
   const page = {
     '@context': 'https://schema.org',
@@ -168,6 +175,7 @@ export function buildSchemas(t, lang) {
 }
 
 // Reuse visible page content; do not infer a registered address or legal entity.
+// `page` is the page's generated SEO_META entry ({ title, description }).
 export function buildBusinessPageSchema(page, path, lang, updated) {
   const url = urlFor(path, lang);
   return [
@@ -176,12 +184,45 @@ export function buildBusinessPageSchema(page, path, lang, updated) {
       '@type': path === '/contact' ? 'ContactPage' : 'WebPage',
       '@id': `${url}#webpage`,
       url,
-      name: page.title,
+      name: page.title.split(' — ')[0],
       description: page.description,
       inLanguage: lang,
       dateModified: updated,
       isPartOf: { '@type': 'WebSite', '@id': `${SITE}/#website`, name: 'BznsFlow', url: SITE },
       about: { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'BznsFlow', url: SITE },
     },
+    breadcrumbSchema(
+      [
+        { name: lang === 'ar' ? 'الرئيسية' : 'Home', path: '/' },
+        { name: page.title.split(' — ')[0], path },
+      ],
+      lang,
+    ),
+  ];
+}
+
+// /audit, /apex and /playbook: the page, its place under home, and who runs it.
+export function buildSimplePageSchema({ title, description, crumb, path, lang }) {
+  const url = urlFor(path, lang);
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: title,
+      description,
+      inLanguage: lang,
+      isPartOf: { '@id': `${SITE}/#website` },
+      about: { '@id': `${SITE}/#organization` },
+      publisher: { '@id': `${SITE}/#organization` },
+    },
+    breadcrumbSchema(
+      [
+        { name: lang === 'ar' ? 'الرئيسية' : 'Home', path: '/' },
+        { name: crumb, path },
+      ],
+      lang,
+    ),
   ];
 }

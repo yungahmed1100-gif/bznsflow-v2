@@ -64,7 +64,8 @@ test('every Arabic page has an English twin and the other way round', () => {
 
 test('every sitemap page is routed and prerendered in both languages', () => {
   for (const { path } of PAGES) {
-    assert.ok(routed.includes(path), `${path} is in the sitemap but not routed`);
+    // A sitemap page may fill a :param route (/industries/:sector → /industries/retail).
+    assert.ok(isRouted(path), `${path} is in the sitemap but not routed`);
     assert.ok(
       prerendered.includes(path) && prerendered.includes(english(path)),
       `${path} is not prerendered in both languages`,

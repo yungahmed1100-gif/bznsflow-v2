@@ -1,0 +1,101 @@
+/* Home page client quotes (TestimonialsSection, 2026-12-05). Additive: tokens
+ * only, so the landing's dark theme (tokens.css) recolours it with the page.
+ * Ledger cards: paper fill, ink rule, hard offset on the first card only. */
+
+.lp-quotes-sub {
+  margin-block-end: var(--space-10);
+}
+
+.lp-quotes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--grid-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-quote {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-6);
+  block-size: 100%;
+  margin: 0;
+  padding: var(--card-pad);
+  background: var(--bg-card);
+  border: 1px solid var(--border-hover);
+  border-radius: var(--radius-lg);
+}
+.lp-quotes-grid li:first-child .lp-quote {
+  border-color: var(--text-primary);
+  box-shadow: var(--shadow-raised);
+}
+
+.lp-quote blockquote {
+  margin: 0;
+}
+/* base.css gives every [lang='ar'] / [dir='rtl'] element a header gap. */
+.lp-quote blockquote[lang],
+.lp-quote blockquote[dir] {
+  margin-bottom: 0;
+}
+.lp-quote blockquote p {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--text-primary);
+}
+.lp-quote blockquote p::before {
+  content: '';
+  display: block;
+  inline-size: 28px;
+  block-size: 4px;
+  margin-block-end: var(--space-4);
+  background: var(--orange);
+  border-radius: 2px;
+}
+
+.lp-quote figcaption {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+.lp-quote figcaption img {
+  flex: none;
+  inline-size: 44px;
+  block-size: 44px;
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+}
+.lp-quote figcaption > span {
+  display: grid;
+}
+.lp-quote figcaption strong {
+  color: var(--text-primary);
+}
+
+.lp-quotes-more {
+  margin-block-start: var(--space-8);
+}
+.lp-quotes-more a {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-block-size: 44px;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.lp-quotes-more a:focus-visible {
+  outline: 2px solid #2f6ea3;
+  outline-offset: 3px;
+}
+[dir='rtl'] .lp-quotes-arrow {
+  transform: scaleX(-1);
+}

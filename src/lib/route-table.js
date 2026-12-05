@@ -23,6 +23,9 @@ export const PREVIEW_PACKS = [
   'hvac',
 ];
 
+/** The sector pages under /industries; tests/seo-pages.test.mjs checks it against src/content/seo-pages/industries.js. */
+export const INDUSTRY_PAGES = ['real-estate', 'retail', 'automotive', 'air-conditioning', 'fitness'];
+
 /**
  * @typedef {{ changefreq: string, priority: number, lastmod: string }} Seo
  * @typedef {{ path: string, module: string, englishModule?: string, seo?: Seo,
@@ -39,7 +42,7 @@ export const PAGES = [
     path: '/',
     module: 'home',
     englishModule: 'en',
-    seo: { changefreq: 'weekly', priority: 1.0, lastmod: '2026-10-12' },
+    seo: { changefreq: 'weekly', priority: 1.0, lastmod: '2026-12-05' },
   },
   // Low priority and rarely changed, but indexable on purpose: Google's and
   // LinkedIn's consent screens link to it, and a privacy policy that hides from
@@ -57,7 +60,34 @@ export const PAGES = [
   // Apex: custom enterprise solutions by request (2026-10-27).
   { path: '/apex', module: 'apex', seo: { changefreq: 'monthly', priority: 0.7, lastmod: '2026-10-27' } },
   // The lead magnet's own page, where the ad campaign lands.
-  { path: '/playbook', module: 'playbook', seo: { changefreq: 'monthly', priority: 0.8, lastmod: '2026-09-11' } },
+  { path: '/playbook', module: 'playbook', seo: { changefreq: 'monthly', priority: 0.8, lastmod: '2026-10-20' } },
+  // Buyer-intent pages (2026-12-05): content in src/content/seo-pages, one template (src/pages/SeoPage.jsx).
+  { path: '/pricing', module: 'pricing', seo: { changefreq: 'monthly', priority: 0.9, lastmod: '2026-12-05' } },
+  {
+    path: '/whatsapp-ai-assistant',
+    module: 'whatsapp-ai-assistant',
+    seo: { changefreq: 'monthly', priority: 0.9, lastmod: '2026-12-05' },
+  },
+  {
+    path: '/instagram-ai-assistant',
+    module: 'instagram-ai-assistant',
+    seo: { changefreq: 'monthly', priority: 0.8, lastmod: '2026-12-05' },
+  },
+  {
+    path: '/whatsapp-business-api',
+    module: 'whatsapp-business-api',
+    seo: { changefreq: 'monthly', priority: 0.8, lastmod: '2026-12-05' },
+  },
+  { path: '/compare', module: 'compare', seo: { changefreq: 'monthly', priority: 0.7, lastmod: '2026-12-05' } },
+  { path: '/industries', module: 'industries', seo: { changefreq: 'monthly', priority: 0.8, lastmod: '2026-12-05' } },
+  {
+    path: '/industries/:sector',
+    module: 'industries-sector',
+    params: { sector: INDUSTRY_PAGES },
+    seo: { changefreq: 'monthly', priority: 0.7, lastmod: '2026-12-05' },
+  },
+  { path: '/customers', module: 'customers', seo: { changefreq: 'monthly', priority: 0.7, lastmod: '2026-12-05' } },
+  { path: '/about', module: 'about', seo: { changefreq: 'yearly', priority: 0.6, lastmod: '2026-12-05' } },
 
   // Not in the sitemap: accounts, setup and administration.
   { path: '/mcp', module: 'mcp' },
@@ -109,4 +139,6 @@ export function prerenderPaths() {
 }
 
 /** The sitemap's pages: { path, changefreq, priority, lastmod } by Arabic path. */
-export const SEO_PAGES = PAGES.filter(page => page.seo).map(({ path, seo }) => ({ path, ...seo }));
+export const SEO_PAGES = PAGES.filter(page => page.seo).flatMap(page =>
+  expand(page).map(path => ({ path, ...page.seo })),
+);

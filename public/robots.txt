@@ -1,6 +1,10 @@
 User-agent: *
 Allow: /
 
+# Search engines. Bing's index also feeds ChatGPT search and Copilot.
+User-agent: Bingbot
+Allow: /
+
 # Search and user-requested retrieval crawlers
 User-agent: OAI-SearchBot
 Allow: /
@@ -25,6 +29,9 @@ User-agent: ClaudeBot
 Allow: /
 
 User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://www.bznsflowai.com/sitemap.xml

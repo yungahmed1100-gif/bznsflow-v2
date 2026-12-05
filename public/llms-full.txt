@@ -1,0 +1,1334 @@
+# BznsFlow — full text
+
+> BznsFlow builds and runs AI and automation for small and medium businesses in Oman and the GCC. Its core service, Catalyst, puts Layla on WhatsApp and Instagram: she answers inquiries from the business facts you approve, asks your qualifying questions and hands you the conversation and customer record.
+
+Site: https://www.bznsflowai.com · Short index: https://www.bznsflowai.com/llms.txt · Arabic is the primary language (no URL prefix); English is under /en.
+Prices are in Omani rials (OMR). Quotes are published word for word with each client's approval (30 August 2026).
+
+# English
+
+## How much does an AI assistant for WhatsApp and Instagram cost?
+
+URL: https://www.bznsflowai.com/en/pricing · Updated 5 December 2026
+
+Catalyst costs OMR 9 a month, or OMR 89 for a full year paid upfront, which saves OMR 19. There is no setup fee and no minimum term. Ascend, the full system for your sector, costs OMR 29 a month or OMR 289 a year. Apex is quoted per company after scoping. You pay online by card through Paymob.
+
+- **Catalyst:** OMR 9 / month (or OMR 89 / year — save OMR 19). Layla on WhatsApp, Instagram or both; Answers from the facts and prices you approve; The qualifying questions you choose; Conversation and customer record in one dashboard; Take over any chat at any time.
+- **Ascend:** OMR 29 / month (or OMR 289 / year — save OMR 59). Everything in Catalyst; A lead capture website as a gift, with a domain and business mailbox; A sector workspace for work in progress and recorded payments; Quotes ready for your approval; Paymob gateway set up for your own customers.
+- **Apex:** Custom quote (after scoping). Everything in Ascend; Agents built for the functions your company names; Examples: Odoo and ERP connection, branch routing.
+
+### What does Catalyst include?
+
+Catalyst is where most businesses start. You connect your WhatsApp Business or Instagram account, approve your business facts and prices, and choose the questions every customer should be asked. Layla then answers inquiries in Arabic or English, in the language the customer writes in, collects their answers and puts the conversation and customer details in front of you.
+
+You can take over any conversation from your dashboard and delete a customer’s data on request. You buy one month or twelve. When a paid period ends you get three more days, with a warning in the dashboard, before access stops.
+
+[How Layla works on WhatsApp](https://www.bznsflowai.com/en/whatsapp-ai-assistant)
+
+### What is the difference between Catalyst and Ascend?
+
+Catalyst covers inquiries: answering, qualifying and handing over. Ascend covers what comes after: a workspace built for your sector, quotes Adiba prepares for you to approve, a website for your business delivered with a domain and a business mailbox, and a Paymob gateway so your customers can pay you.
+
+Ascend is available for the sectors that have a ready workspace. If yours is not listed, message us on WhatsApp and we will advise.
+
+|  | Catalyst | Ascend |
+| --- | --- | --- |
+| Monthly price | OMR 9 | OMR 29 |
+| Yearly price | OMR 89 | OMR 289 |
+| Layla on WhatsApp and Instagram | Yes | Yes |
+| Sector workspace | — | Yes |
+| Quotes for your approval | — | Yes |
+| Website, domain and mailbox | — | Yes |
+
+[Supported industries](https://www.bznsflowai.com/en/industries)
+
+### Are there any other costs?
+
+Catalyst has no setup fee and no minimum term. Meta sets its own charges for some WhatsApp messages; they are separate from your plan, and we explain how they apply to your number before you start. On Ascend, payment-provider fees on your customers’ payments follow Paymob’s terms.
+
+We do not promise sales or offer a general refund guarantee. What we agree for your business is written down before we start, and our refund policy is published.
+
+[WhatsApp API and Meta charges explained](https://www.bznsflowai.com/en/whatsapp-business-api) · [Refund policy](https://www.bznsflowai.com/en/refund)
+
+### Is Layla cheaper than hiring someone to answer?
+
+A full year of Catalyst costs OMR 89. It does not replace your team: Layla answers, qualifies and hands over, and you or your staff take the next step. The fair comparison is the time your team spends today repeating the same answers and collecting details from chats.
+
+[Compare the options in detail](https://www.bznsflowai.com/en/compare)
+
+### Frequently asked questions
+
+**How much does a WhatsApp AI assistant cost for my business?**
+Catalyst is OMR 9 a month or OMR 89 a year and covers Layla on WhatsApp, Instagram or both. No setup fee and no minimum term.
+
+**Can I pay monthly and stop any time?**
+Yes. You buy one month or twelve, and nothing renews unless you pay. After a period ends you have three days before access stops.
+
+**How do I pay?**
+Online by card through Paymob, after signing in to your account.
+
+**Are Meta’s WhatsApp charges included?**
+Meta’s charges are separate from your plan and set by Meta. We explain how they apply to your number before you start.
+
+**I am not sure which plan fits. What should I do?**
+Book the free audit: 30 minutes to review what happens to your customer inquiries today, with a recommendation and no commitment.
+
+---
+
+## A WhatsApp AI assistant that qualifies customers before you call
+
+URL: https://www.bznsflowai.com/en/whatsapp-ai-assistant · Updated 5 December 2026
+
+Layla is an AI assistant that answers your customers on WhatsApp Business. She replies from the business facts and prices you approve, asks the qualifying questions you set, then hands you the conversation and customer record so you can take the next step. She works in Arabic and English, and you can take over any chat at any time. The service is called Catalyst and costs OMR 9 a month.
+
+- Replies in the customer’s language: Arabic or English
+- Answers only from the facts and prices you approve
+- Asks the qualifying questions you choose, such as budget, location or timing
+- Puts the conversation and customer details in one dashboard
+- You can take over any conversation from your dashboard
+
+### How is Layla different from WhatsApp Business auto-replies?
+
+The WhatsApp Business app gives you a greeting message, an away message and saved quick replies. They are fixed: the same text for every customer, whatever they asked. Layla reads the question and answers it from your facts. Ask about price and she gives your approved price; ask about a service you do not offer and she says so plainly.
+
+More importantly, she does not stop at answering. She asks what you need to know before you call, so the conversation reaches you with what the customer wants, when, and roughly what they expect to pay.
+
+[Auto-replies vs chatbots vs Layla](https://www.bznsflowai.com/en/compare)
+
+### How does Layla start answering my customers?
+
+1. You write down your business facts, services and prices, or we pull them together from your website and files.
+2. You choose Layla’s style and qualifying questions, and test her on a draft before any customer sees anything.
+3. You connect your WhatsApp Business number through Meta’s official signup, approve and publish, and Layla starts replying.
+
+What you need to start: your business facts, your services and prices, and a WhatsApp Business or Instagram account to connect.
+
+### What happens when a customer wants a person?
+
+Layla gives the customer your team’s contact and keeps the conversation open. From your dashboard you can take over any chat at any moment, reply yourself, then hand it back. You stay in charge of decisions: Layla does not promise discounts, appointments or prices you have not approved.
+
+### Is Layla a fit for my business?
+
+Catalyst works for any business that gets inquiries on WhatsApp or Instagram: real estate, shops, car workshops, air-conditioning services, gyms and more. If you also need to track the work after the inquiry, Ascend adds a workspace for your sector.
+
+[Real estate](https://www.bznsflowai.com/en/industries/real-estate) · [Retail](https://www.bznsflowai.com/en/industries/retail) · [Car workshops](https://www.bznsflowai.com/en/industries/automotive) · [Air conditioning](https://www.bznsflowai.com/en/industries/air-conditioning) · [Gyms](https://www.bznsflowai.com/en/industries/fitness) · [All industries](https://www.bznsflowai.com/en/industries)
+
+### What does it look like for a real client?
+
+Over two months (2026-06-06 to 2026-08-04), mybizbay.com in Bahrain received 242 inquiries on WhatsApp. 241 were answered, with a median first reply of 2 seconds and 94% answered within 30 seconds, according to Twilio logs. That is one client over a stated window, not a promise for every business.
+
+[Client stories](https://www.bznsflowai.com/en/customers)
+
+> 242 enquiries in two months, one missed. I used to answer between meetings. Now every one gets a reply in two seconds and I read the summary at 9pm.
+> — BizBay · mybizbay.com
+
+### Frequently asked questions
+
+**Is Layla just a chatbot?**
+No. Layla answers from the facts you approve, asks your qualifying questions, and gives you each conversation and customer record. You can take over any chat.
+
+**Does it work in Arabic?**
+Yes. Arabic first, with English alongside. She replies in the language the customer writes in.
+
+**Do I need a new number?**
+You connect your WhatsApp Business number through Meta’s official signup. On the free audit we explain how your number will be connected and what changes in how you use it.
+
+**Can Layla message customers who have not written recently?**
+WhatsApp allows free-form replies only within 24 hours of the customer’s last message. After that, a message template approved by Meta is required.
+
+**How much does it cost?**
+Catalyst is OMR 9 a month or OMR 89 a year, with no setup fee and no minimum term.
+
+---
+
+## AI replies for your Instagram direct messages
+
+URL: https://www.bznsflowai.com/en/instagram-ai-assistant · Updated 5 December 2026
+
+Many customers in Oman and the GCC ask about price and availability in Instagram DMs before anywhere else. Layla answers those direct messages from your approved business facts, asks your qualifying questions and hands you the conversation and customer record. She works on Instagram alone or alongside WhatsApp, on the same Catalyst plan at OMR 9 a month.
+
+- Answers direct messages (DMs) on your business Instagram account
+- Replies from the facts and prices you approve, in Arabic or English
+- Works on Instagram, WhatsApp or both, each with its own connection
+- You can take over any conversation from your dashboard
+
+### What exactly does Layla do on Instagram?
+
+When a customer DMs you, Layla answers from your facts and asks what you need to know before a sale, such as the product, size, area or timing. The conversation and customer details then appear in your dashboard alongside your WhatsApp chats.
+
+The service covers direct messages only. Layla does not reply to comments, publish posts or send ad campaigns from Instagram. Each business connects one Instagram account.
+
+### How do I connect my Instagram account?
+
+1. Switch your account to a professional (business or creator) account if it is not one already.
+2. Sign in with Instagram from Catalyst setup and allow the messaging permission.
+3. Approve your business facts and qualifying questions, then publish so Layla starts replying.
+
+[How Layla works on WhatsApp](https://www.bznsflowai.com/en/whatsapp-ai-assistant)
+
+### Instagram or WhatsApp: where should I start?
+
+Start with the channel most of your inquiries come from today. If customers find you on Instagram and then move to WhatsApp, connecting both puts every inquiry in one dashboard. The same plan covers both channels.
+
+[Pricing](https://www.bznsflowai.com/en/pricing) · [Compare the options](https://www.bznsflowai.com/en/compare)
+
+### Frequently asked questions
+
+**Does Layla reply to Instagram comments?**
+No. The service covers direct messages only, not comments or publishing.
+
+**Do I need a professional account?**
+Yes. A professional (business or creator) Instagram account is required to connect messaging.
+
+**Is the price different from WhatsApp?**
+No. Catalyst is OMR 9 a month and covers WhatsApp, Instagram or both.
+
+---
+
+## What is the WhatsApp Business API, and when do you need it?
+
+URL: https://www.bznsflowai.com/en/whatsapp-business-api · Updated 5 December 2026
+
+The WhatsApp Business API (Meta’s WhatsApp Business Platform, also called the Cloud API) is Meta’s official way to connect a WhatsApp Business number to software instead of replying by hand in the app. You need it when you want an AI assistant or a system to answer customers, several people to work from one number, or conversations saved as customer records. There is nothing to download: you connect through Meta or a Meta-approved provider.
+
+- The WhatsApp Business app is free and run by hand from a phone
+- The API connects the number to software, through Meta or an approved provider
+- Free-form replies are allowed only within 24 hours of the customer’s last message
+- Outside that window you need a message template approved by Meta
+- Meta charges per message, by message type and country
+
+### WhatsApp Business app vs WhatsApp Business API: what is the difference?
+
+|  | WhatsApp Business app | WhatsApp Business API |
+| --- | --- | --- |
+| How you use it | An app on your phone or the web | Connected to a system or software |
+| Replies | By hand, with fixed quick replies | Automatic or by hand from a dashboard |
+| Connect your own AI assistant | No | Yes, through a provider that builds on it |
+| Meta’s cost | Free | Per message, by type and country |
+| Setup | Download the app | Sign up through Meta or an approved provider |
+
+The app suits one person answering a modest number of messages. The API suits a business that wants every inquiry answered to the same standard, with the data kept organised.
+
+### What is the WhatsApp 24-hour window?
+
+When a customer messages you, a 24-hour customer service window opens, and it resets every time they write again. Inside the window you or your system can send any free-form reply. Once it closes, you can only send a template Meta has approved in advance, such as an appointment reminder or a follow-up.
+
+That is why reply speed matters: an inquiry answered inside the window can be followed up freely, while one left until the window closes needs an approved template.
+
+### How much does the WhatsApp Business API cost?
+
+Meta charges per message, and the rate depends on the message category (marketing, utility, authentication or service) and the country of the customer’s number. Since 1 October 2026 Meta has charged for service messages again, after a monthly free allowance per number. Meta changes its rates, so check its official pricing page for current figures.
+
+These charges are separate from any provider’s price. At BznsFlow we explain how Meta’s charges apply to your number before you start, and the Catalyst plan itself has a fixed price.
+
+[Meta’s official WhatsApp pricing](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing) · [BznsFlow pricing](https://www.bznsflowai.com/en/pricing)
+
+### Can I keep using the WhatsApp Business app after connecting?
+
+Meta offers a feature called coexistence that lets a number be used in the app and the API at the same time. It has conditions, including a recent app version, and some limits, such as linked companion devices being disconnected. Not every case is the same, so on the free audit we confirm the right route for your number before anything is connected.
+
+### How does BznsFlow connect your number in Oman?
+
+BznsFlow has been a Meta Verified Tech Provider since September 2026. Numbers are connected through Meta’s official Embedded Signup: you sign in with your business’s Facebook account and choose the number, and the account stays owned by your business. Then you approve your facts and Layla starts replying.
+
+[How Layla answers on WhatsApp](https://www.bznsflowai.com/en/whatsapp-ai-assistant) · [About BznsFlow](https://www.bznsflowai.com/en/about)
+
+### Frequently asked questions
+
+**What is the WhatsApp Business API?**
+It is Meta’s official way to connect a WhatsApp Business number to software, so an AI assistant or a whole team can answer customers from one dashboard.
+
+**Is the WhatsApp Business API free?**
+No. The WhatsApp Business app is free; on the API, Meta charges per message by type and country, with a monthly free allowance for service messages.
+
+**Does the WhatsApp Business API work in Oman?**
+Yes. WhatsApp Business numbers in Oman can be connected to the API through Meta or an approved provider.
+
+**Can I send bulk messages through the API?**
+You can send Meta-approved templates to customers who agreed to receive them; they are charged as marketing or utility messages depending on their type.
+
+---
+
+## Auto-replies, chatbot builders, hiring, or Layla? An honest comparison
+
+URL: https://www.bznsflowai.com/en/compare · Updated 5 December 2026
+
+There are four common ways to handle customer inquiries on WhatsApp and Instagram: the fixed auto-replies in the WhatsApp Business app, chatbot builders where you design the flows yourself, hiring someone to answer, and a managed AI assistant such as Layla. Each has its place: fixed replies are enough for a handful of messages, a person is essential for decisions, and Layla suits a business that wants consistent answers and qualification before it calls back.
+
+### Comparison table
+
+|  | WhatsApp auto-replies | Chatbot builder | Hiring someone | Layla (Catalyst) |
+| --- | --- | --- | --- | --- |
+| Understands free-text questions | No | Within the flows you build | Yes | Yes, from your approved facts |
+| Arabic and English | Fixed text | Whatever you write | Depends on the person | Yes, in the customer’s language |
+| Qualifying questions | No | If you build them | If they remember | Yes, the ones you choose |
+| Customer record and chat history | No | Depends on the tool | Manual | Yes, in one dashboard |
+| Who builds and maintains it | You | You | — | Set up with you; you approve |
+| Cost | Free | Tool subscription plus your time | Monthly salary | OMR 9 a month |
+
+### When are WhatsApp Business auto-replies enough?
+
+If you get few messages and customers ask similar things, the app’s greeting message and quick replies are enough, and they are free. Their limit is that they do not understand the question: the same text goes to everyone, and they neither collect customer details nor ask qualifying questions.
+
+### When does a chatbot builder fit?
+
+Chatbot builders give you buttons and flows to design yourself. They suit someone with time to build the flows, maintain them and update them whenever prices or services change. A customer who types a question outside the flows may get no answer, and you usually connect the WhatsApp Business API yourself through a provider.
+
+[What is the WhatsApp Business API?](https://www.bznsflowai.com/en/whatsapp-business-api)
+
+### Does an AI assistant replace a member of staff?
+
+No, and we do not claim it does. Layla answers, collects information and hands the conversation over; decisions stay with you and your team: discounts, appointments and offers. What changes is that your team starts from a conversation that already says what the customer wants, instead of asking the same questions in every chat. When a customer asks for a person, Layla gives them your team’s contact and you can take over.
+
+### Why Layla rather than a tool you build yourself?
+
+Because Layla is a managed service: we set up your business facts and qualifying questions with you, you test her before publishing, and we stay with you after launch. She answers only from the facts and prices you approved and does not promise what you have not approved. She works on WhatsApp and Instagram on the same plan.
+
+[How Layla works](https://www.bznsflowai.com/en/whatsapp-ai-assistant) · [Pricing](https://www.bznsflowai.com/en/pricing)
+
+> Enquiries reach me already qualified, in the same sheet we already worked from. I stopped asking about budget on the first call — it’s there before I dial.
+> — Mawa Real Estate · مأوى
+
+### Frequently asked questions
+
+**What is the difference between a chatbot and an AI assistant?**
+A traditional chatbot follows pre-built flows and buttons. An AI assistant such as Layla understands free-text questions, answers from your approved facts and asks qualifying questions.
+
+**Is there a free WhatsApp chatbot?**
+The WhatsApp Business app’s auto-replies are free but fixed. Any intelligent reply on the WhatsApp Business API involves at least Meta’s message charges, plus the cost of the tool or service.
+
+**Is AI customer service better than a person?**
+It is not a replacement. It is faster at consistent answers and collecting details, while a person is essential for decisions and special cases. The best setup combines both.
+
+---
+
+## Layla for every sector, and ready workspaces for nine
+
+URL: https://www.bznsflowai.com/en/industries · Updated 5 December 2026
+
+Catalyst is general: it suits any business that gets inquiries on WhatsApp or Instagram, with Layla set up on your facts and questions. Ascend adds a workspace built for your sector that follows the work after the inquiry. Ready today: Real estate, Retail & e-commerce, Electronics and phone stores, Dental clinics, Construction, Car workshops, Fitness & wellness, Media & production, Air conditioning.
+
+### My sector is not listed. What now?
+
+Catalyst works for your sector anyway. If you want an Ascend workspace for a sector that is not listed, message us on WhatsApp and we will advise.
+
+[How Layla works on WhatsApp](https://www.bznsflowai.com/en/whatsapp-ai-assistant) · [Pricing](https://www.bznsflowai.com/en/pricing)
+
+### Frequently asked questions
+
+**Is Catalyst built for one sector?**
+No. Catalyst is general for every business, set up on your business facts and qualifying questions.
+
+**Which sectors have an Ascend workspace?**
+Real estate, Retail & e-commerce, Electronics and phone stores, Dental clinics, Construction, Car workshops, Fitness & wellness, Media & production, Air conditioning.
+
+---
+
+## AI replies for property inquiries, with the budget known before you call
+
+URL: https://www.bznsflowai.com/en/industries/real-estate · Updated 5 December 2026
+
+Real estate agencies get many inquiries about the same listing, and most of the time goes on repeated questions: is it still available, what is the price, where is it? Layla answers them from your approved listing facts, asks the customer about budget, area, buying or renting and timing, then hands you the conversation ready to act on.
+
+- Qualifying questions such as budget, area, buy or rent, and timing
+- Answers from your approved listings and prices
+- Conversation and customer details in one dashboard
+
+### What changes in your day?
+
+Instead of opening every call by asking for the budget, you find it in the conversation before you dial. You can take over any chat if you want to reply yourself. Layla does not set prices or discounts you have not approved, and she does not confirm viewings on your behalf.
+
+### What does a conversation look like? (illustrative example)
+
+Customer: Hi, is the flat in Al Khuwair still available?
+
+Layla: Hi! Yes, it is available to rent as of the agency’s last update. Are you looking to rent or buy, and what is your rough monthly budget?
+
+Customer: Rent, about OMR 350.
+
+Layla: Great. When would you like a viewing? I will pass your request to the agency to confirm a time with you.
+
+Written for illustration, not a real customer’s chat. Layla answers only from the facts the business approves.
+
+### What does Ascend add for agencies?
+
+Ascend adds a real estate workspace: a Deals tab that follows each customer from inquiry to close, a customer record, WhatsApp broadcasts using approved templates, and inquiry insights. Adiba prepares offers that you approve before they are sent.
+
+[How Layla works on WhatsApp](https://www.bznsflowai.com/en/whatsapp-ai-assistant)
+
+### How much does it cost?
+
+Catalyst (Layla on WhatsApp and Instagram) is OMR 9 a month or OMR 89 a year, with no setup fee. Ascend with the sector workspace is OMR 29 a month or OMR 289 a year.
+
+[Pricing details](https://www.bznsflowai.com/en/pricing)
+
+> Enquiries reach me already qualified, in the same sheet we already worked from. I stopped asking about budget on the first call — it’s there before I dial.
+> — Mawa Real Estate · مأوى
+
+### Frequently asked questions
+
+**Can Layla answer questions about a specific property?**
+Yes, from the facts you add about your listings and prices. Anything not in your facts she passes to you.
+
+**Does Layla book viewings?**
+She collects the time that suits the customer and hands you the conversation; confirming stays with you or your team.
+
+---
+
+## AI replies for your store: price, size and stock, then the order details
+
+URL: https://www.bznsflowai.com/en/industries/retail · Updated 5 December 2026
+
+In shops and boutiques, the most repeated messages are: how much is it, is my size available, how much is delivery? Layla answers from your approved catalogue and prices, asks about the product, size, colour and area, then hands you the conversation and order details.
+
+- Answers from your catalogue and prices
+- Questions about product, size, colour and area
+- Works on WhatsApp and Instagram together
+
+### What does Ascend add for retail?
+
+A retail workspace for orders, stock and sizes, with made-to-measure fields for abaya boutiques, low-stock alerts and recorded payments. Ascend also includes a website for your store and a Paymob gateway so your customers can pay you.
+
+[AI replies for Instagram DMs](https://www.bznsflowai.com/en/instagram-ai-assistant)
+
+### What does a conversation look like? (illustrative example)
+
+Customer: How much is the black embroidered abaya, and do you have size 56?
+
+Layla: It is priced in our approved catalogue, and size 56 is in stock. Would you like it ready-made or made to measure, and where should we deliver?
+
+Customer: Ready-made, to Sohar.
+
+Layla: Your order details are recorded, and the shop will contact you to confirm payment and delivery.
+
+Written for illustration, not a real customer’s chat. Layla answers only from the facts the business approves.
+
+### Does Layla confirm orders?
+
+Layla collects the order details from the customer and hands them to you; confirming and delivering stay with you and your team. She does not promise stock or prices that are not in your approved facts.
+
+### How much does it cost?
+
+Catalyst (Layla on WhatsApp and Instagram) is OMR 9 a month or OMR 89 a year, with no setup fee. Ascend with the sector workspace is OMR 29 a month or OMR 289 a year.
+
+[Pricing details](https://www.bznsflowai.com/en/pricing)
+
+> I sell digital books without running any system. The order arrives and the file reaches the customer automatically.
+> — Reading Jeel
+
+### Frequently asked questions
+
+**Does Layla know my prices?**
+Yes, from the catalogue and prices you approve. When a price changes, you update it in your dashboard and Layla uses it as soon as you publish.
+
+**Does it work for an online store?**
+Yes. Layla answers WhatsApp and Instagram inquiries for any store, online or with a shop.
+
+---
+
+## AI replies for car workshops: the car and the problem before you call
+
+URL: https://www.bznsflowai.com/en/industries/automotive · Updated 5 December 2026
+
+Car owners message the workshop on WhatsApp: how much is a service, when can I come in, is my car ready? Layla answers from your approved service prices, collects the make, model, problem and a suitable time, then hands the conversation to your team.
+
+- Collects make, model, problem and timing
+- Answers from your approved services and prices
+- A car’s actual status only comes from your team’s update
+
+### Does Layla tell customers their car is ready?
+
+Layla does not guess work status. Diagnosis and readiness come from an update your team records, and Layla passes on what they recorded. That way no customer gets a promise the technician did not make.
+
+### What does a conversation look like? (illustrative example)
+
+Customer: How much is an oil change for a 2019 Camry?
+
+Layla: An oil change has a fixed price on our service list. Do you need anything else checked, and which day suits you?
+
+Customer: There is a noise from the brakes. Thursday morning.
+
+Layla: I have recorded the car, the problem and your preferred time. Brakes need an inspection, so the team will confirm the time and the cost with you.
+
+Written for illustration, not a real customer’s chat. Layla answers only from the facts the business approves.
+
+### What does Ascend add for workshops?
+
+A workshop workspace that follows each car from inquiry to handover, shows stalled jobs and records payments. Adiba prepares estimates for you to approve before they go to the customer.
+
+[How Layla works on WhatsApp](https://www.bznsflowai.com/en/whatsapp-ai-assistant)
+
+### How much does it cost?
+
+Catalyst (Layla on WhatsApp and Instagram) is OMR 9 a month or OMR 89 a year, with no setup fee. Ascend with the sector workspace is OMR 29 a month or OMR 289 a year.
+
+[Pricing details](https://www.bznsflowai.com/en/pricing)
+
+### Frequently asked questions
+
+**Does Layla quote repair prices?**
+She gives the fixed prices you approved, such as an oil change. Repairs that need inspection go to your team, or Adiba prepares an estimate for you to approve.
+
+**Does Layla book workshop appointments?**
+She collects the time that suits the customer and passes it to your team to confirm.
+
+---
+
+## AI replies for AC companies: every service request with full details
+
+URL: https://www.bznsflowai.com/en/industries/air-conditioning · Updated 5 December 2026
+
+In summer, repair and installation messages pile up, and each needs the same questions: which unit, what is wrong, where, and when suits. Layla answers from your approved service prices and collects those details, then hands each request to your team complete.
+
+- Collects unit type and count, problem, location and timing
+- Answers from the service prices and maintenance contracts you approve
+- Hands every request to your team with the conversation
+
+### What does Ascend add for AC companies?
+
+An air-conditioning workspace with a schedule, jobs, annual maintenance contracts, the units at each customer and follow-ups. Hasib records facts automatically and prepares decisions as drafts for you to approve, and Adiba prepares estimates for your approval.
+
+[How Layla works on WhatsApp](https://www.bznsflowai.com/en/whatsapp-ai-assistant)
+
+### What does a conversation look like? (illustrative example)
+
+Customer: My AC is not cooling. Can you come today?
+
+Layla: Sorry to hear that. How many units do you have, and what type (split or central)? Which area are you in?
+
+Customer: Two split units, in Al Amerat.
+
+Layla: Your service request is recorded with the details. The team will contact you to book a technician based on availability.
+
+Written for illustration, not a real customer’s chat. Layla answers only from the facts the business approves.
+
+### Does Layla schedule the technician?
+
+She collects the time that suits the customer; your team decides the actual schedule based on technician availability. Job status comes from your team’s update.
+
+### How much does it cost?
+
+Catalyst (Layla on WhatsApp and Instagram) is OMR 9 a month or OMR 89 a year, with no setup fee. Ascend with the sector workspace is OMR 29 a month or OMR 289 a year.
+
+[Pricing details](https://www.bznsflowai.com/en/pricing)
+
+### Frequently asked questions
+
+**Does Layla know installation and service prices?**
+Yes, from the prices you approve. Work that needs a site visit goes to your team.
+
+**Does it support annual maintenance contracts?**
+On Ascend, yes: the workspace tracks maintenance contracts and units for each customer.
+
+---
+
+## AI replies for gyms: memberships and classes without repeating yourself
+
+URL: https://www.bznsflowai.com/en/industries/fitness · Updated 5 December 2026
+
+What people ask a gym most: how much is membership, when are the classes, is there personal training? Layla answers from your approved plans, prices and timetable, asks about the customer’s goal and preferred time, then hands you the conversation.
+
+- Answers about plans, prices and class times
+- Asks about goals and preferred times
+- Works on WhatsApp and Instagram
+
+### What does Ascend add for gyms?
+
+A memberships workspace with members, classes, plans and follow-ups. Your staff record facts such as payment, check-in and freezes, and Hasib does the rest: payment activates the membership, each check-in uses one credit, and a place freed in a full class goes to the first person on the waitlist. Follow-up messages are prepared as drafts a manager approves.
+
+[AI replies for Instagram DMs](https://www.bznsflowai.com/en/instagram-ai-assistant)
+
+### What does a conversation look like? (illustrative example)
+
+Customer: How much is a monthly membership? Are there ladies’ classes?
+
+Layla: We have monthly and yearly plans at our approved prices, and ladies’ classes at set times. What is your goal, and what time suits you?
+
+Customer: Weight loss, evenings.
+
+Layla: Here are the evening classes available. I will pass your details to the team to complete your sign-up.
+
+Written for illustration, not a real customer’s chat. Layla answers only from the facts the business approves.
+
+### How much does it cost?
+
+Catalyst (Layla on WhatsApp and Instagram) is OMR 9 a month or OMR 89 a year, with no setup fee. Ascend with the sector workspace is OMR 29 a month or OMR 289 a year.
+
+[Pricing details](https://www.bznsflowai.com/en/pricing)
+
+### Frequently asked questions
+
+**Does Layla sign up new members?**
+She collects the customer’s interest and details and hands them to your team. Sign-up and payment happen with you.
+
+**Does Layla send reminders to members?**
+On Ascend, follow-up messages are prepared as drafts a manager approves; they are not sent automatically.
+
+---
+
+## What our clients say, and what we actually measured
+
+URL: https://www.bznsflowai.com/en/customers · Updated 5 December 2026
+
+We work with small and medium businesses in Oman, Bahrain and elsewhere in the GCC: real estate, online stores, restaurants, health services and digital publishing. The quotes below are published word for word, as their owners approved them on 30 August 2026, together with one result we measured from message logs, with its source and limits.
+
+### A measured result: mybizbay.com
+
+Between 2026-06-06 and 2026-08-04, mybizbay.com in Bahrain received 242 customer inquiries on WhatsApp. 241 were answered. The median first reply took 2 seconds, and 94% of inquiries were answered within 30 seconds.
+
+Source: Twilio logs for the sending number over that window. This is one client over a stated period and describes replies to incoming messages. We do not present it as a promise of the same result for every business.
+
+### What do we deliver for clients?
+
+The work differs by client: answering and qualifying inquiries on WhatsApp, turning years of chats into one file per client, Arabic-first websites, and automatic delivery of digital orders. What each client agreed is written into their own scope.
+
+[Our services and scope](https://www.bznsflowai.com/en/services) · [Pricing](https://www.bznsflowai.com/en/pricing)
+
+### Frequently asked questions
+
+**Are these quotes real?**
+Yes. Each quote is published word for word with the business’s name after its approval on 30 August 2026, and we do not edit the wording without new approval.
+
+**Will I get the same result?**
+We do not promise that. Results depend on your business, inquiry volume and setup. On the free audit we review your current situation and tell you honestly what to expect.
+
+---
+
+## About BznsFlow
+
+URL: https://www.bznsflowai.com/en/about · Updated 5 December 2026
+
+BznsFlow builds and runs AI and automation for small and medium businesses in Oman and the GCC. Its core service, Catalyst, puts Layla on WhatsApp and Instagram: she answers inquiries from the business facts you approve, asks your qualifying questions and hands you the conversation and customer record.
+
+- Focus: small and medium businesses in Oman and the GCC
+- Languages: Arabic first, with English
+- Founder: Ahmed Darwish
+- Meta Verified Tech Provider since September 2026
+- Founded: 2024
+
+### What does BznsFlow offer?
+
+Three plans. Catalyst (OMR 9 a month): Layla answers WhatsApp and Instagram inquiries, qualifies them and hands them to the owner. Ascend (OMR 29 a month): everything in Catalyst, plus a sector workspace, quotes you approve, a website with a domain and business mailbox, and a Paymob gateway. Apex: custom agents for companies, quoted after scoping.
+
+[Pricing](https://www.bznsflowai.com/en/pricing) · [Service scope](https://www.bznsflowai.com/en/services)
+
+### How do we work?
+
+Built with you, run by us. You start with a free 30-minute audit of what happens to your customer inquiries. We then set up your business facts and qualifying questions with you, and you test Layla before publishing. Layla answers only from the facts and prices you approve, and you can take over any conversation at any time.
+
+We do not promise guaranteed sales or claim that AI replaces your team. What we agree for each business is written down before we start.
+
+[Book the free audit](https://www.bznsflowai.com/en/audit)
+
+### What does Meta Verified Tech Provider mean?
+
+Meta verified BznsFlow as a Tech Provider on 16 September 2026 and approved advanced WhatsApp messaging and management access. It means your number is connected through Meta’s official signup, and the WhatsApp account stays owned by your business.
+
+[The WhatsApp Business API explained](https://www.bznsflowai.com/en/whatsapp-business-api)
+
+### How can you reach us?
+
+Email: ahmed@bznsflowai.com · WhatsApp: +20 103 675 5930
+
+[Company & Contact](https://www.bznsflowai.com/en/contact)
+
+### Frequently asked questions
+
+**What is BznsFlow?**
+BznsFlow builds and runs AI and automation for small and medium businesses in Oman and the GCC. Its core service, Catalyst, puts Layla on WhatsApp and Instagram: she answers inquiries from the business facts you approve, asks your qualifying questions and hands you the conversation and customer record.
+
+**Who is Layla?**
+Layla is BznsFlow’s AI assistant. She answers customer inquiries on WhatsApp and Instagram from approved business facts, asks qualifying questions and hands the conversation to the owner.
+
+**Where does BznsFlow operate?**
+We serve businesses in Oman and the GCC, in Arabic and English.
+
+---
+
+## Client quotes
+
+> 242 enquiries in two months, one missed. I used to answer between meetings. Now every one gets a reply in two seconds and I read the summary at 9pm.
+> — BizBay · mybizbay.com
+
+> Enquiries reach me already qualified, in the same sheet we already worked from. I stopped asking about budget on the first call — it’s there before I dial.
+> — Mawa Real Estate · مأوى
+
+> Years of WhatsApp became one file per client. I stopped digging through threads to remember what we agreed.
+> — Five Gates
+
+> Our patients speak three languages. They all book the same way now — nobody calls to ask how to book any more.
+> — Mekka Hijama
+
+> I sell digital books without running any system. The order arrives and the file reaches the customer automatically.
+> — Reading Jeel
+
+> The site reads Arabic-first, not translated. That’s what we were after.
+> — Wild Muscat
+
+> Guests find the menu and they find the door. In two languages. That’s all I needed it to do.
+> — Royal Fish
+
+# العربية
+
+> BznsFlow تبني وتشغّل الذكاء الاصطناعي والأتمتة للأعمال الصغيرة والمتوسطة في عُمان والخليج. خدمتها الأساسية كاتاليست: ليلى ترد على استفسارات واتساب وإنستغرام من معلومات النشاط المعتمدة، وتسأل أسئلة التأهيل، وتسلّم صاحب العمل المحادثة وسجل العميل.
+
+## كم يكلّف الرد الذكي على واتساب وإنستغرام؟
+
+URL: https://www.bznsflowai.com/pricing · آخر تحديث: ٥ ديسمبر ٢٠٢٦
+
+اشتراك كاتاليست يكلّف 9 ريالات عُمانية في الشهر، أو 89 ريالاً لسنة كاملة تدفعها مقدماً وتوفّر 19 ريالاً. لا توجد رسوم إعداد ولا حد أدنى لمدة الاشتراك. أسيند، النظام الكامل حسب القطاع، يكلّف 29 ريالاً في الشهر أو 289 ريالاً في السنة. أبيكس للشركات بسعر مخصّص بعد دراسة الاحتياج. الدفع إلكتروني بالبطاقة عبر Paymob.
+
+- **كاتاليست:** 9 ر.ع / شهرياً (أو 89 ر.ع / سنوياً — توفير 19 ر.ع). ليلى على واتساب أو إنستغرام أو كليهما; ردود من معلوماتك وأسعارك المعتمدة; أسئلة التأهيل التي تختارها; المحادثة وسجل العميل في لوحة واحدة; استلام أي محادثة في أي وقت.
+- **أسيند:** 29 ر.ع / شهرياً (أو 289 ر.ع / سنوياً — توفير 59 ر.ع). كل ما في كاتاليست; موقع لجمع الاستفسارات هدية، مع نطاق وبريد عمل; مساحة عمل لقطاعك تتابع العمل والمدفوعات المسجّلة; عروض أسعار جاهزة لاعتمادك; ربط بوابة الدفع Paymob لعملائك.
+- **أبيكس:** سعر مخصّص (بعد دراسة الاحتياج). كل ما في أسيند; وكلاء للمهام التي تحدّدها شركتك; أمثلة: الربط مع Odoo وأنظمة ERP، وتوزيع العمل بين الفروع.
+
+### ماذا يشمل اشتراك كاتاليست؟
+
+كاتاليست هو الخدمة التي تبدأ بها معظم الأعمال. تربط حساب واتساب للأعمال أو إنستغرام، وتعتمد معلومات نشاطك وأسعارك، وتختار الأسئلة التي تريد أن تُطرح على كل عميل. بعدها ترد ليلى على الاستفسارات بالعربية أو الإنجليزية حسب لغة العميل، وتجمع إجاباته، وتضع المحادثة وبيانات العميل أمامك.
+
+يمكنك استلام أي محادثة من لوحتك متى شئت، وحذف بيانات أي عميل عند طلبه. الاشتراك شهري أو سنوي، وتختار المدة عند الدفع. عند انتهاء المدة المدفوعة تحصل على ثلاثة أيام إضافية مع تنبيه داخل اللوحة قبل إيقاف الوصول.
+
+[كيف تعمل ليلى على واتساب](https://www.bznsflowai.com/whatsapp-ai-assistant)
+
+### ما الفرق بين كاتاليست وأسيند؟
+
+كاتاليست يغطي الاستفسارات: الرد والتأهيل والتسليم. أسيند يكمل ما بعد الاستفسار: متابعة العمل في مساحة مخصّصة لقطاعك، وعروض أسعار تجهّزها أديبة وتعتمدها أنت، وموقع لنشاطك يُسلَّم مع نطاق وصندوق بريد عمل، وربط بوابة Paymob لاستقبال مدفوعات عملائك.
+
+أسيند متاح للقطاعات التي لها مساحة عمل جاهزة. إن لم يكن قطاعك ضمنها، أخبرنا على واتساب وسننصحك بما يناسبك.
+
+|  | كاتاليست | أسيند |
+| --- | --- | --- |
+| السعر الشهري | 9 ر.ع | 29 ر.ع |
+| السعر السنوي | 89 ر.ع | 289 ر.ع |
+| ليلى على واتساب وإنستغرام | نعم | نعم |
+| مساحة عمل حسب القطاع | — | نعم |
+| عروض أسعار لاعتمادك | — | نعم |
+| موقع ونطاق وبريد عمل | — | نعم |
+
+[القطاعات المتاحة](https://www.bznsflowai.com/industries)
+
+### هل هناك تكاليف أخرى؟
+
+لا توجد رسوم إعداد لكاتاليست ولا حد أدنى للاشتراك. تحدّد Meta رسومها الخاصة لبعض رسائل واتساب، وهي منفصلة عن اشتراكك معنا؛ نوضّح لك كيف تنطبق على رقمك قبل البدء. رسوم مزوّد الدفع على مدفوعات عملائك، في أسيند، تخضع لشروط Paymob.
+
+لا نعد بضمان مبيعات أو استرداد عام. ما نتفق عليه لنشاطك يُكتب قبل البدء، وسياسة الاسترداد منشورة على الموقع.
+
+[شرح واتساب API ورسوم Meta](https://www.bznsflowai.com/whatsapp-business-api) · [سياسة الاسترداد](https://www.bznsflowai.com/refund)
+
+### أيهما أوفر: ليلى أم موظف للرد؟
+
+سنة كاملة من كاتاليست تكلّف 89 ريالاً. هذا لا يلغي حاجتك لفريقك: ليلى ترد وتؤهل وتسلّم، وأنت أو فريقك تتخذون الخطوة التالية. المقارنة الصحيحة هي الوقت الذي يقضيه فريقك اليوم في تكرار الإجابات نفسها وجمع البيانات من المحادثات.
+
+[مقارنة الخيارات بالتفصيل](https://www.bznsflowai.com/compare)
+
+### أسئلة شائعة
+
+**كم سعر الرد الآلي على واتساب لنشاطي؟**
+كاتاليست 9 ر.ع شهرياً أو 89 ر.ع سنوياً، ويشمل ليلى على واتساب أو إنستغرام أو كليهما. لا رسوم إعداد ولا حد أدنى للاشتراك.
+
+**هل يمكنني الدفع شهرياً والإلغاء متى شئت؟**
+نعم. تشتري شهراً أو اثني عشر شهراً، ولا يتجدّد الاشتراك دون أن تدفع. بعد انتهاء المدة لديك ثلاثة أيام قبل إيقاف الوصول.
+
+**كيف أدفع؟**
+إلكترونياً بالبطاقة عبر Paymob، بعد تسجيل الدخول إلى حسابك.
+
+**هل رسوم Meta لواتساب مشمولة؟**
+رسوم Meta منفصلة عن اشتراكك وتحدّدها Meta. نوضّح لك كيف تنطبق على رقمك قبل البدء.
+
+**لا أعرف أي خطة تناسبني، ماذا أفعل؟**
+احجز التدقيق المجاني: 30 دقيقة نراجع فيها ما يحدث لاستفسارات عملائك، ونقترح ما يناسب نشاطك دون التزام.
+
+---
+
+## رد آلي ذكي على واتساب، يؤهّل العميل قبل أن تتصل
+
+URL: https://www.bznsflowai.com/whatsapp-ai-assistant · آخر تحديث: ٥ ديسمبر ٢٠٢٦
+
+ليلى مساعدة ذكاء اصطناعي ترد على رسائل عملائك في واتساب للأعمال. تجيب من معلومات نشاطك وأسعارك التي تعتمدها أنت، وتسأل أسئلة التأهيل التي تحددها، ثم تسلّمك المحادثة وسجل العميل لتتخذ الخطوة التالية. تعمل بالعربية والإنجليزية، ويمكنك استلام أي محادثة في أي وقت. الخدمة اسمها كاتاليست، وسعرها 9 ر.ع شهرياً.
+
+- ترد بلغة العميل: العربية أو الإنجليزية
+- تجيب فقط من المعلومات والأسعار التي تعتمدها
+- تسأل أسئلة التأهيل التي تختارها، مثل الميزانية أو الموقع أو الموعد المناسب
+- تضع المحادثة وبيانات العميل في لوحة واحدة
+- تستطيع استلام أي محادثة من لوحتك متى شئت
+
+### ما الفرق بين ليلى والرد الآلي العادي في واتساب للأعمال؟
+
+تطبيق واتساب للأعمال يتيح رسالة ترحيب ورسالة غياب وردوداً سريعة جاهزة. هذه الردود ثابتة: نفس النص لكل عميل مهما كان سؤاله. ليلى تقرأ سؤال العميل وترد عليه من معلوماتك، فإن سأل عن السعر أجابت بسعرك المعتمد، وإن سأل عن خدمة لا تقدّمها قالت ذلك بوضوح.
+
+والأهم أنها لا تكتفي بالرد. تسأل الأسئلة التي تحتاجها قبل أن تتصل بالعميل، فتصلك المحادثة وفيها ما يريده العميل ومتى وكم يتوقع أن يدفع.
+
+[مقارنة الرد الآلي والشات بوت وليلى](https://www.bznsflowai.com/compare)
+
+### كيف تبدأ ليلى بالرد على عملائك؟
+
+1. تكتب معلومات نشاطك وخدماتك وأسعارك، أو نستخرجها معك من موقعك وملفاتك.
+2. تختار أسلوب ليلى وأسئلة التأهيل، وتجرّبها على مسودة قبل أن ترى عملاءك أي شيء.
+3. تربط رقم واتساب للأعمال عبر تسجيل Meta الرسمي، ثم تعتمد وتنشر فتبدأ ليلى بالرد.
+
+ما الذي تحتاجه لتبدأ: معلومات نشاطك، وخدماتك وأسعارك، وحساب واتساب للأعمال أو إنستغرام للربط.
+
+### ماذا يحدث عندما يريد العميل التحدث مع شخص؟
+
+تعطي ليلى العميل رقم فريقك وتبقي المحادثة مفتوحة. ومن لوحتك يمكنك استلام أي محادثة في أي لحظة والرد بنفسك، ثم إعادتها لليلى عندما تنتهي. أنت تبقى المسؤول عن القرارات: ليلى لا تعد بخصومات أو مواعيد أو أسعار لم تعتمدها.
+
+### هل ليلى مناسبة لنشاطي؟
+
+كاتاليست عام لكل الأنشطة التي تصلها استفسارات على واتساب أو إنستغرام: العقارات، والمتاجر، وورش السيارات، وخدمات التكييف، والصالات الرياضية وغيرها. إن كنت تحتاج متابعة العمل بعد الاستفسار، فأسيند يضيف مساحة عمل لقطاعك.
+
+[العقارات](https://www.bznsflowai.com/industries/real-estate) · [المتاجر](https://www.bznsflowai.com/industries/retail) · [ورش السيارات](https://www.bznsflowai.com/industries/automotive) · [التكييف](https://www.bznsflowai.com/industries/air-conditioning) · [الصالات الرياضية](https://www.bznsflowai.com/industries/fitness) · [كل القطاعات](https://www.bznsflowai.com/industries)
+
+### ما النتيجة الفعلية عند عميل حقيقي؟
+
+على مدى شهرين (من 2026-06-06 إلى 2026-08-04)، تلقّى متجر mybizbay.com في البحرين 242 استفساراً على واتساب. رُدّ على 241 منها، بمتوسط (وسيط) زمن رد 2 ثانية، و94% خلال 30 ثانية، حسب سجلات Twilio. هذه نتيجة عميل واحد في فترة محددة، وليست وعداً لكل نشاط.
+
+[تجارب عملائنا](https://www.bznsflowai.com/customers)
+
+> ٢٤٢ استفسار خلال شهرين، واحد بس ما انرد عليه. قبل كنت أرد بين اجتماع واجتماع — الحين كل واحد ينرد عليه بثانيتين، وأنا أقرأ الملخص آخر اليوم.
+> — BizBay · mybizbay.com
+
+### أسئلة شائعة
+
+**هل ليلى مجرد شات بوت؟**
+لا. ليلى تجيب من المعلومات التي تعتمدها، وتسأل أسئلة التأهيل الخاصة بك، وتعطيك كل محادثة وسجل كل عميل. ويمكنك استلام أي محادثة.
+
+**هل تعمل بالعربية؟**
+نعم، العربية أولاً مع الإنجليزية. ترد بلغة العميل.
+
+**هل أحتاج إلى رقم جديد؟**
+تربط رقم واتساب للأعمال عبر تسجيل Meta الرسمي. نوضّح لك في التدقيق المجاني كيف سيُربط رقمك وما يتغيّر في استخدامك له.
+
+**هل تستطيع ليلى إرسال رسائل لعملاء لم يراسلوني مؤخراً؟**
+قواعد واتساب تسمح بالرد الحر خلال 24 ساعة من آخر رسالة للعميل فقط. بعدها يلزم قالب رسالة معتمد من Meta.
+
+**كم السعر؟**
+كاتاليست 9 ر.ع شهرياً أو 89 ر.ع سنوياً، بدون رسوم إعداد ولا حد أدنى.
+
+---
+
+## رد تلقائي ذكي على رسائل إنستغرام المباشرة
+
+URL: https://www.bznsflowai.com/instagram-ai-assistant · آخر تحديث: ٥ ديسمبر ٢٠٢٦
+
+كثير من العملاء في عُمان والخليج يسألون عن السعر والتوفّر في رسائل إنستغرام قبل أي قناة أخرى. ليلى ترد على هذه الرسائل المباشرة من معلومات نشاطك المعتمدة، وتسأل أسئلة التأهيل، وتسلّمك المحادثة وسجل العميل. تعمل على إنستغرام وحده أو مع واتساب، ضمن اشتراك كاتاليست بسعر 9 ر.ع شهرياً.
+
+- ترد على الرسائل المباشرة (DM) في حساب إنستغرام الخاص بنشاطك
+- تجيب من المعلومات والأسعار التي تعتمدها، بالعربية أو الإنجليزية
+- تعمل على إنستغرام أو واتساب أو كليهما، لكل قناة ربطها الخاص
+- تستطيع استلام أي محادثة من لوحتك
+
+### ماذا تفعل ليلى على إنستغرام بالضبط؟
+
+عندما يراسلك عميل في الرسائل المباشرة، ترد ليلى على سؤاله من معلوماتك، وتسأل ما تحتاج معرفته قبل البيع، مثل المنتج المطلوب أو المقاس أو المنطقة أو الموعد. ثم تظهر المحادثة وبيانات العميل في لوحتك مع بقية محادثات واتساب.
+
+الخدمة تغطي الرسائل المباشرة فقط. لا ترد ليلى على التعليقات، ولا تنشر محتوى، ولا ترسل حملات إعلانية من إنستغرام. يرتبط حساب إنستغرام واحد بكل نشاط.
+
+### كيف أربط حساب إنستغرام؟
+
+1. حوّل حسابك إلى حساب احترافي (أعمال أو صانع محتوى) إن لم يكن كذلك.
+2. سجّل الدخول عبر إنستغرام من إعداد كاتاليست ووافق على صلاحية الرسائل.
+3. اعتمد معلومات نشاطك وأسئلة التأهيل، ثم انشر لتبدأ ليلى بالرد.
+
+[كيف تعمل ليلى على واتساب](https://www.bznsflowai.com/whatsapp-ai-assistant)
+
+### إنستغرام أم واتساب: أين أبدأ؟
+
+ابدأ بالقناة التي تصلك منها معظم الاستفسارات اليوم. إن كان عملاؤك يكتشفونك على إنستغرام ثم ينتقلون إلى واتساب، فربط القناتين يجمع الاستفسارات في لوحة واحدة. الاشتراك نفسه يغطي القناتين.
+
+[الأسعار](https://www.bznsflowai.com/pricing) · [مقارنة الخيارات](https://www.bznsflowai.com/compare)
+
+### أسئلة شائعة
+
+**هل ترد ليلى على تعليقات إنستغرام؟**
+لا. الخدمة تغطي الرسائل المباشرة فقط، لا التعليقات ولا النشر.
+
+**هل أحتاج حساباً احترافياً؟**
+نعم، يلزم حساب إنستغرام احترافي (أعمال أو صانع محتوى) لربط الرسائل.
+
+**هل السعر مختلف عن واتساب؟**
+لا. كاتاليست 9 ر.ع شهرياً ويغطي واتساب أو إنستغرام أو كليهما.
+
+---
+
+## ما هو واتساب API للأعمال، ومتى تحتاجه؟
+
+URL: https://www.bznsflowai.com/whatsapp-business-api · آخر تحديث: ٥ ديسمبر ٢٠٢٦
+
+واتساب API (منصة WhatsApp Business، وتُسمّى Cloud API) هي الطريقة الرسمية من Meta لربط رقم واتساب للأعمال ببرنامج أو نظام، بدل الرد يدوياً من التطبيق. تحتاجها عندما تريد أن يرد مساعد ذكي أو نظام على عملائك، أو أن يعمل عدة أشخاص على نفس الرقم، أو أن تُحفظ المحادثات في سجل عملاء. لا يوجد "تحميل" لواتساب API: يتم الربط عبر مزوّد معتمد من Meta.
+
+- تطبيق واتساب للأعمال مجاني ويُدار يدوياً من الهاتف
+- واتساب API يربط الرقم ببرنامج عبر Meta مباشرة أو عبر مزوّد معتمد
+- الرد الحر مسموح خلال 24 ساعة من آخر رسالة للعميل فقط
+- خارج هذه النافذة يلزم قالب رسالة توافق عليه Meta
+- تحتسب Meta رسومها لكل رسالة حسب نوعها والبلد
+
+### ما الفرق بين تطبيق واتساب للأعمال وواتساب API؟
+
+|  | تطبيق واتساب للأعمال | واتساب API |
+| --- | --- | --- |
+| طريقة الاستخدام | تطبيق على الهاتف أو الويب | ربط بنظام أو برنامج |
+| الرد | يدوي، مع ردود سريعة ثابتة | آلي أو يدوي من لوحة النظام |
+| ربط مساعد ذكي خاص بنشاطك | لا | نعم، عبر مزوّد يبني عليه |
+| التكلفة من Meta | مجاني | رسوم لكل رسالة حسب النوع والبلد |
+| الإعداد | تنزيل التطبيق | تسجيل عبر Meta أو مزوّد معتمد |
+
+التطبيق مناسب عندما يرد شخص واحد على عدد محدود من الرسائل. واتساب API مناسب عندما تريد أن يُرد على كل استفسار بنفس الجودة، وأن تبقى البيانات منظّمة.
+
+### ما هي نافذة الـ24 ساعة في واتساب؟
+
+عندما يراسلك العميل تبدأ نافذة خدمة مدتها 24 ساعة، وتتجدّد كلما كتب مرة أخرى. خلال هذه النافذة يمكنك أنت أو نظامك الرد بأي رسالة حرة. بعد انتهائها لا يمكن إرسال إلا قالب رسالة وافقت عليه Meta مسبقاً، مثل تذكير بموعد أو متابعة.
+
+لهذا تهم سرعة الرد: الاستفسار الذي يُرد عليه داخل النافذة يمكن متابعته بحرية، أما الذي يُترك حتى تنتهي فيحتاج قالباً معتمداً.
+
+### كم سعر واتساب API؟
+
+تحتسب Meta رسومها لكل رسالة، ويختلف السعر حسب نوع الرسالة (تسويقية، أو خدمية، أو للتحقق) وحسب بلد رقم العميل. منذ 1 أكتوبر 2026 عادت Meta لاحتساب رسائل الخدمة بعد حصة مجانية شهرية لكل رقم. لأن Meta تغيّر أسعارها، راجع صفحة الأسعار الرسمية لديها للأرقام الحالية.
+
+هذه الرسوم منفصلة عن سعر أي مزوّد. في BznsFlow نوضّح لك كيف تنطبق رسوم Meta على رقمك قبل البدء، واشتراك كاتاليست نفسه بسعر ثابت.
+
+[أسعار Meta الرسمية لواتساب](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing) · [أسعار BznsFlow](https://www.bznsflowai.com/pricing)
+
+### هل أستطيع الاستمرار في استخدام تطبيق واتساب للأعمال بعد الربط؟
+
+توفّر Meta ميزة تُسمّى التعايش (Coexistence) تتيح استخدام الرقم في التطبيق وفي واتساب API معاً، بشروط منها إصدار حديث من التطبيق، وبعض القيود مثل فصل الأجهزة المرتبطة. ليست كل الحالات متشابهة، لذلك نؤكد معك في التدقيق المجاني الطريقة المناسبة لرقمك قبل أي ربط.
+
+### كيف يُربط رقمك في عُمان عبر BznsFlow؟
+
+BznsFlow مزوّد تقني موثّق من Meta (Meta Verified Tech Provider) منذ سبتمبر 2026. يتم الربط عبر تسجيل Meta الرسمي (Embedded Signup): تسجّل الدخول بحساب فيسبوك الخاص بنشاطك، وتختار الرقم، ويبقى الحساب ملكاً لنشاطك. بعدها تعتمد معلوماتك وتبدأ ليلى بالرد.
+
+[كيف ترد ليلى على واتساب](https://www.bznsflowai.com/whatsapp-ai-assistant) · [عن BznsFlow](https://www.bznsflowai.com/about)
+
+### أسئلة شائعة
+
+**ما هو واتساب API؟**
+هو الطريقة الرسمية من Meta لربط رقم واتساب للأعمال ببرنامج أو نظام، ليرد مساعد ذكي أو فريق كامل على العملاء من لوحة واحدة.
+
+**هل واتساب API مجاني؟**
+لا. تطبيق واتساب للأعمال مجاني، أما واتساب API فتحتسب Meta رسوماً لكل رسالة حسب نوعها والبلد، مع حصة مجانية شهرية لرسائل الخدمة.
+
+**هل يعمل واتساب API في عُمان؟**
+نعم. يمكن ربط أرقام واتساب للأعمال في عُمان بواتساب API عبر Meta أو مزوّد معتمد.
+
+**هل يمكن إرسال رسائل جماعية عبر واتساب API؟**
+يمكن إرسال قوالب معتمدة من Meta للعملاء الذين وافقوا على استلامها، وتُحتسب كرسائل تسويقية أو خدمية حسب نوعها.
+
+---
+
+## رد آلي، شات بوت، موظف، أم ليلى؟ مقارنة صريحة
+
+URL: https://www.bznsflowai.com/compare · آخر تحديث: ٥ ديسمبر ٢٠٢٦
+
+هناك أربع طرق شائعة للرد على استفسارات العملاء في واتساب وإنستغرام: الردود الآلية الثابتة في تطبيق واتساب للأعمال، وأدوات بناء الشات بوت التي تصمّم مساراتها بنفسك، وتوظيف شخص للرد، ومساعد ذكي مُدار مثل ليلى. لكل طريقة مكانها: الردود الثابتة تكفي لعدد قليل من الرسائل، والموظف لا غنى عنه للقرارات، وليلى تناسب النشاط الذي يريد رداً متسقاً وتأهيلاً قبل أن يتصل.
+
+### جدول المقارنة
+
+|  | ردود واتساب الآلية | أداة بناء شات بوت | موظف للرد | ليلى (كاتاليست) |
+| --- | --- | --- | --- | --- |
+| فهم سؤال العميل الحر | لا | حسب المسارات التي تبنيها | نعم | نعم، من معلوماتك المعتمدة |
+| الرد بالعربية والإنجليزية | نص ثابت | حسب ما تكتبه | حسب الموظف | نعم، بلغة العميل |
+| أسئلة التأهيل | لا | إن بنيتها | إن تذكّرها | نعم، الأسئلة التي تختارها |
+| سجل العميل والمحادثة | لا | حسب الأداة | يدوي | نعم، في لوحة واحدة |
+| من يبني ويعدّل | أنت | أنت | — | نعدّه معك، وتعتمد أنت |
+| التكلفة | مجاني | اشتراك الأداة ووقتك | راتب شهري | 9 ر.ع شهرياً |
+
+### متى تكفي ردود واتساب للأعمال الآلية؟
+
+إذا كانت رسائلك قليلة وأسئلة عملائك متشابهة، فرسالة الترحيب والردود السريعة في التطبيق تكفي وهي مجانية. حدودها أنها لا تفهم السؤال: نفس النص يُرسل للجميع، ولا تجمع بيانات العميل ولا تسأل أسئلة التأهيل.
+
+### متى تناسبك أداة بناء الشات بوت؟
+
+أدوات البناء تعطيك أزراراً ومسارات تصمّمها بنفسك. تناسب من لديه وقت لبناء المسارات وصيانتها وتعديلها كلما تغيّرت أسعاره أو خدماته. العميل الذي يكتب سؤالاً خارج المسارات قد لا يجد جواباً، وتحتاج إلى ربط واتساب API بنفسك عبر مزوّد.
+
+[ما هو واتساب API؟](https://www.bznsflowai.com/whatsapp-business-api)
+
+### هل يغني المساعد الذكي عن الموظف؟
+
+لا، ولا ندّعي ذلك. ليلى ترد وتجمع المعلومات وتسلّم المحادثة، والقرار يبقى لك ولفريقك: الخصومات، والمواعيد، والعروض. ما يتغيّر هو أن فريقك يبدأ من محادثة فيها ما يريده العميل، بدل تكرار نفس الأسئلة في كل محادثة. وعندما يطلب العميل شخصاً، تعطيه ليلى رقم فريقك وتستطيع أنت استلام المحادثة.
+
+### لماذا ليلى وليست أداة تبنيها بنفسك؟
+
+لأن ليلى خدمة مُدارة: نعدّ معك معلومات نشاطك وأسئلة التأهيل، وتجرّبها قبل النشر، ونتابع معك بعد التشغيل. ترد فقط من المعلومات والأسعار التي اعتمدتها، ولا تعد بما لم تعتمده. وتعمل على واتساب وإنستغرام بنفس الاشتراك.
+
+[كيف تعمل ليلى](https://www.bznsflowai.com/whatsapp-ai-assistant) · [الأسعار](https://www.bznsflowai.com/pricing)
+
+> الاستفسارات توصلني مؤهلة وجاهزة في نفس الشيت اللي نشتغل عليه. ما عدت أسأل عن الميزانية في أول مكالمة — الجواب موجود قبل لا أتصل.
+> — Mawa Real Estate · مأوى
+
+### أسئلة شائعة
+
+**ما الفرق بين الشات بوت والمساعد الذكي؟**
+الشات بوت التقليدي يتبع مسارات وأزراراً مبنية مسبقاً. المساعد الذكي مثل ليلى يفهم السؤال الحر ويجيب من معلوماتك المعتمدة، ويسأل أسئلة التأهيل.
+
+**هل يوجد شات بوت واتساب مجاني؟**
+الردود الآلية في تطبيق واتساب للأعمال مجانية لكنها ثابتة. أي رد ذكي على واتساب API يتضمن رسوم Meta للرسائل على الأقل، إضافة إلى تكلفة الأداة أو الخدمة.
+
+**هل خدمة العملاء بالذكاء الاصطناعي أفضل من الموظف؟**
+ليست بديلاً عنه. هي أسرع في الرد المتسق وجمع المعلومات، والموظف ضروري للقرارات والحالات الخاصة. الأفضل الجمع بينهما.
+
+---
+
+## ليلى لكل قطاع، ومساحة عمل جاهزة لتسعة قطاعات
+
+URL: https://www.bznsflowai.com/industries · آخر تحديث: ٥ ديسمبر ٢٠٢٦
+
+كاتاليست عام: يناسب أي نشاط تصله استفسارات على واتساب أو إنستغرام، وتضبط ليلى على معلوماتك وأسئلتك. أما أسيند فيضيف مساحة عمل مبنية لقطاعك، تتابع ما بعد الاستفسار. المساحات الجاهزة اليوم: العقارات، التجزئة والتجارة الإلكترونية، متاجر الإلكترونيات والهواتف، عيادات الأسنان، المقاولات، ورش السيارات، اللياقة والعافية، الإعلام والإنتاج، التكييف.
+
+### هل قطاعي غير موجود؟
+
+كاتاليست يعمل لقطاعك على أي حال. إن كنت تريد مساحة عمل أسيند لقطاع غير مدرج، أخبرنا على واتساب وسننصحك بما يناسبك.
+
+[كيف تعمل ليلى على واتساب](https://www.bznsflowai.com/whatsapp-ai-assistant) · [الأسعار](https://www.bznsflowai.com/pricing)
+
+### أسئلة شائعة
+
+**هل كاتاليست مخصّص لقطاع معيّن؟**
+لا. كاتاليست عام لكل الأنشطة، وتضبطه على معلومات نشاطك وأسئلة التأهيل الخاصة بك.
+
+**ما القطاعات التي لها مساحة عمل في أسيند؟**
+العقارات، التجزئة والتجارة الإلكترونية، متاجر الإلكترونيات والهواتف، عيادات الأسنان، المقاولات، ورش السيارات، اللياقة والعافية، الإعلام والإنتاج، التكييف.
+
+---
+
+## رد ذكي على استفسارات العقارات، والميزانية معروفة قبل أن تتصل
+
+URL: https://www.bznsflowai.com/industries/real-estate · آخر تحديث: ٥ ديسمبر ٢٠٢٦
+
+مكاتب العقارات تتلقى استفسارات كثيرة عن عقار واحد، وأغلب الوقت يضيع في أسئلة متكررة: هل ما زال متاحاً؟ كم السعر؟ أين يقع؟ ليلى ترد على هذه الأسئلة من معلومات عقاراتك المعتمدة، وتسأل العميل عن الميزانية والمنطقة وهل يريد الشراء أو الإيجار ومتى، ثم تسلّمك المحادثة جاهزة.
+
+- أسئلة تأهيل مثل: الميزانية، والمنطقة، والشراء أو الإيجار، والموعد المناسب
+- إجابات من قائمة عقاراتك وأسعارك المعتمدة
+- المحادثة وبيانات العميل في لوحة واحدة
+
+### ماذا يتغيّر في يومك؟
+
+بدل أن تبدأ كل مكالمة بسؤال العميل عن ميزانيته، تجد الإجابة في المحادثة قبل أن تتصل. وتستطيع استلام أي محادثة إن أردت الرد بنفسك. ليلى لا تحدّد أسعاراً أو خصومات لم تعتمدها، ولا تؤكد معاينات نيابة عنك.
+
+### كيف تبدو المحادثة؟ (مثال توضيحي)
+
+العميل: السلام عليكم، الشقة في الخوير ما زالت متاحة؟
+
+ليلى: وعليكم السلام، نعم متاحة للإيجار حسب آخر تحديث من المكتب. هل تبحث عن إيجار أم شراء، وما الميزانية الشهرية التقريبية؟
+
+العميل: إيجار، حوالي 350 ريال.
+
+ليلى: تمام. متى تفضّل المعاينة؟ سأرسل طلبك للمكتب ليؤكد معك الموعد.
+
+مثال مكتوب للتوضيح، وليس محادثة عميل حقيقي. ليلى ترد فقط من المعلومات التي يعتمدها النشاط.
+
+### ماذا يضيف أسيند لمكاتب العقارات؟
+
+أسيند يضيف مساحة عمل للعقارات: تبويب للصفقات يتتبع كل عميل من الاستفسار حتى الإغلاق، وسجل العملاء، ورسائل واتساب الجماعية بقوالب معتمدة، ومؤشرات لأداء الاستفسارات. وتجهّز أديبة عروضاً تعتمدها أنت قبل إرسالها.
+
+[كيف تعمل ليلى على واتساب](https://www.bznsflowai.com/whatsapp-ai-assistant)
+
+### كم يكلّف؟
+
+كاتاليست (ليلى على واتساب وإنستغرام) 9 ر.ع شهرياً أو 89 ر.ع سنوياً، بدون رسوم إعداد. أسيند مع مساحة عمل القطاع 29 ر.ع شهرياً أو 289 ر.ع سنوياً.
+
+[تفاصيل الأسعار](https://www.bznsflowai.com/pricing)
+
+> الاستفسارات توصلني مؤهلة وجاهزة في نفس الشيت اللي نشتغل عليه. ما عدت أسأل عن الميزانية في أول مكالمة — الجواب موجود قبل لا أتصل.
+> — Mawa Real Estate · مأوى
+
+### أسئلة شائعة
+
+**هل تستطيع ليلى الرد على أسئلة عن عقار معيّن؟**
+نعم، من المعلومات التي تضيفها عن عقاراتك وأسعارها. ما ليس في معلوماتك تحيله إليك.
+
+**هل تحجز ليلى المعاينات؟**
+تجمع من العميل الموعد المناسب له وتسلّمك المحادثة، والتأكيد يبقى لك أو لفريقك.
+
+---
+
+## رد آلي لمتجرك: السعر والمقاس والتوفّر، ثم تفاصيل الطلب
+
+URL: https://www.bznsflowai.com/industries/retail · آخر تحديث: ٥ ديسمبر ٢٠٢٦
+
+في المتاجر والبوتيكات، أكثر الرسائل تكراراً: كم السعر؟ هل المقاس متوفر؟ كم التوصيل؟ ليلى ترد من كتالوج منتجاتك وأسعارك المعتمدة، وتسأل عن المنتج والمقاس واللون والمنطقة، ثم تسلّمك المحادثة وتفاصيل الطلب.
+
+- إجابات من كتالوج منتجاتك وأسعارك
+- أسئلة عن المنتج والمقاس واللون والمنطقة
+- تعمل على واتساب وإنستغرام معاً
+
+### ماذا يضيف أسيند للمتاجر؟
+
+مساحة عمل للتجزئة تتابع الطلبات والمخزون والمقاسات، مع حقول للتفصيل حسب المقاس لمتاجر العبايات، وتنبيهات المخزون المنخفض، وسجل المدفوعات المسجّلة. ويشمل أسيند موقعاً لمتجرك وربط بوابة Paymob لاستقبال مدفوعات عملائك.
+
+[رد تلقائي على رسائل إنستغرام](https://www.bznsflowai.com/instagram-ai-assistant)
+
+### كيف تبدو المحادثة؟ (مثال توضيحي)
+
+العميل: كم سعر العباية السوداء المطرزة؟ وهل يوجد مقاس 56؟
+
+ليلى: سعرها حسب الكتالوج المعتمد، ومقاس 56 متوفر. هل تريدينها جاهزة أم تفصيل حسب المقاس؟ وإلى أي منطقة التوصيل؟
+
+العميل: جاهزة، إلى صحار.
+
+ليلى: تم تسجيل طلبك، وسيتواصل معك المتجر لتأكيد الدفع والتوصيل.
+
+مثال مكتوب للتوضيح، وليس محادثة عميل حقيقي. ليلى ترد فقط من المعلومات التي يعتمدها النشاط.
+
+### هل تؤكد ليلى الطلب؟
+
+ليلى تجمع تفاصيل الطلب من العميل وتسلّمها لك، والتأكيد والتوصيل يبقيان لك ولفريقك. لا تعد بتوفّر أو سعر غير موجود في معلوماتك المعتمدة.
+
+### كم يكلّف؟
+
+كاتاليست (ليلى على واتساب وإنستغرام) 9 ر.ع شهرياً أو 89 ر.ع سنوياً، بدون رسوم إعداد. أسيند مع مساحة عمل القطاع 29 ر.ع شهرياً أو 289 ر.ع سنوياً.
+
+[تفاصيل الأسعار](https://www.bznsflowai.com/pricing)
+
+> أبيع كتب رقمية بدون ما أدير أي نظام. الطلب يوصل، والملف يوصل للعميل تلقائياً.
+> — Reading Jeel
+
+### أسئلة شائعة
+
+**هل تعرف ليلى أسعار منتجاتي؟**
+نعم، من الكتالوج والأسعار التي تعتمدها. إن تغيّر سعر، تحدّثه في لوحتك فتستخدمه ليلى مباشرة بعد النشر.
+
+**هل تعمل مع متجر إلكتروني؟**
+نعم، ليلى ترد على استفسارات واتساب وإنستغرام لأي متجر، إلكترونياً كان أو بمحل.
+
+---
+
+## رد ذكي لورشة السيارات: نوع السيارة والمشكلة قبل أن تتصل
+
+URL: https://www.bznsflowai.com/industries/automotive · آخر تحديث: ٥ ديسمبر ٢٠٢٦
+
+أصحاب السيارات يسألون الورشة على واتساب: كم تكلفة الصيانة؟ متى أستطيع الحضور؟ هل السيارة جاهزة؟ ليلى ترد من أسعار خدماتك المعتمدة، وتجمع نوع السيارة وموديلها والمشكلة والموعد المناسب، ثم تسلّم المحادثة لفريقك.
+
+- تجمع نوع السيارة والموديل والمشكلة والموعد
+- ترد من قائمة خدماتك وأسعارك المعتمدة
+- حالة السيارة الفعلية تأتي من تحديث فريقك فقط
+
+### هل تخبر ليلى العميل أن سيارته جاهزة؟
+
+لا تخمّن ليلى حالة العمل. التشخيص وجاهزية السيارة يأتيان من تحديث يسجّله فريقك، وليلى تنقل ما سجّله. بهذا لا يحصل العميل على وعد لم يقرّره الفني.
+
+### كيف تبدو المحادثة؟ (مثال توضيحي)
+
+العميل: كم تكلفة تغيير الزيت لكامري 2019؟
+
+ليلى: تغيير الزيت له سعر ثابت في قائمة خدماتنا. هل تحتاج أي فحص آخر؟ وما اليوم المناسب لك؟
+
+العميل: صوت عند الفرامل، والخميس الصبح.
+
+ليلى: سجّلت السيارة والمشكلة والموعد المفضّل. الفرامل تحتاج فحصاً، وسيؤكد معك الفريق الموعد والتكلفة.
+
+مثال مكتوب للتوضيح، وليس محادثة عميل حقيقي. ليلى ترد فقط من المعلومات التي يعتمدها النشاط.
+
+### ماذا يضيف أسيند للورش؟
+
+مساحة عمل للورشة تتابع أعمال كل سيارة من الاستفسار حتى التسليم، وتظهر الأعمال المتوقفة، وتسجّل المدفوعات. وتجهّز أديبة تقديرات الأسعار لتعتمدها قبل إرسالها للعميل.
+
+[كيف تعمل ليلى على واتساب](https://www.bznsflowai.com/whatsapp-ai-assistant)
+
+### كم يكلّف؟
+
+كاتاليست (ليلى على واتساب وإنستغرام) 9 ر.ع شهرياً أو 89 ر.ع سنوياً، بدون رسوم إعداد. أسيند مع مساحة عمل القطاع 29 ر.ع شهرياً أو 289 ر.ع سنوياً.
+
+[تفاصيل الأسعار](https://www.bznsflowai.com/pricing)
+
+### أسئلة شائعة
+
+**هل تعطي ليلى سعر الإصلاح؟**
+تعطي الأسعار الثابتة التي اعتمدتها، مثل تغيير الزيت. الإصلاحات التي تحتاج فحصاً تحيلها لفريقك أو تجهّز لها أديبة تقديراً تعتمده.
+
+**هل تحجز ليلى موعداً في الورشة؟**
+تجمع الموعد المناسب للعميل وتسلّمه لفريقك ليؤكده.
+
+---
+
+## رد ذكي لشركات التكييف: كل طلب صيانة مكتمل التفاصيل
+
+URL: https://www.bznsflowai.com/industries/air-conditioning · آخر تحديث: ٥ ديسمبر ٢٠٢٦
+
+في الصيف تزدحم رسائل الصيانة والتركيب، وكل طلب يحتاج نفس الأسئلة: نوع المكيف، والمشكلة، والموقع، والوقت المناسب. ليلى ترد من أسعار خدماتك المعتمدة وتجمع هذه التفاصيل، ثم تسلّم الطلب لفريقك كاملاً.
+
+- تجمع نوع الوحدة وعددها والمشكلة والموقع والموعد
+- ترد من أسعار الخدمات وعقود الصيانة التي تعتمدها
+- تسلّم كل طلب لفريقك مع المحادثة
+
+### ماذا يضيف أسيند لشركات التكييف؟
+
+مساحة عمل للتكييف فيها جدول الأعمال، والطلبات، وعقود الصيانة السنوية، والوحدات عند كل عميل، والمتابعات. يسجّل حاسب الوقائع تلقائياً، ويجهّز القرارات كمسودات لتعتمدها، وتجهّز أديبة تقديرات الأسعار لموافقتك.
+
+[كيف تعمل ليلى على واتساب](https://www.bznsflowai.com/whatsapp-ai-assistant)
+
+### كيف تبدو المحادثة؟ (مثال توضيحي)
+
+العميل: المكيف ما يبرد، تقدرون تجون اليوم؟
+
+ليلى: سلامتك. كم وحدة لديك، وما نوعها (سبليت أو مركزي)؟ وفي أي منطقة؟
+
+العميل: وحدتين سبليت، في العامرات.
+
+ليلى: سجّلت طلب الصيانة مع التفاصيل. سيتواصل معك الفريق لتحديد موعد الفني حسب التوفّر.
+
+مثال مكتوب للتوضيح، وليس محادثة عميل حقيقي. ليلى ترد فقط من المعلومات التي يعتمدها النشاط.
+
+### هل تحدّد ليلى موعد الفني؟
+
+تجمع الوقت المناسب للعميل، والجدولة الفعلية يقرّرها فريقك حسب توفّر الفنيين. حالة الطلب تأتي من تحديث الفريق.
+
+### كم يكلّف؟
+
+كاتاليست (ليلى على واتساب وإنستغرام) 9 ر.ع شهرياً أو 89 ر.ع سنوياً، بدون رسوم إعداد. أسيند مع مساحة عمل القطاع 29 ر.ع شهرياً أو 289 ر.ع سنوياً.
+
+[تفاصيل الأسعار](https://www.bznsflowai.com/pricing)
+
+### أسئلة شائعة
+
+**هل تعرف ليلى أسعار التركيب والصيانة؟**
+نعم، من الأسعار التي تعتمدها. الأعمال التي تحتاج معاينة تحيلها لفريقك.
+
+**هل تدعم عقود الصيانة السنوية؟**
+في أسيند، نعم: مساحة العمل تتابع عقود الصيانة والوحدات لكل عميل.
+
+---
+
+## رد ذكي للصالات الرياضية: الاشتراكات والحصص دون تكرار
+
+URL: https://www.bznsflowai.com/industries/fitness · آخر تحديث: ٥ ديسمبر ٢٠٢٦
+
+أكثر ما يسأله المهتمون بالصالة: كم الاشتراك؟ ما أوقات الحصص؟ هل يوجد تدريب شخصي؟ ليلى ترد من باقاتك وأسعارك وجدولك المعتمد، وتسأل عن هدف العميل والوقت المناسب له، ثم تسلّمك المحادثة.
+
+- إجابات عن الباقات والأسعار وأوقات الحصص
+- أسئلة عن الهدف والوقت المناسب
+- تعمل على واتساب وإنستغرام
+
+### ماذا يضيف أسيند للصالات الرياضية؟
+
+مساحة عمل للعضويات فيها الأعضاء، والحصص، والباقات، والمتابعات. يسجّل فريقك الوقائع، مثل الدفع والحضور والتجميد، ويكمل حاسب الباقي: الدفع يفعّل العضوية، وكل حضور يخصم حصة، والمكان الذي يتحرّر في حصة ممتلئة ينتقل لأول شخص في قائمة الانتظار. رسائل المتابعة تُجهّز كمسودات يعتمدها المدير.
+
+[رد تلقائي على رسائل إنستغرام](https://www.bznsflowai.com/instagram-ai-assistant)
+
+### كيف تبدو المحادثة؟ (مثال توضيحي)
+
+العميل: كم الاشتراك الشهري؟ وهل فيه حصص للسيدات؟
+
+ليلى: لدينا باقات شهرية وسنوية بالأسعار المعتمدة، وحصص للسيدات في أوقات محددة. ما هدفك، وما الوقت الذي يناسبك؟
+
+العميل: نزول وزن، المساء.
+
+ليلى: هذه حصص المساء المتاحة. سأرسل بياناتك للفريق ليكمل معك التسجيل.
+
+مثال مكتوب للتوضيح، وليس محادثة عميل حقيقي. ليلى ترد فقط من المعلومات التي يعتمدها النشاط.
+
+### كم يكلّف؟
+
+كاتاليست (ليلى على واتساب وإنستغرام) 9 ر.ع شهرياً أو 89 ر.ع سنوياً، بدون رسوم إعداد. أسيند مع مساحة عمل القطاع 29 ر.ع شهرياً أو 289 ر.ع سنوياً.
+
+[تفاصيل الأسعار](https://www.bznsflowai.com/pricing)
+
+### أسئلة شائعة
+
+**هل تسجّل ليلى الأعضاء الجدد؟**
+تجمع اهتمام العميل وبياناته وتسلّمها لفريقك. التسجيل والدفع يتمّان عندك.
+
+**هل ترسل ليلى تذكيرات للأعضاء؟**
+في أسيند تُجهّز رسائل المتابعة كمسودات يعتمدها المدير، ولا تُرسل تلقائياً.
+
+---
+
+## ماذا يقول عملاؤنا، وما الذي قسناه فعلاً
+
+URL: https://www.bznsflowai.com/customers · آخر تحديث: ٥ ديسمبر ٢٠٢٦
+
+نعمل مع أعمال صغيرة ومتوسطة في عُمان والبحرين وغيرهما من دول الخليج: عقارات، ومتاجر إلكترونية، ومطاعم، وخدمات صحية، ونشر رقمي. الآراء أدناه منشورة بنصّها كما وافق عليها أصحابها في 30 أغسطس 2026، ومعها نتيجة واحدة قسناها من سجلات الرسائل مع مصدرها وحدودها.
+
+### نتيجة موثّقة: mybizbay.com
+
+بين 2026-06-06 و2026-08-04، تلقّى متجر mybizbay.com في البحرين 242 استفساراً من العملاء على واتساب. رُدّ على 241 منها. كان الوسيط لزمن الرد الأول 2 ثانية، ورُدّ على 94% من الاستفسارات خلال 30 ثانية.
+
+المصدر: سجلات Twilio للرقم المرسِل خلال هذه الفترة. هذه نتيجة عميل واحد في فترة محددة، وتصف الرد على الرسائل الواردة. لا نعدّها وعداً بنتيجة مماثلة لكل نشاط.
+
+### ما الذي نقدّمه لعملائنا؟
+
+تختلف أعمالنا من عميل لآخر: الرد على الاستفسارات وتأهيلها على واتساب، وتلخيص سنوات من المحادثات في ملف لكل عميل، ومواقع عربية أولاً، وتسليم الطلبات الرقمية تلقائياً. ما يتفق عليه كل عميل مكتوب في نطاق عمله الخاص.
+
+[خدماتنا ونطاقها](https://www.bznsflowai.com/services) · [الأسعار](https://www.bznsflowai.com/pricing)
+
+### أسئلة شائعة
+
+**هل هذه الآراء حقيقية؟**
+نعم. كل رأي منشور بنصّه واسم صاحبه بعد موافقته في 30 أغسطس 2026، ولا نعدّل النص دون موافقة جديدة.
+
+**هل سأحصل على نفس النتيجة؟**
+لا نعد بذلك. النتيجة تعتمد على نشاطك وعدد الاستفسارات وإعدادك. في التدقيق المجاني نراجع وضعك الحالي ونخبرك بما نتوقعه بصراحة.
+
+---
+
+## عن BznsFlow
+
+URL: https://www.bznsflowai.com/about · آخر تحديث: ٥ ديسمبر ٢٠٢٦
+
+BznsFlow تبني وتشغّل الذكاء الاصطناعي والأتمتة للأعمال الصغيرة والمتوسطة في عُمان والخليج. خدمتها الأساسية كاتاليست: ليلى ترد على استفسارات واتساب وإنستغرام من معلومات النشاط المعتمدة، وتسأل أسئلة التأهيل، وتسلّم صاحب العمل المحادثة وسجل العميل.
+
+- التركيز: الأعمال الصغيرة والمتوسطة في عُمان ودول الخليج
+- اللغات: العربية أولاً، مع الإنجليزية
+- المؤسس: أحمد درويش
+- مزوّد تقني موثّق من Meta (Meta Verified Tech Provider) منذ سبتمبر 2026
+- التأسيس: 2024
+
+### ماذا تقدّم BznsFlow؟
+
+ثلاث خطط. كاتاليست (9 ر.ع شهرياً): ليلى ترد على استفسارات واتساب وإنستغرام وتؤهلها وتسلّمها لصاحب العمل. أسيند (29 ر.ع شهرياً): كل ما في كاتاليست، مع مساحة عمل حسب القطاع، وعروض أسعار تعتمدها، وموقع ونطاق وبريد عمل، وربط بوابة Paymob. أبيكس: وكلاء مخصّصون للشركات بسعر بعد دراسة الاحتياج.
+
+[الأسعار](https://www.bznsflowai.com/pricing) · [نطاق الخدمات](https://www.bznsflowai.com/services)
+
+### كيف نعمل؟
+
+نبني معك ونشغّل نحن. تبدأ بتدقيق مجاني مدته 30 دقيقة نراجع فيه ما يحدث لاستفسارات عملائك. ثم نعدّ معك معلومات نشاطك وأسئلة التأهيل، وتجرّب ليلى قبل النشر. لا ترد ليلى إلا من المعلومات والأسعار التي تعتمدها، وتستطيع استلام أي محادثة في أي وقت.
+
+لا نعد بمبيعات مضمونة ولا ندّعي أن الذكاء الاصطناعي يحل محل فريقك. ما نتفق عليه لكل نشاط يُكتب قبل البدء.
+
+[احجز التدقيق المجاني](https://www.bznsflowai.com/audit)
+
+### ما معنى أننا مزوّد تقني موثّق من Meta؟
+
+وثّقت Meta نشاط BznsFlow كمزوّد تقني في 16 سبتمبر 2026، ووافقت على صلاحيات المراسلة والإدارة المتقدمة لواتساب. هذا يعني أن ربط رقمك يتم عبر تسجيل Meta الرسمي، ويبقى حساب واتساب ملكاً لنشاطك.
+
+[شرح واتساب API](https://www.bznsflowai.com/whatsapp-business-api)
+
+### كيف تتواصل معنا؟
+
+البريد: ahmed@bznsflowai.com · واتساب: +20 103 675 5930
+
+[عن الشركة والتواصل](https://www.bznsflowai.com/contact)
+
+### أسئلة شائعة
+
+**ما هي BznsFlow؟**
+BznsFlow تبني وتشغّل الذكاء الاصطناعي والأتمتة للأعمال الصغيرة والمتوسطة في عُمان والخليج. خدمتها الأساسية كاتاليست: ليلى ترد على استفسارات واتساب وإنستغرام من معلومات النشاط المعتمدة، وتسأل أسئلة التأهيل، وتسلّم صاحب العمل المحادثة وسجل العميل.
+
+**من هي ليلى؟**
+ليلى مساعدة الذكاء الاصطناعي في BznsFlow. ترد على استفسارات العملاء في واتساب وإنستغرام من معلومات النشاط المعتمدة، وتسأل أسئلة التأهيل، وتسلّم المحادثة لصاحب العمل.
+
+**أين تعمل BznsFlow؟**
+نخدم الأعمال في عُمان ودول الخليج، بالعربية والإنجليزية.
+
+---
+
+## آراء العملاء
+
+> ٢٤٢ استفسار خلال شهرين، واحد بس ما انرد عليه. قبل كنت أرد بين اجتماع واجتماع — الحين كل واحد ينرد عليه بثانيتين، وأنا أقرأ الملخص آخر اليوم.
+> — BizBay · mybizbay.com
+
+> الاستفسارات توصلني مؤهلة وجاهزة في نفس الشيت اللي نشتغل عليه. ما عدت أسأل عن الميزانية في أول مكالمة — الجواب موجود قبل لا أتصل.
+> — Mawa Real Estate · مأوى
+
+> سنين من محادثات الواتساب صارت ملف واحد لكل عميل. ما عدت أفتّش في المحادثات عشان أعرف وش اتفقنا عليه.
+> — Five Gates
+
+> مرضانا يتكلمون ثلاث لغات. الحين كلهم يحجزون من نفس الطريق، وما عاد أحد يتصل يسأل كيف يحجز.
+> — Mekka Hijama
+
+> أبيع كتب رقمية بدون ما أدير أي نظام. الطلب يوصل، والملف يوصل للعميل تلقائياً.
+> — Reading Jeel
+
+> الموقع يقرأ عربي أول — مو ترجمة. هذا اللي كنا ندوّر عليه.
+> — Wild Muscat
+
+> Guests find the menu and they find the door. In two languages. That’s all I needed it to do.
+> — Royal Fish

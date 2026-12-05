@@ -5,6 +5,10 @@ import { Seo } from './components/ui/Seo';
 import { routeSeo } from './lib/route-seo';
 import { documentScripts } from './document-scripts';
 import './index.css';
+// The headline weight of each language, preloaded: the largest text on most
+// pages is the h1, so it is usually the LCP element. Same hashed files as fonts.css.
+import arabicHeadingFont from './assets/fonts/ibm-plex-sans-arabic-arabic-700.woff2?url';
+import latinHeadingFont from './assets/fonts/poppins-latin-800.woff2?url';
 
 export function Layout({ children }) {
   const { pathname } = useLocation();
@@ -35,6 +39,13 @@ export function Layout({ children }) {
 
         <meta name="facebook-domain-verification" content="gp7mxwceshctr5x1y0hrrmukfa1q0j" />
 
+        <link
+          rel="preload"
+          as="font"
+          type="font/woff2"
+          href={seo.lang === 'ar' ? arabicHeadingFont : latinHeadingFont}
+          crossOrigin="anonymous"
+        />
         <Seo {...seo} />
         <Links />
         {documentScripts.slice(0, 1).map((script, i) => (
