@@ -91,3 +91,18 @@
 - **IndexNow:** 18 URLs submitted (HTTP 200).
 - **Search Console baseline (mcp-gsc, 6 Dec, 28 days):** 13 clicks, 95 impressions, average position 11.4, almost all brand queries. Google last fetched the sitemap on 2 December.
 - **Not done:** resubmit the sitemap and delete the stale `/` entry in Search Console (Ahmed, or mcp-gsc with write scope); a decision on named-competitor comparison pages.
+
+## Same day: Search Console, Business Profile and the first weekly guide (6 December 2026)
+
+- **Search Console** (done in Ahmed's browser):
+  - `sitemap.xml` resubmitted; Google read it immediately and found 58 pages.
+  - The stale `/` sitemap entry ("Sitemap is HTML") was removed.
+  - Indexing requested for `/pricing`, `/whatsapp-ai-assistant`, `/whatsapp-link-generator`, `/guides` and `/guides/click-to-whatsapp-ads`. All were "Discovered – currently not indexed" or unknown to Google before.
+- **Google Business Profile:** the profile already existed and was verified ("bznsflow", service area). Two edits are pending Google's review:
+  - a WhatsApp chat link (`wa.me/201036755930`, the website's number)
+  - a new description, replacing one that said "based in the Netherlands" and carried the withdrawn "within seconds" claim
+  - **Not changed, pending Ahmed:** the name (lowercase "bznsflow"), the category ("E-commerce service") and the service area (it includes "Cairo, IL, USA").
+- **Guide:** `/guides/click-to-whatsapp-ads`, commit `37f7a61`, `dpl_Ggpnagq1inEz5sbM6eBM8dJgxWGe`, promoted at 21:54:53Z.
+  - Rollback: `dpl_2TB8jLdRdzU3LpMTvHADrkYcJfXf`.
+  - Release check passed (crawl: 8,034 checks on 92 pages); IndexNow 8 URLs sent; the sitemap has 60 URLs.
+  - Weekly process and backlog: `seo/guides-backlog.md`.
