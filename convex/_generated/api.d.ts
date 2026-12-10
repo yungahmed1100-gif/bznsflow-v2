@@ -9,6 +9,7 @@
  */
 
 import type * as activationStage from "../activationStage.js";
+import type * as aiMeta from "../aiMeta.js";
 import type * as apex from "../apex.js";
 import type * as apexState from "../apexState.js";
 import type * as audit from "../audit.js";
@@ -22,6 +23,7 @@ import type * as blueAudienceState from "../blueAudienceState.js";
 import type * as blueAuth from "../blueAuth.js";
 import type * as blueAuthState from "../blueAuthState.js";
 import type * as blueCampaign from "../blueCampaign.js";
+import type * as blueCampaignResend from "../blueCampaignResend.js";
 import type * as blueCampaignState from "../blueCampaignState.js";
 import type * as blueCatalog from "../blueCatalog.js";
 import type * as blueCatalogState from "../blueCatalogState.js";
@@ -42,6 +44,7 @@ import type * as blueTemplateSends from "../blueTemplateSends.js";
 import type * as blueTenant from "../blueTenant.js";
 import type * as brain from "../brain.js";
 import type * as brainState from "../brainState.js";
+import type * as campaignSchema from "../campaignSchema.js";
 import type * as crons from "../crons.js";
 import type * as dashboardApplication from "../dashboardApplication.js";
 import type * as grantStatus from "../grantStatus.js";
@@ -201,8 +204,13 @@ import type * as laylaTurn from "../laylaTurn.js";
 import type * as mcp from "../mcp.js";
 import type * as mcp_access from "../mcp/access.js";
 import type * as mcp_application from "../mcp/application.js";
+import type * as mcp_audit from "../mcp/audit.js";
+import type * as mcp_domains_core from "../mcp/domains/core.js";
+import type * as mcp_domains_product from "../mcp/domains/product.js";
+import type * as mcp_requests from "../mcp/requests.js";
 import type * as mcp_state from "../mcp/state.js";
 import type * as mcp_transfers from "../mcp/transfers.js";
+import type * as mcp_workspace from "../mcp/workspace.js";
 import type * as migrate from "../migrate.js";
 import type * as productSetup from "../productSetup.js";
 import type * as productSetupState from "../productSetupState.js";
@@ -214,6 +222,7 @@ import type * as reviewState from "../reviewState.js";
 import type * as websiteBrief from "../websiteBrief.js";
 import type * as websiteBriefState from "../websiteBriefState.js";
 import type * as websiteProjectsState from "../websiteProjectsState.js";
+import type * as websiteSchema from "../websiteSchema.js";
 
 import type {
   ApiFromModules,
@@ -223,6 +232,7 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   activationStage: typeof activationStage;
+  aiMeta: typeof aiMeta;
   apex: typeof apex;
   apexState: typeof apexState;
   audit: typeof audit;
@@ -236,6 +246,7 @@ declare const fullApi: ApiFromModules<{
   blueAuth: typeof blueAuth;
   blueAuthState: typeof blueAuthState;
   blueCampaign: typeof blueCampaign;
+  blueCampaignResend: typeof blueCampaignResend;
   blueCampaignState: typeof blueCampaignState;
   blueCatalog: typeof blueCatalog;
   blueCatalogState: typeof blueCatalogState;
@@ -256,6 +267,7 @@ declare const fullApi: ApiFromModules<{
   blueTenant: typeof blueTenant;
   brain: typeof brain;
   brainState: typeof brainState;
+  campaignSchema: typeof campaignSchema;
   crons: typeof crons;
   dashboardApplication: typeof dashboardApplication;
   grantStatus: typeof grantStatus;
@@ -415,8 +427,13 @@ declare const fullApi: ApiFromModules<{
   mcp: typeof mcp;
   "mcp/access": typeof mcp_access;
   "mcp/application": typeof mcp_application;
+  "mcp/audit": typeof mcp_audit;
+  "mcp/domains/core": typeof mcp_domains_core;
+  "mcp/domains/product": typeof mcp_domains_product;
+  "mcp/requests": typeof mcp_requests;
   "mcp/state": typeof mcp_state;
   "mcp/transfers": typeof mcp_transfers;
+  "mcp/workspace": typeof mcp_workspace;
   migrate: typeof migrate;
   productSetup: typeof productSetup;
   productSetupState: typeof productSetupState;
@@ -428,6 +445,7 @@ declare const fullApi: ApiFromModules<{
   websiteBrief: typeof websiteBrief;
   websiteBriefState: typeof websiteBriefState;
   websiteProjectsState: typeof websiteProjectsState;
+  websiteSchema: typeof websiteSchema;
 }>;
 
 /**
