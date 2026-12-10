@@ -57,7 +57,7 @@ const response = () => ({
 const transaction = (over = {}) => ({
   id: 192036465,
   pending: false,
-  amount_cents: 9000,
+  amount_cents: 12000,
   success: true,
   is_auth: false,
   is_capture: false,
@@ -87,7 +87,7 @@ test("the signed string follows Paymob's field order, and any changed field brea
   const obj = transaction();
   assert.equal(
     transactionString(obj),
-    '90002026-10-18T10:00:00.000000OMRfalsefalse192036465101truefalsefalsefalsetruefalse217503754302852false2346MasterCardcardtrue',
+    '120002026-10-18T10:00:00.000000OMRfalsefalse192036465101truefalsefalsefalsetruefalse217503754302852false2346MasterCardcardtrue',
   );
   assert.equal(transactionHmacValid(obj, signed(obj), HMAC_SECRET), true);
   assert.equal(transactionHmacValid({ ...obj, amount_cents: 1 }, signed(obj), HMAC_SECRET), false);
@@ -139,7 +139,7 @@ test("checkout opens an intention for the server's amount and returns Paymob's h
     return op === 'checkout'
       ? {
           reference: args.reference,
-          amount: 89000,
+          amount: 119000,
           currency: 'OMR',
           email: 'owner@example.com',
           name: 'Sara Al Balushi',
@@ -158,12 +158,12 @@ test("checkout opens an intention for the server's amount and returns Paymob's h
   const [{ url, init, body }] = paymob;
   assert.equal(url, 'https://oman.paymob.com/v1/intention/');
   assert.equal(init.headers.Authorization, 'Token sk_test');
-  assert.equal(body.amount, 89000);
+  assert.equal(body.amount, 119000);
   assert.deepEqual(body.payment_methods, [101, 102]);
   assert.equal(body.special_reference, calls[0].args.reference);
   assert.equal(body.notification_url, 'https://www.bznsflowai.com/api/paymob-webhook');
   assert.equal(body.redirection_url, 'https://www.bznsflowai.com/en?payment=return&plan=catalyst');
-  assert.deepEqual(body.items, [{ name: 'BznsFlow Catalyst, 12 months', amount: 89000, quantity: 1 }]);
+  assert.deepEqual(body.items, [{ name: 'BznsFlow Catalyst, 12 months', amount: 119000, quantity: 1 }]);
   assert.deepEqual(body.billing_data, {
     first_name: 'Sara',
     last_name: 'Al Balushi',
@@ -212,7 +212,7 @@ test('the webhook forwards only HMAC-verified transactions and acknowledges unma
       success: true,
       pending: false,
       child: false,
-      amount: 9000,
+      amount: 12000,
       currency: 'OMR',
     },
   });
@@ -310,7 +310,7 @@ test('a matching payment grants Catalyst for the paid period, then access stops 
   });
   assert.deepEqual(opened.value, {
     reference: REF_A,
-    amount: 9000,
+    amount: 12000,
     currency: 'OMR',
     email: 'owner@example.com',
     name: 'Sara',
@@ -325,7 +325,7 @@ test('a matching payment grants Catalyst for the paid period, then access stops 
     success: true,
     pending: false,
     child: false,
-    amount: 9000,
+    amount: 12000,
     currency: 'OMR',
   });
   assert.equal(settled.value.applied, true);
@@ -355,7 +355,7 @@ test('a repeated callback counts once; a second payment extends from the current
     success: true,
     pending: false,
     child: false,
-    amount: 9000,
+    amount: 12000,
     currency: 'OMR',
   });
   assert.equal(again.value.duplicate, true);
@@ -376,11 +376,11 @@ test('a callback that does not match the pending payment changes nothing', async
       success: true,
       pending: false,
       child: false,
-      amount: 89000,
+      amount: 119000,
       currency: 'OMR',
       ...over,
     });
-  assert.equal((await settle({ amount: 9000 })).reason, 'amount_mismatch');
+  assert.equal((await settle({ amount: 12000 })).reason, 'amount_mismatch');
   assert.equal((await settle({ currency: 'EGP' })).reason, 'amount_mismatch');
   assert.equal((await settle({ reference: REF_B, orderId: 404 })).reason, 'unknown_payment');
   for (const over of [{ success: false }, { pending: true }, { child: true }])
@@ -497,7 +497,7 @@ test('an operator grant without an end date keeps access; Ascend granted mid-che
     success: true,
     pending: false,
     child: false,
-    amount: 9000,
+    amount: 12000,
     currency: 'OMR',
   });
   assert.deepEqual(settled.value, { applied: false, reason: 'plan_active' });
@@ -583,7 +583,7 @@ test('Ascend is bought for a live industry, which reaches the grant and opens Ha
     interval: 'yearly',
     packId: 'dental',
   });
-  assert.equal(opened.value.amount, 289000);
+  assert.equal(opened.value.amount, 389000);
   const settled = await f.run({
     operation: 'transaction',
     reference: REF_A,
@@ -591,7 +591,7 @@ test('Ascend is bought for a live industry, which reaches the grant and opens Ha
     success: true,
     pending: false,
     child: false,
-    amount: 289000,
+    amount: 389000,
     currency: 'OMR',
   });
   assert.equal(settled.value.paidUntil, addMonths(f.now, 12));
@@ -692,7 +692,7 @@ test('the Ascend checkout route sends plan and industry, and names the item', as
   const store = async (op, args) => {
     calls.push({ op, args });
     return op === 'checkout'
-      ? { reference: args.reference, amount: 29000, currency: 'OMR', email: 'o@example.com', name: '', phone: '' }
+      ? { reference: args.reference, amount: 39000, currency: 'OMR', email: 'o@example.com', name: '', phone: '' }
       : null;
   };
   const fetcher = async (url, init) => {
@@ -734,7 +734,7 @@ test('test keys open checkout only to listed testers; live keys to everyone; not
   // A customer who reaches the route anyway is refused before Paymob is called.
   const store = async op =>
     op === 'checkout'
-      ? { reference: 'r', amount: 9000, currency: 'OMR', email: 'customer@example.com', name: '', phone: '' }
+      ? { reference: 'r', amount: 12000, currency: 'OMR', email: 'customer@example.com', name: '', phone: '' }
       : null;
   const res = response();
   await createCheckout({ env: testEnv, store, fetcher: async () => assert.fail('Paymob called') })(

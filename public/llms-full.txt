@@ -11,10 +11,10 @@ Prices are in Omani rials (OMR). Quotes are published word for word with each cl
 
 URL: https://www.bznsflowai.com/en/pricing · Updated 5 December 2026
 
-Catalyst costs OMR 9 a month, or OMR 89 for a full year paid upfront, which saves OMR 19. There is no setup fee and no minimum term. Ascend, the full system for your sector, costs OMR 29 a month or OMR 289 a year. Apex is quoted per company after scoping. You pay online by card through Paymob.
+Catalyst costs OMR 12 a month, or OMR 119 for a full year paid upfront, which saves OMR 25. There is no setup fee and no minimum term. Ascend, the full system for your sector, costs OMR 39 a month or OMR 389 a year. Apex is quoted per company after scoping. You pay online by card through Paymob.
 
-- **Catalyst:** OMR 9 / month (or OMR 89 / year — save OMR 19). Layla on WhatsApp, Instagram or both; Answers from the facts and prices you approve; The qualifying questions you choose; Conversation and customer record in one dashboard; Take over any chat at any time.
-- **Ascend:** OMR 29 / month (or OMR 289 / year — save OMR 59). Everything in Catalyst; A lead capture website as a gift, with a domain and business mailbox; A sector workspace for work in progress and recorded payments; Quotes ready for your approval; Paymob gateway set up for your own customers.
+- **Catalyst:** OMR 12 / month (or OMR 119 / year — save OMR 25). Layla on WhatsApp, Instagram or both; Answers from the facts and prices you approve; The qualifying questions you choose; Conversation and customer record in one dashboard; Take over any chat at any time.
+- **Ascend:** OMR 39 / month (or OMR 389 / year — save OMR 79). Everything in Catalyst; A lead capture website as a gift, with a domain and business mailbox; A sector workspace for work in progress and recorded payments; Quotes ready for your approval; Paymob gateway set up for your own customers.
 - **Apex:** Custom quote (after scoping). Everything in Ascend; Agents built for the functions your company names; Examples: Odoo and ERP connection, branch routing.
 
 ### What does Catalyst include?
@@ -33,8 +33,8 @@ Ascend is available for the sectors that have a ready workspace. If yours is not
 
 |  | Catalyst | Ascend |
 | --- | --- | --- |
-| Monthly price | OMR 9 | OMR 29 |
-| Yearly price | OMR 89 | OMR 289 |
+| Monthly price | OMR 12 | OMR 39 |
+| Yearly price | OMR 119 | OMR 389 |
 | Layla on WhatsApp and Instagram | Yes | Yes |
 | Sector workspace | — | Yes |
 | Quotes for your approval | — | Yes |
@@ -52,14 +52,14 @@ We do not promise sales or offer a general refund guarantee. What we agree for y
 
 ### Is Layla cheaper than hiring someone to answer?
 
-A full year of Catalyst costs OMR 89. It does not replace your team: Layla answers, qualifies and hands over, and you or your staff take the next step. The fair comparison is the time your team spends today repeating the same answers and collecting details from chats.
+A full year of Catalyst costs OMR 119. It does not replace your team: Layla answers, qualifies and hands over, and you or your staff take the next step. The fair comparison is the time your team spends today repeating the same answers and collecting details from chats.
 
 [Compare the options in detail](https://www.bznsflowai.com/en/compare)
 
 ### Frequently asked questions
 
 **How much does a WhatsApp AI assistant cost for my business?**
-Catalyst is OMR 9 a month or OMR 89 a year and covers Layla on WhatsApp, Instagram or both. No setup fee and no minimum term.
+Catalyst is OMR 12 a month or OMR 119 a year and covers Layla on WhatsApp, Instagram or both. No setup fee and no minimum term.
 
 **Can I pay monthly and stop any time?**
 Yes. You buy one month or twelve, and nothing renews unless you pay. After a period ends you have three days before access stops.
@@ -79,7 +79,7 @@ Book the free audit: 30 minutes to review what happens to your customer inquirie
 
 URL: https://www.bznsflowai.com/en/whatsapp-ai-assistant · Updated 5 December 2026
 
-Layla is an AI assistant that answers your customers on WhatsApp Business. She replies from the business facts and prices you approve, asks the qualifying questions you set, then hands you the conversation and customer record so you can take the next step. She works in Arabic and English, and you can take over any chat at any time. The service is called Catalyst and costs OMR 9 a month.
+Layla is an AI assistant that answers your customers on WhatsApp Business. She replies from the business facts and prices you approve, asks the qualifying questions you set, then hands you the conversation and customer record so you can take the next step. She works in Arabic and English, and you can take over any chat at any time. The service is called Catalyst and costs OMR 12 a month.
 
 - Replies in the customer’s language: Arabic or English
 - Answers only from the facts and prices you approve
@@ -137,7 +137,7 @@ You connect your WhatsApp Business number through Meta’s official signup. On t
 WhatsApp allows free-form replies only within 24 hours of the customer’s last message. After that, a message template approved by Meta is required.
 
 **How much does it cost?**
-Catalyst is OMR 9 a month or OMR 89 a year, with no setup fee and no minimum term.
+Catalyst is OMR 12 a month or OMR 119 a year, with no setup fee and no minimum term.
 
 ---
 
@@ -145,7 +145,7 @@ Catalyst is OMR 9 a month or OMR 89 a year, with no setup fee and no minimum ter
 
 URL: https://www.bznsflowai.com/en/instagram-ai-assistant · Updated 5 December 2026
 
-Many customers in Oman and the GCC ask about price and availability in Instagram DMs before anywhere else. Layla answers those direct messages from your approved business facts, asks your qualifying questions and hands you the conversation and customer record. She works on Instagram alone or alongside WhatsApp, on the same Catalyst plan at OMR 9 a month.
+Many customers in Oman and the GCC ask about price and availability in Instagram DMs before anywhere else. Layla answers those direct messages from your approved business facts, asks your qualifying questions and hands you the conversation and customer record. She works on Instagram alone or alongside WhatsApp, on the same Catalyst plan at OMR 12 a month.
 
 - Answers direct messages (DMs) on your business Instagram account
 - Replies from the facts and prices you approve, in Arabic or English
@@ -181,7 +181,7 @@ No. The service covers direct messages only, not comments or publishing.
 Yes. A professional (business or creator) Instagram account is required to connect messaging.
 
 **Is the price different from WhatsApp?**
-No. Catalyst is OMR 9 a month and covers WhatsApp, Instagram or both.
+No. Catalyst is OMR 12 a month and covers WhatsApp, Instagram or both.
 
 ---
 
@@ -264,7 +264,7 @@ There are four common ways to handle customer inquiries on WhatsApp and Instagra
 | Qualifying questions | No | If you build them | If they remember | Yes, the ones you choose |
 | Customer record and chat history | No | Depends on the tool | Manual | Yes, in one dashboard |
 | Who builds and maintains it | You | You | — | Set up with you; you approve |
-| Cost | Free | Tool subscription plus your time | Monthly salary | OMR 9 a month |
+| Cost | Free | Tool subscription plus your time | Monthly salary | OMR 12 a month |
 
 ### When are WhatsApp Business auto-replies enough?
 
@@ -358,7 +358,7 @@ Ascend adds a real estate workspace: a Deals tab that follows each customer from
 
 ### How much does it cost?
 
-Catalyst (Layla on WhatsApp and Instagram) is OMR 9 a month or OMR 89 a year, with no setup fee. Ascend with the sector workspace is OMR 29 a month or OMR 289 a year.
+Catalyst (Layla on WhatsApp and Instagram) is OMR 12 a month or OMR 119 a year, with no setup fee. Ascend with the sector workspace is OMR 39 a month or OMR 389 a year.
 
 [Pricing details](https://www.bznsflowai.com/en/pricing)
 
@@ -409,7 +409,7 @@ Layla collects the order details from the customer and hands them to you; confir
 
 ### How much does it cost?
 
-Catalyst (Layla on WhatsApp and Instagram) is OMR 9 a month or OMR 89 a year, with no setup fee. Ascend with the sector workspace is OMR 29 a month or OMR 289 a year.
+Catalyst (Layla on WhatsApp and Instagram) is OMR 12 a month or OMR 119 a year, with no setup fee. Ascend with the sector workspace is OMR 39 a month or OMR 389 a year.
 
 [Pricing details](https://www.bznsflowai.com/en/pricing)
 
@@ -460,7 +460,7 @@ A workshop workspace that follows each car from inquiry to handover, shows stall
 
 ### How much does it cost?
 
-Catalyst (Layla on WhatsApp and Instagram) is OMR 9 a month or OMR 89 a year, with no setup fee. Ascend with the sector workspace is OMR 29 a month or OMR 289 a year.
+Catalyst (Layla on WhatsApp and Instagram) is OMR 12 a month or OMR 119 a year, with no setup fee. Ascend with the sector workspace is OMR 39 a month or OMR 389 a year.
 
 [Pricing details](https://www.bznsflowai.com/en/pricing)
 
@@ -508,7 +508,7 @@ She collects the time that suits the customer; your team decides the actual sche
 
 ### How much does it cost?
 
-Catalyst (Layla on WhatsApp and Instagram) is OMR 9 a month or OMR 89 a year, with no setup fee. Ascend with the sector workspace is OMR 29 a month or OMR 289 a year.
+Catalyst (Layla on WhatsApp and Instagram) is OMR 12 a month or OMR 119 a year, with no setup fee. Ascend with the sector workspace is OMR 39 a month or OMR 389 a year.
 
 [Pricing details](https://www.bznsflowai.com/en/pricing)
 
@@ -552,7 +552,7 @@ Written for illustration, not a real customer’s chat. Layla answers only from 
 
 ### How much does it cost?
 
-Catalyst (Layla on WhatsApp and Instagram) is OMR 9 a month or OMR 89 a year, with no setup fee. Ascend with the sector workspace is OMR 29 a month or OMR 289 a year.
+Catalyst (Layla on WhatsApp and Instagram) is OMR 12 a month or OMR 119 a year, with no setup fee. Ascend with the sector workspace is OMR 39 a month or OMR 389 a year.
 
 [Pricing details](https://www.bznsflowai.com/en/pricing)
 
@@ -608,7 +608,7 @@ BznsFlow builds and runs AI and automation for small and medium businesses in Om
 
 ### What does BznsFlow offer?
 
-Three plans. Catalyst (OMR 9 a month): Layla answers WhatsApp and Instagram inquiries, qualifies them and hands them to the owner. Ascend (OMR 29 a month): everything in Catalyst, plus a sector workspace, quotes you approve, a website with a domain and business mailbox, and a Paymob gateway. Apex: custom agents for companies, quoted after scoping.
+Three plans. Catalyst (OMR 12 a month): Layla answers WhatsApp and Instagram inquiries, qualifies them and hands them to the owner. Ascend (OMR 39 a month): everything in Catalyst, plus a sector workspace, quotes you approve, a website with a domain and business mailbox, and a Paymob gateway. Apex: custom agents for companies, quoted after scoping.
 
 [Pricing](https://www.bznsflowai.com/en/pricing) · [Service scope](https://www.bznsflowai.com/en/services)
 
@@ -1014,10 +1014,10 @@ Share a direct WhatsApp link or QR code on Instagram, Google Maps and print. You
 
 URL: https://www.bznsflowai.com/pricing · آخر تحديث: ٥ ديسمبر ٢٠٢٦
 
-اشتراك كاتاليست يكلّف 9 ريالات عُمانية في الشهر، أو 89 ريالاً لسنة كاملة تدفعها مقدماً وتوفّر 19 ريالاً. لا توجد رسوم إعداد ولا حد أدنى لمدة الاشتراك. أسيند، النظام الكامل حسب القطاع، يكلّف 29 ريالاً في الشهر أو 289 ريالاً في السنة. أبيكس للشركات بسعر مخصّص بعد دراسة الاحتياج. الدفع إلكتروني بالبطاقة عبر Paymob.
+اشتراك كاتاليست يكلّف 12 ريالات عُمانية في الشهر، أو 119 ريالاً لسنة كاملة تدفعها مقدماً وتوفّر 25 ريالاً. لا توجد رسوم إعداد ولا حد أدنى لمدة الاشتراك. أسيند، النظام الكامل حسب القطاع، يكلّف 39 ريالاً في الشهر أو 389 ريالاً في السنة. أبيكس للشركات بسعر مخصّص بعد دراسة الاحتياج. الدفع إلكتروني بالبطاقة عبر Paymob.
 
-- **كاتاليست:** 9 ر.ع / شهرياً (أو 89 ر.ع / سنوياً — توفير 19 ر.ع). ليلى على واتساب أو إنستغرام أو كليهما; ردود من معلوماتك وأسعارك المعتمدة; أسئلة التأهيل التي تختارها; المحادثة وسجل العميل في لوحة واحدة; استلام أي محادثة في أي وقت.
-- **أسيند:** 29 ر.ع / شهرياً (أو 289 ر.ع / سنوياً — توفير 59 ر.ع). كل ما في كاتاليست; موقع لجمع الاستفسارات هدية، مع نطاق وبريد عمل; مساحة عمل لقطاعك تتابع العمل والمدفوعات المسجّلة; عروض أسعار جاهزة لاعتمادك; ربط بوابة الدفع Paymob لعملائك.
+- **كاتاليست:** 12 ر.ع / شهرياً (أو 119 ر.ع / سنوياً — توفير 25 ر.ع). ليلى على واتساب أو إنستغرام أو كليهما; ردود من معلوماتك وأسعارك المعتمدة; أسئلة التأهيل التي تختارها; المحادثة وسجل العميل في لوحة واحدة; استلام أي محادثة في أي وقت.
+- **أسيند:** 39 ر.ع / شهرياً (أو 389 ر.ع / سنوياً — توفير 79 ر.ع). كل ما في كاتاليست; موقع لجمع الاستفسارات هدية، مع نطاق وبريد عمل; مساحة عمل لقطاعك تتابع العمل والمدفوعات المسجّلة; عروض أسعار جاهزة لاعتمادك; ربط بوابة الدفع Paymob لعملائك.
 - **أبيكس:** سعر مخصّص (بعد دراسة الاحتياج). كل ما في أسيند; وكلاء للمهام التي تحدّدها شركتك; أمثلة: الربط مع Odoo وأنظمة ERP، وتوزيع العمل بين الفروع.
 
 ### ماذا يشمل اشتراك كاتاليست؟
@@ -1036,8 +1036,8 @@ URL: https://www.bznsflowai.com/pricing · آخر تحديث: ٥ ديسمبر ٢
 
 |  | كاتاليست | أسيند |
 | --- | --- | --- |
-| السعر الشهري | 9 ر.ع | 29 ر.ع |
-| السعر السنوي | 89 ر.ع | 289 ر.ع |
+| السعر الشهري | 12 ر.ع | 39 ر.ع |
+| السعر السنوي | 119 ر.ع | 389 ر.ع |
 | ليلى على واتساب وإنستغرام | نعم | نعم |
 | مساحة عمل حسب القطاع | — | نعم |
 | عروض أسعار لاعتمادك | — | نعم |
@@ -1055,14 +1055,14 @@ URL: https://www.bznsflowai.com/pricing · آخر تحديث: ٥ ديسمبر ٢
 
 ### أيهما أوفر: ليلى أم موظف للرد؟
 
-سنة كاملة من كاتاليست تكلّف 89 ريالاً. هذا لا يلغي حاجتك لفريقك: ليلى ترد وتؤهل وتسلّم، وأنت أو فريقك تتخذون الخطوة التالية. المقارنة الصحيحة هي الوقت الذي يقضيه فريقك اليوم في تكرار الإجابات نفسها وجمع البيانات من المحادثات.
+سنة كاملة من كاتاليست تكلّف 119 ريالاً. هذا لا يلغي حاجتك لفريقك: ليلى ترد وتؤهل وتسلّم، وأنت أو فريقك تتخذون الخطوة التالية. المقارنة الصحيحة هي الوقت الذي يقضيه فريقك اليوم في تكرار الإجابات نفسها وجمع البيانات من المحادثات.
 
 [مقارنة الخيارات بالتفصيل](https://www.bznsflowai.com/compare)
 
 ### أسئلة شائعة
 
 **كم سعر الرد الآلي على واتساب لنشاطي؟**
-كاتاليست 9 ر.ع شهرياً أو 89 ر.ع سنوياً، ويشمل ليلى على واتساب أو إنستغرام أو كليهما. لا رسوم إعداد ولا حد أدنى للاشتراك.
+كاتاليست 12 ر.ع شهرياً أو 119 ر.ع سنوياً، ويشمل ليلى على واتساب أو إنستغرام أو كليهما. لا رسوم إعداد ولا حد أدنى للاشتراك.
 
 **هل يمكنني الدفع شهرياً والإلغاء متى شئت؟**
 نعم. تشتري شهراً أو اثني عشر شهراً، ولا يتجدّد الاشتراك دون أن تدفع. بعد انتهاء المدة لديك ثلاثة أيام قبل إيقاف الوصول.
@@ -1082,7 +1082,7 @@ URL: https://www.bznsflowai.com/pricing · آخر تحديث: ٥ ديسمبر ٢
 
 URL: https://www.bznsflowai.com/whatsapp-ai-assistant · آخر تحديث: ٥ ديسمبر ٢٠٢٦
 
-ليلى مساعدة ذكاء اصطناعي ترد على رسائل عملائك في واتساب للأعمال. تجيب من معلومات نشاطك وأسعارك التي تعتمدها أنت، وتسأل أسئلة التأهيل التي تحددها، ثم تسلّمك المحادثة وسجل العميل لتتخذ الخطوة التالية. تعمل بالعربية والإنجليزية، ويمكنك استلام أي محادثة في أي وقت. الخدمة اسمها كاتاليست، وسعرها 9 ر.ع شهرياً.
+ليلى مساعدة ذكاء اصطناعي ترد على رسائل عملائك في واتساب للأعمال. تجيب من معلومات نشاطك وأسعارك التي تعتمدها أنت، وتسأل أسئلة التأهيل التي تحددها، ثم تسلّمك المحادثة وسجل العميل لتتخذ الخطوة التالية. تعمل بالعربية والإنجليزية، ويمكنك استلام أي محادثة في أي وقت. الخدمة اسمها كاتاليست، وسعرها 12 ر.ع شهرياً.
 
 - ترد بلغة العميل: العربية أو الإنجليزية
 - تجيب فقط من المعلومات والأسعار التي تعتمدها
@@ -1140,7 +1140,7 @@ URL: https://www.bznsflowai.com/whatsapp-ai-assistant · آخر تحديث: ٥ �
 قواعد واتساب تسمح بالرد الحر خلال 24 ساعة من آخر رسالة للعميل فقط. بعدها يلزم قالب رسالة معتمد من Meta.
 
 **كم السعر؟**
-كاتاليست 9 ر.ع شهرياً أو 89 ر.ع سنوياً، بدون رسوم إعداد ولا حد أدنى.
+كاتاليست 12 ر.ع شهرياً أو 119 ر.ع سنوياً، بدون رسوم إعداد ولا حد أدنى.
 
 ---
 
@@ -1148,7 +1148,7 @@ URL: https://www.bznsflowai.com/whatsapp-ai-assistant · آخر تحديث: ٥ �
 
 URL: https://www.bznsflowai.com/instagram-ai-assistant · آخر تحديث: ٥ ديسمبر ٢٠٢٦
 
-كثير من العملاء في عُمان والخليج يسألون عن السعر والتوفّر في رسائل إنستغرام قبل أي قناة أخرى. ليلى ترد على هذه الرسائل المباشرة من معلومات نشاطك المعتمدة، وتسأل أسئلة التأهيل، وتسلّمك المحادثة وسجل العميل. تعمل على إنستغرام وحده أو مع واتساب، ضمن اشتراك كاتاليست بسعر 9 ر.ع شهرياً.
+كثير من العملاء في عُمان والخليج يسألون عن السعر والتوفّر في رسائل إنستغرام قبل أي قناة أخرى. ليلى ترد على هذه الرسائل المباشرة من معلومات نشاطك المعتمدة، وتسأل أسئلة التأهيل، وتسلّمك المحادثة وسجل العميل. تعمل على إنستغرام وحده أو مع واتساب، ضمن اشتراك كاتاليست بسعر 12 ر.ع شهرياً.
 
 - ترد على الرسائل المباشرة (DM) في حساب إنستغرام الخاص بنشاطك
 - تجيب من المعلومات والأسعار التي تعتمدها، بالعربية أو الإنجليزية
@@ -1184,7 +1184,7 @@ URL: https://www.bznsflowai.com/instagram-ai-assistant · آخر تحديث: ٥ 
 نعم، يلزم حساب إنستغرام احترافي (أعمال أو صانع محتوى) لربط الرسائل.
 
 **هل السعر مختلف عن واتساب؟**
-لا. كاتاليست 9 ر.ع شهرياً ويغطي واتساب أو إنستغرام أو كليهما.
+لا. كاتاليست 12 ر.ع شهرياً ويغطي واتساب أو إنستغرام أو كليهما.
 
 ---
 
@@ -1267,7 +1267,7 @@ URL: https://www.bznsflowai.com/compare · آخر تحديث: ٥ ديسمبر ٢
 | أسئلة التأهيل | لا | إن بنيتها | إن تذكّرها | نعم، الأسئلة التي تختارها |
 | سجل العميل والمحادثة | لا | حسب الأداة | يدوي | نعم، في لوحة واحدة |
 | من يبني ويعدّل | أنت | أنت | — | نعدّه معك، وتعتمد أنت |
-| التكلفة | مجاني | اشتراك الأداة ووقتك | راتب شهري | 9 ر.ع شهرياً |
+| التكلفة | مجاني | اشتراك الأداة ووقتك | راتب شهري | 12 ر.ع شهرياً |
 
 ### متى تكفي ردود واتساب للأعمال الآلية؟
 
@@ -1361,7 +1361,7 @@ URL: https://www.bznsflowai.com/industries/real-estate · آخر تحديث: ٥ 
 
 ### كم يكلّف؟
 
-كاتاليست (ليلى على واتساب وإنستغرام) 9 ر.ع شهرياً أو 89 ر.ع سنوياً، بدون رسوم إعداد. أسيند مع مساحة عمل القطاع 29 ر.ع شهرياً أو 289 ر.ع سنوياً.
+كاتاليست (ليلى على واتساب وإنستغرام) 12 ر.ع شهرياً أو 119 ر.ع سنوياً، بدون رسوم إعداد. أسيند مع مساحة عمل القطاع 39 ر.ع شهرياً أو 389 ر.ع سنوياً.
 
 [تفاصيل الأسعار](https://www.bznsflowai.com/pricing)
 
@@ -1412,7 +1412,7 @@ URL: https://www.bznsflowai.com/industries/retail · آخر تحديث: ٥ دي�
 
 ### كم يكلّف؟
 
-كاتاليست (ليلى على واتساب وإنستغرام) 9 ر.ع شهرياً أو 89 ر.ع سنوياً، بدون رسوم إعداد. أسيند مع مساحة عمل القطاع 29 ر.ع شهرياً أو 289 ر.ع سنوياً.
+كاتاليست (ليلى على واتساب وإنستغرام) 12 ر.ع شهرياً أو 119 ر.ع سنوياً، بدون رسوم إعداد. أسيند مع مساحة عمل القطاع 39 ر.ع شهرياً أو 389 ر.ع سنوياً.
 
 [تفاصيل الأسعار](https://www.bznsflowai.com/pricing)
 
@@ -1463,7 +1463,7 @@ URL: https://www.bznsflowai.com/industries/automotive · آخر تحديث: ٥ �
 
 ### كم يكلّف؟
 
-كاتاليست (ليلى على واتساب وإنستغرام) 9 ر.ع شهرياً أو 89 ر.ع سنوياً، بدون رسوم إعداد. أسيند مع مساحة عمل القطاع 29 ر.ع شهرياً أو 289 ر.ع سنوياً.
+كاتاليست (ليلى على واتساب وإنستغرام) 12 ر.ع شهرياً أو 119 ر.ع سنوياً، بدون رسوم إعداد. أسيند مع مساحة عمل القطاع 39 ر.ع شهرياً أو 389 ر.ع سنوياً.
 
 [تفاصيل الأسعار](https://www.bznsflowai.com/pricing)
 
@@ -1511,7 +1511,7 @@ URL: https://www.bznsflowai.com/industries/air-conditioning · آخر تحديث
 
 ### كم يكلّف؟
 
-كاتاليست (ليلى على واتساب وإنستغرام) 9 ر.ع شهرياً أو 89 ر.ع سنوياً، بدون رسوم إعداد. أسيند مع مساحة عمل القطاع 29 ر.ع شهرياً أو 289 ر.ع سنوياً.
+كاتاليست (ليلى على واتساب وإنستغرام) 12 ر.ع شهرياً أو 119 ر.ع سنوياً، بدون رسوم إعداد. أسيند مع مساحة عمل القطاع 39 ر.ع شهرياً أو 389 ر.ع سنوياً.
 
 [تفاصيل الأسعار](https://www.bznsflowai.com/pricing)
 
@@ -1555,7 +1555,7 @@ URL: https://www.bznsflowai.com/industries/fitness · آخر تحديث: ٥ دي
 
 ### كم يكلّف؟
 
-كاتاليست (ليلى على واتساب وإنستغرام) 9 ر.ع شهرياً أو 89 ر.ع سنوياً، بدون رسوم إعداد. أسيند مع مساحة عمل القطاع 29 ر.ع شهرياً أو 289 ر.ع سنوياً.
+كاتاليست (ليلى على واتساب وإنستغرام) 12 ر.ع شهرياً أو 119 ر.ع سنوياً، بدون رسوم إعداد. أسيند مع مساحة عمل القطاع 39 ر.ع شهرياً أو 389 ر.ع سنوياً.
 
 [تفاصيل الأسعار](https://www.bznsflowai.com/pricing)
 
@@ -1611,7 +1611,7 @@ BznsFlow تبني وتشغّل الذكاء الاصطناعي والأتمتة 
 
 ### ماذا تقدّم BznsFlow؟
 
-ثلاث خطط. كاتاليست (9 ر.ع شهرياً): ليلى ترد على استفسارات واتساب وإنستغرام وتؤهلها وتسلّمها لصاحب العمل. أسيند (29 ر.ع شهرياً): كل ما في كاتاليست، مع مساحة عمل حسب القطاع، وعروض أسعار تعتمدها، وموقع ونطاق وبريد عمل، وربط بوابة Paymob. أبيكس: وكلاء مخصّصون للشركات بسعر بعد دراسة الاحتياج.
+ثلاث خطط. كاتاليست (12 ر.ع شهرياً): ليلى ترد على استفسارات واتساب وإنستغرام وتؤهلها وتسلّمها لصاحب العمل. أسيند (39 ر.ع شهرياً): كل ما في كاتاليست، مع مساحة عمل حسب القطاع، وعروض أسعار تعتمدها، وموقع ونطاق وبريد عمل، وربط بوابة Paymob. أبيكس: وكلاء مخصّصون للشركات بسعر بعد دراسة الاحتياج.
 
 [الأسعار](https://www.bznsflowai.com/pricing) · [نطاق الخدمات](https://www.bznsflowai.com/services)
 

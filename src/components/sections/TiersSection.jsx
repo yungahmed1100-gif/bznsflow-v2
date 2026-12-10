@@ -112,8 +112,8 @@ function PlanActionLink({ cta, tier, trackEvent, secondary = false, className = 
   );
 }
 
-// The three plans, paid online through Paymob (Ahmed, 2026-10-18): Catalyst at OMR 9 a month or 89 a year, and
-// Ascend at OMR 29 or 289 for one live industry, also as an upgrade from Catalyst. Once held, Catalyst
+// The three plans, paid online through Paymob (Ahmed, 2026-10-18): Catalyst at OMR 12 a month or 119 a year, and
+// Ascend at OMR 39 or 389 for one live industry, also as an upgrade from Catalyst. Once held, Catalyst
 // opens its setup and Ascend its Settings › Business, plus the website brief for Ascend's free website.
 // Visitors see the same prices (Ahmed, 2026-10-23) and sign in when they pick one. Apex is by request (2026-10-27):
 // no price, a request page, and the WhatsApp button under it.

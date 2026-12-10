@@ -112,7 +112,7 @@ export default {
     'Your business facts, your services and prices, and a WhatsApp or Instagram account to connect. We set it up with you, and Layla starts once you approve and publish.',
   faq_q6: 'How is it priced?',
   faq_a6:
-    'Catalyst is OMR 9 a month or OMR 89 a year, paid online by card, with no setup fee and no minimum term. Ascend is OMR 29 a month or OMR 289 a year. Meta’s own WhatsApp charges are separate; we explain how they apply on the free audit.',
+    'Catalyst is OMR 12 a month or OMR 119 a year, paid online by card, with no setup fee and no minimum term. Ascend is OMR 39 a month or OMR 389 a year. Meta’s own WhatsApp charges are separate; we explain how they apply on the free audit.',
 
   wa_msg_hero: "Hi BznsFlow 👋 I'd like the free audit for my business.",
   wa_msg_plan: "Hi BznsFlow, I'd like to hear about {plan}.",
@@ -228,8 +228,8 @@ export default {
   tier_problem: 'Solves',
   tier_setup: 'Set up Catalyst',
   tier_setup_ascend: 'Set up Ascend',
-  tier_pay_monthly: 'OMR 9 / month',
-  tier_pay_yearly: 'OMR 89 / year, save OMR 19',
+  tier_pay_monthly: 'OMR 12 / month',
+  tier_pay_yearly: 'OMR 119 / year, save OMR 25',
   tier_pay_signin: 'You’ll sign in or create your account first, then pay on Paymob.',
   tier_pay_secured: 'Safe and secured by',
   tier_pay_cards: 'Cards accepted',
@@ -238,8 +238,8 @@ export default {
     "WhatsApp broadcast messages are billed by Meta directly to your Messaging account. BznsFlow doesn't charge for messages.",
   tier_pay_grace:
     'Your paid period ended on {ended}. Access to the platform will be denied on {denied} unless you pay to continue.',
-  tier_pay_ascend_monthly: 'OMR 29 / month',
-  tier_pay_ascend_yearly: 'OMR 289 / year, save OMR 59',
+  tier_pay_ascend_monthly: 'OMR 39 / month',
+  tier_pay_ascend_yearly: 'OMR 389 / year, save OMR 79',
   tier_pay_industry: 'Your industry',
   tier_pay_industry_choose: 'Choose your industry',
   tier_pay_industry_other: "My industry isn't listed",

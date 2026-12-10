@@ -80,27 +80,27 @@ export const SEO_META = {
   "/pricing": {
     "ar": {
       "title": "أسعار الرد الآلي على واتساب وإنستغرام في عُمان | BznsFlow",
-      "description": "كاتاليست 9 ر.ع شهرياً أو 89 ر.ع سنوياً، بدون رسوم إعداد ولا حد أدنى للاشتراك. أسيند 29 ر.ع شهرياً. اعرف ما يشمله كل اشتراك."
+      "description": "كاتاليست 12 ر.ع شهرياً أو 119 ر.ع سنوياً، بدون رسوم إعداد ولا حد أدنى للاشتراك. أسيند 39 ر.ع شهرياً. اعرف ما يشمله كل اشتراك."
     },
     "en": {
       "title": "WhatsApp & Instagram AI assistant pricing, Oman | BznsFlow",
-      "description": "Catalyst is OMR 9 a month or OMR 89 a year, with no setup fee and no minimum term. Ascend is OMR 29 a month. See what each plan includes."
+      "description": "Catalyst is OMR 12 a month or OMR 119 a year, with no setup fee and no minimum term. Ascend is OMR 39 a month. See what each plan includes."
     }
   },
   "/whatsapp-ai-assistant": {
     "ar": {
       "title": "رد آلي ذكي على واتساب للأعمال في عُمان والخليج | BznsFlow",
-      "description": "ليلى ترد على استفسارات واتساب بالعربية والإنجليزية من معلوماتك المعتمدة، وتؤهل العميل، وتسلّمك المحادثة. كاتاليست من 9 ر.ع شهرياً."
+      "description": "ليلى ترد على استفسارات واتساب بالعربية والإنجليزية من معلوماتك المعتمدة، وتؤهل العميل، وتسلّمك المحادثة. كاتاليست من 12 ر.ع شهرياً."
     },
     "en": {
       "title": "WhatsApp AI assistant for businesses in Oman | BznsFlow",
-      "description": "Layla answers your WhatsApp inquiries in Arabic and English from the facts you approve, qualifies each customer and hands you the chat. From OMR 9 a month."
+      "description": "Layla answers your WhatsApp inquiries in Arabic and English from the facts you approve, qualifies each customer and hands you the chat. From OMR 12 a month."
     }
   },
   "/instagram-ai-assistant": {
     "ar": {
       "title": "رد تلقائي ذكي على رسائل إنستغرام للأعمال | BznsFlow",
-      "description": "ليلى ترد على رسائل إنستغرام المباشرة بالعربية والإنجليزية من معلوماتك المعتمدة، وتؤهل العميل، وتسلّمك المحادثة. ضمن كاتاليست من 9 ر.ع شهرياً."
+      "description": "ليلى ترد على رسائل إنستغرام المباشرة بالعربية والإنجليزية من معلوماتك المعتمدة، وتؤهل العميل، وتسلّمك المحادثة. ضمن كاتاليست من 12 ر.ع شهرياً."
     },
     "en": {
       "title": "Instagram DM auto-reply with AI for businesses | BznsFlow",
@@ -140,11 +140,11 @@ export const SEO_META = {
   "/industries/real-estate": {
     "ar": {
       "title": "رد آلي على واتساب لمكاتب العقارات في عُمان | BznsFlow",
-      "description": "ليلى ترد على استفسارات العقارات في واتساب وإنستغرام وتسأل عن الميزانية والمنطقة والبيع أو الإيجار قبل أن تتصل. من 9 ر.ع شهرياً."
+      "description": "ليلى ترد على استفسارات العقارات في واتساب وإنستغرام وتسأل عن الميزانية والمنطقة والبيع أو الإيجار قبل أن تتصل. من 12 ر.ع شهرياً."
     },
     "en": {
       "title": "WhatsApp AI assistant for real estate agencies in Oman",
-      "description": "Layla answers property inquiries on WhatsApp and Instagram and asks about budget, area and buy or rent before you call. From OMR 9 a month."
+      "description": "Layla answers property inquiries on WhatsApp and Instagram and asks about budget, area and buy or rent before you call. From OMR 12 a month."
     }
   },
   "/industries/retail": {
