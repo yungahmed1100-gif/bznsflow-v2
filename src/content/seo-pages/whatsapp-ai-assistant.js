@@ -13,9 +13,9 @@ export default {
   related: ['/pricing', '/whatsapp-business-api', '/instagram-ai-assistant', '/compare', '/customers'],
   ar: {
     crumb: 'رد آلي ذكي على واتساب',
-    seoTitle: 'رد آلي ذكي على واتساب للأعمال في عُمان والخليج | BznsFlow',
-    description: `ليلى ترد على استفسارات واتساب بالعربية والإنجليزية من معلوماتك المعتمدة، وتؤهل العميل، وتسلّمك المحادثة. كاتاليست من ${c.monthly} ر.ع شهرياً.`,
-    h1: 'رد آلي ذكي على واتساب، يؤهّل العميل قبل أن تتصل',
+    seoTitle: 'رد آلي ذكي على واتساب وإنستغرام في عُمان | BznsFlow',
+    description: `ليلى ترد على استفسارات واتساب وإنستغرام بالعربية والإنجليزية من معلوماتك المعتمدة، وتؤهل العميل، وتسلّمك المحادثة. كاتاليست من ${c.monthly} ر.ع شهرياً.`,
+    h1: 'رد آلي ذكي على واتساب وإنستغرام، يؤهّل العميل قبل أن تتصل',
     updated: 'آخر تحديث: ٥ ديسمبر ٢٠٢٦',
     lead: `ليلى مساعدة ذكاء اصطناعي ترد على رسائل عملائك في واتساب للأعمال. تجيب من معلومات نشاطك وأسعارك التي تعتمدها أنت، وتسأل أسئلة التأهيل التي تحددها، ثم تسلّمك المحادثة وسجل العميل لتتخذ الخطوة التالية. تعمل بالعربية والإنجليزية، ويمكنك استلام أي محادثة في أي وقت. الخدمة اسمها كاتاليست، وسعرها ${c.monthly} ر.ع شهرياً.`,
     facts: [
@@ -90,9 +90,9 @@ export default {
   },
   en: {
     crumb: 'WhatsApp AI assistant',
-    seoTitle: 'WhatsApp AI assistant for businesses in Oman | BznsFlow',
-    description: `Layla answers your WhatsApp inquiries in Arabic and English from the facts you approve, qualifies each customer and hands you the chat. From OMR ${c.monthly} a month.`,
-    h1: 'A WhatsApp AI assistant that qualifies customers before you call',
+    seoTitle: 'WhatsApp & Instagram AI assistant, Oman | BznsFlow',
+    description: `Layla answers WhatsApp and Instagram inquiries from the facts you approve, qualifies each customer and hands you the chat. From OMR ${c.monthly} a month.`,
+    h1: 'A WhatsApp and Instagram AI assistant that qualifies customers before you call',
     updated: 'Updated 5 December 2026',
     lead: `Layla is an AI assistant that answers your customers on WhatsApp Business. She replies from the business facts and prices you approve, asks the qualifying questions you set, then hands you the conversation and customer record so you can take the next step. She works in Arabic and English, and you can take over any chat at any time. The service is called Catalyst and costs OMR ${c.monthly} a month.`,
     facts: [

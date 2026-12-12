@@ -89,12 +89,12 @@ export const SEO_META = {
   },
   "/whatsapp-ai-assistant": {
     "ar": {
-      "title": "رد آلي ذكي على واتساب للأعمال في عُمان والخليج | BznsFlow",
-      "description": "ليلى ترد على استفسارات واتساب بالعربية والإنجليزية من معلوماتك المعتمدة، وتؤهل العميل، وتسلّمك المحادثة. كاتاليست من 12 ر.ع شهرياً."
+      "title": "رد آلي ذكي على واتساب وإنستغرام في عُمان | BznsFlow",
+      "description": "ليلى ترد على استفسارات واتساب وإنستغرام بالعربية والإنجليزية من معلوماتك المعتمدة، وتؤهل العميل، وتسلّمك المحادثة. كاتاليست من 12 ر.ع شهرياً."
     },
     "en": {
-      "title": "WhatsApp AI assistant for businesses in Oman | BznsFlow",
-      "description": "Layla answers your WhatsApp inquiries in Arabic and English from the facts you approve, qualifies each customer and hands you the chat. From OMR 12 a month."
+      "title": "WhatsApp & Instagram AI assistant, Oman | BznsFlow",
+      "description": "Layla answers WhatsApp and Instagram inquiries from the facts you approve, qualifies each customer and hands you the chat. From OMR 12 a month."
     }
   },
   "/instagram-ai-assistant": {
