@@ -174,3 +174,25 @@ test('every page has parseable schema with breadcrumbs and its FAQ', () => {
       assert.ok(!JSON.stringify(blocks).includes('aggregateRating'), 'no rating markup');
     }
 });
+
+// A sitemap date is the only signal search engines get that a page changed.
+// Pages that state a price must not carry a date older than the last pricing change.
+test('price-bearing pages carry a sitemap lastmod no older than the repricing', async () => {
+  const { SEO_PAGES } = await import('../src/lib/route-table.js');
+  const PRICING_RELEASE = '2026-12-10';
+  const priceBearing = [
+    '/',
+    '/pricing',
+    '/compare',
+    '/about',
+    '/industries',
+    '/whatsapp-ai-assistant',
+    '/instagram-ai-assistant',
+    '/whatsapp-business-api',
+  ];
+  for (const path of priceBearing) {
+    const entry = SEO_PAGES.find(page => page.path === path);
+    assert.ok(entry, `${path} is in the sitemap`);
+    assert.ok(entry.lastmod >= PRICING_RELEASE, `${path} lastmod ${entry.lastmod} predates ${PRICING_RELEASE}`);
+  }
+});

@@ -195,7 +195,19 @@ try {
   dnsError = { message: error.message, code: error.code ?? null };
 }
 
-const addresses = [...new Set(dnsAnswers.map(answer => answer.address))];
+// DNS rotates www across Vercel edges, so a single lookup can miss the one that
+// stalls. Every edge seen in production is probed on every run, on top of
+// whatever DNS returns now. 76.76.21.164 stalled after ServerHello on 12 Dec 2026.
+const KNOWN_EDGES = [
+  '76.76.21.164',
+  '66.33.60.34',
+  '76.76.21.21',
+  '76.76.21.22',
+  '66.33.60.129',
+  '216.198.79.1',
+  '64.29.17.1',
+];
+const addresses = [...new Set([...dnsAnswers.map(answer => answer.address), ...KNOWN_EDGES])];
 const edges = [];
 for (const address of addresses) edges.push(await inspectAddress(address));
 

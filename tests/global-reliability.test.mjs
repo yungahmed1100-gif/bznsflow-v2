@@ -44,6 +44,13 @@ test('reachability diagnostic exposes a read-only CLI', () => {
   assert.match(result.stdout, /--timeout/);
 });
 
+test('reachability diagnostic probes every known Vercel edge, not only the current DNS answer', async () => {
+  const script = await read('../scripts/check-global-reachability.mjs');
+  for (const edge of ['76.76.21.164', '66.33.60.34', '76.76.21.21'])
+    assert.match(script, new RegExp(edge.replaceAll('.', '\\.')));
+  assert.match(script, /\.\.\.KNOWN_EDGES/);
+});
+
 test('monitoring covers three global locations and avoids authenticated flows', async () => {
   const monitor = await read('../monitoring/global-reliability.check.ts');
   for (const location of ['eu-central-1', 'ap-southeast-1', 'us-east-1']) assert.match(monitor, new RegExp(location));

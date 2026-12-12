@@ -514,9 +514,12 @@ try {
     count++;
     // Signed in and back on the plans: the picked plan opens on Paymob, once.
     signedIn = true;
-    const opened = page.waitForRequest(r => new URL(r.url()).pathname === '/api/paymob-checkout');
-    await page.goto(base + path);
-    await opened;
+    // Wait on the request and the navigation together: a navigation error must surface here,
+    // not as an unhandled rejection of the request wait, which hid the real failure.
+    await Promise.all([
+      page.waitForRequest(r => new URL(r.url()).pathname === '/api/paymob-checkout'),
+      page.goto(base + path),
+    ]);
     assert.equal(
       await page.evaluate(() => sessionStorage.getItem('bf_checkout')),
       null,

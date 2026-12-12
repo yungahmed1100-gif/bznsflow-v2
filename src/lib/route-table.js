@@ -50,7 +50,7 @@ export const PAGES = [
     path: '/',
     module: 'home',
     englishModule: 'en',
-    seo: { changefreq: 'weekly', priority: 1.0, lastmod: '2026-12-05' },
+    seo: { changefreq: 'weekly', priority: 1.0, lastmod: '2026-12-10' },
   },
   // Low priority and rarely changed, but indexable on purpose: Google's and
   // LinkedIn's consent screens link to it, and a privacy policy that hides from
@@ -70,32 +70,32 @@ export const PAGES = [
   // The lead magnet's own page, where the ad campaign lands.
   { path: '/playbook', module: 'playbook', seo: { changefreq: 'monthly', priority: 0.8, lastmod: '2026-10-20' } },
   // Buyer-intent pages (2026-12-05): content in src/content/seo-pages, one template (src/pages/SeoPage.jsx).
-  { path: '/pricing', module: 'pricing', seo: { changefreq: 'monthly', priority: 0.9, lastmod: '2026-12-05' } },
+  { path: '/pricing', module: 'pricing', seo: { changefreq: 'monthly', priority: 0.9, lastmod: '2026-12-10' } },
   {
     path: '/whatsapp-ai-assistant',
     module: 'whatsapp-ai-assistant',
-    seo: { changefreq: 'monthly', priority: 0.9, lastmod: '2026-12-05' },
+    seo: { changefreq: 'monthly', priority: 0.9, lastmod: '2026-12-10' },
   },
   {
     path: '/instagram-ai-assistant',
     module: 'instagram-ai-assistant',
-    seo: { changefreq: 'monthly', priority: 0.8, lastmod: '2026-12-05' },
+    seo: { changefreq: 'monthly', priority: 0.8, lastmod: '2026-12-10' },
   },
   {
     path: '/whatsapp-business-api',
     module: 'whatsapp-business-api',
-    seo: { changefreq: 'monthly', priority: 0.8, lastmod: '2026-12-05' },
+    seo: { changefreq: 'monthly', priority: 0.8, lastmod: '2026-12-10' },
   },
-  { path: '/compare', module: 'compare', seo: { changefreq: 'monthly', priority: 0.7, lastmod: '2026-12-05' } },
-  { path: '/industries', module: 'industries', seo: { changefreq: 'monthly', priority: 0.8, lastmod: '2026-12-05' } },
+  { path: '/compare', module: 'compare', seo: { changefreq: 'monthly', priority: 0.7, lastmod: '2026-12-10' } },
+  { path: '/industries', module: 'industries', seo: { changefreq: 'monthly', priority: 0.8, lastmod: '2026-12-10' } },
   {
     path: '/industries/:sector',
     module: 'industries-sector',
     params: { sector: INDUSTRY_PAGES },
-    seo: { changefreq: 'monthly', priority: 0.7, lastmod: '2026-12-05' },
+    seo: { changefreq: 'monthly', priority: 0.7, lastmod: '2026-12-10' },
   },
   { path: '/customers', module: 'customers', seo: { changefreq: 'monthly', priority: 0.7, lastmod: '2026-12-05' } },
-  { path: '/about', module: 'about', seo: { changefreq: 'yearly', priority: 0.6, lastmod: '2026-12-05' } },
+  { path: '/about', module: 'about', seo: { changefreq: 'yearly', priority: 0.6, lastmod: '2026-12-10' } },
   // Discoverability (2026-12-06): a free tool and WhatsApp guides, the page types every competitor ranks with.
   {
     path: '/whatsapp-link-generator',

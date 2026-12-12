@@ -45,7 +45,7 @@
     "@vercel/functions": "3.10.6",
     "@vercel/speed-insights": "^2.0.0",
     "ajv": "8.20.0",
-    "convex": "^1.45.0",
+    "convex": "^1.51.2",
     "exceljs": "^4.4.0",
     "isbot": "^5",
     "jszip": "^3.10.2",

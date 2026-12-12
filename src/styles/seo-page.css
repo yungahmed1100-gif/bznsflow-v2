@@ -59,7 +59,9 @@
 .sp-nav-links a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-block-size: 44px;
+  min-inline-size: 44px;
   font-size: 0.92rem;
   font-weight: 600;
   color: var(--text-secondary);
@@ -141,6 +143,9 @@
   color: var(--text-muted);
 }
 .sp-crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 24px;
   color: #2f6ea3;
 }
 .sp-crumbs [aria-current] {

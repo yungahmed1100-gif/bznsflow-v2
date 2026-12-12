@@ -9,6 +9,9 @@ import './index.css';
 // pages is the h1, so it is usually the LCP element. Same hashed files as fonts.css.
 import arabicHeadingFont from './assets/fonts/ibm-plex-sans-arabic-arabic-700.woff2?url';
 import latinHeadingFont from './assets/fonts/poppins-latin-800.woff2?url';
+// Arabic semibold is used by headings and the audit steps. Without a preload it arrives
+// after first paint and reflows the text (CLS 0.126 on /audit, mobile).
+import arabicSemiboldFont from './assets/fonts/ibm-plex-sans-arabic-arabic-600.woff2?url';
 
 export function Layout({ children }) {
   const { pathname } = useLocation();
@@ -18,6 +21,8 @@ export function Layout({ children }) {
       <head>
         <meta charSet="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        {/* The default page is dark (--ink-ground). The theme is set by data-theme, not the OS, so one colour fits. */}
+        <meta name="theme-color" content="#1a1a1a" />
 
         <meta name="author" content="Ahmed Darwish — BznsFlow" />
 
@@ -46,6 +51,9 @@ export function Layout({ children }) {
           href={seo.lang === 'ar' ? arabicHeadingFont : latinHeadingFont}
           crossOrigin="anonymous"
         />
+        {seo.lang === 'ar' && (
+          <link rel="preload" as="font" type="font/woff2" href={arabicSemiboldFont} crossOrigin="anonymous" />
+        )}
         <Seo {...seo} />
         <Links />
         {documentScripts.slice(0, 1).map((script, i) => (
