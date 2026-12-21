@@ -49,6 +49,7 @@ export default {
   footer_nav_2: 'Solutions',
   footer_nav_5: 'Why Us',
   footer_services_heading: 'Solutions',
+  footer_guides_heading: 'WhatsApp guides',
   footer_svc_1: 'Catalyst · Layla',
   footer_svc_2: 'Customer acquisition',
   footer_svc_3: 'Reorder and loyalty',
@@ -96,6 +97,8 @@ export default {
     'Your guide request was saved, but the email subscription request failed. You have not been enrolled.',
   playbook_optin_retry: 'Try again',
   faq_title: 'Before you <span class="mark">book the audit</span>',
+  faq_guides_lead: 'Setting up WhatsApp for your business yourself?',
+  faq_guides_link: 'Read our free WhatsApp Business guides',
   faq_q1: 'Is this just a chatbot?',
   faq_a1:
     'No. Layla answers from the facts you approve, asks your qualifying questions and gives you each conversation with the customer record. You can take over any chat.',

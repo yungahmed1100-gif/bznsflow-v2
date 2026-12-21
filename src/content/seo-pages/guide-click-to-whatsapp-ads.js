@@ -13,11 +13,20 @@
 // whatsappbusiness.com/products/create-ads-that-click-to-whatsapp (Ads Manager, set your
 // budget, run at least seven days) and the Marketing API docs (daily or lifetime budget,
 // lifetime needs an end time). No ad price is quoted.
+// Ad-context FAQ: developers.facebook.com .../webhooks/reference/messages/text, the `referral` object
+// ("only included if message sent via a Click to WhatsApp ad": source_id, headline, body, image_url or
+// video_url, ctwa_clid). Cloud API only; nothing is claimed for the app.
 export default {
   path: '/guides/click-to-whatsapp-ads',
   updatedIso: '2026-12-21',
   schema: 'article',
-  related: ['/whatsapp-ai-assistant', '/guides/whatsapp-message-templates', '/whatsapp-link-generator', '/pricing'],
+  related: [
+    '/guides/whatsapp-api-pricing-oman',
+    '/whatsapp-ai-assistant',
+    '/guides/whatsapp-message-templates',
+    '/whatsapp-link-generator',
+    '/pricing',
+  ],
   ar: {
     crumb: 'إعلانات واتساب',
     seoTitle: 'إعلانات واتساب: كم تكلّف وكيف تعمل ومتى تصبح الرسائل مجانية؟',
@@ -122,6 +131,10 @@ export default {
       {
         q: 'هل أحتاج واتساب API لإعلانات النقر إلى واتساب؟',
         a: 'يمكن توجيه الإعلان إلى رقم تطبيق واتساب للأعمال أيضاً. أما احتساب الرسائل والنافذة المجانية فخاصان بمنصة واتساب للأعمال (واتساب API).',
+      },
+      {
+        q: 'هل أستطيع معرفة الإعلان أو المنتج الذي رآه العميل قبل أن يراسلني؟',
+        a: 'على منصة واتساب للأعمال (واتساب API) نعم. عندما يراسلك العميل من إعلان النقر إلى واتساب، ترسل Meta مع رسالته تفاصيل الإعلان: رقمه وعنوانه ونصه ورابط صورته أو الفيديو. والنظام المبني على الـAPI، مثل صندوق محادثات أو مساعد ذكي، يستطيع أن يعرض لفريقك المنتج الذي رآه العميل.',
       },
       {
         q: 'كيف أعرف أي إعلان جاء منه العميل؟',
@@ -233,6 +246,10 @@ export default {
       {
         q: 'Do I need the WhatsApp API for click-to-WhatsApp ads?',
         a: 'An ad can also point to a WhatsApp Business app number. Per-message charges and the free entry point window are part of the WhatsApp Business Platform (the API).',
+      },
+      {
+        q: 'Can I see which ad or product a customer saw before messaging me?',
+        a: 'On the WhatsApp Business Platform (the API), yes. When a customer messages you from a click-to-WhatsApp ad, Meta sends the ad’s details with their message: its ID, headline, text and image or video link. A system built on the API, such as a shared inbox or an AI assistant, can show your team which product the customer saw.',
       },
       {
         q: 'How do I know which ad a customer came from?',

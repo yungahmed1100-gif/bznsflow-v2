@@ -113,7 +113,7 @@ export default function Home({ lang: routeLang = 'ar' }) {
           <TiersSection t={t} tiers={activeTiers} lang={lang} trackEvent={trackEvent} />
           <TestimonialsSection lang={lang} />
           <AboutSection t={t} auditHref={auditPath(lang)} trackEvent={trackEvent} />
-          <FAQSection t={t} trackEvent={trackEvent} />
+          <FAQSection t={t} lang={lang} trackEvent={trackEvent} />
           <SolutionsSection t={t} trackEvent={trackEvent} />
         </div>
       </main>

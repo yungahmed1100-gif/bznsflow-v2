@@ -6,16 +6,22 @@
 // with ?text= for a URL-encoded message. The tool itself: src/components/tools/WhatsAppLinkTool.jsx.
 export default {
   path: '/whatsapp-link-generator',
-  updatedIso: '2026-12-06',
+  updatedIso: '2026-12-21',
   schema: 'tool',
-  related: ['/guides/whatsapp-greeting-away-messages', '/whatsapp-ai-assistant', '/guides', '/whatsapp-business-api'],
+  related: [
+    '/guides/whatsapp-greeting-away-messages',
+    '/guides/ramadan-eid-away-messages',
+    '/whatsapp-ai-assistant',
+    '/guides',
+    '/whatsapp-business-api',
+  ],
   ar: {
     crumb: 'إنشاء رابط واتساب',
     seoTitle: 'إنشاء رابط واتساب مباشر مع رسالة ورمز QR مجاناً | BznsFlow',
     description:
       'أداة مجانية لإنشاء رابط واتساب مباشر wa.me لرقمك مع رسالة جاهزة، ورمز QR للطباعة، وكود زر لموقعك. تعمل في متصفحك ولا نحفظ رقمك.',
     h1: 'إنشاء رابط واتساب مباشر مع رسالة جاهزة ورمز QR',
-    updated: 'آخر تحديث: ٦ ديسمبر ٢٠٢٦',
+    updated: 'آخر تحديث: ٢١ ديسمبر ٢٠٢٦',
     lead: 'اكتب رقمك واختر رسالة جاهزة، فتحصل على رابط واتساب مباشر بصيغة wa.me يفتح محادثة معك بضغطة واحدة، دون أن يحفظ العميل رقمك. تحصل أيضاً على رمز QR للطباعة وكود زر تضعه في موقعك. الأداة مجانية وتعمل في متصفحك، ولا نحفظ الرقم ولا الرسالة.',
     facts: [
       'صيغة الرابط من واتساب نفسه: wa.me ثم الرقم الدولي كاملاً',
@@ -64,6 +70,10 @@ export default {
     ],
     faq: [
       {
+        q: 'أي دولة رمزها 968 في واتساب؟',
+        a: 'عُمان. رمز الاتصال الدولي لعُمان هو 968، فيُكتب الرقم العُماني في رابط واتساب هكذا: 968 ثم الرقم المحلي المكوّن من 8 أرقام، دون صفر أو علامة +.',
+      },
+      {
         q: 'هل أداة إنشاء رابط واتساب مجانية؟',
         a: 'نعم، مجانية بالكامل ولا تحتاج تسجيلاً. الرابط ورمز QR وكود الزر لك تستخدمها كما تشاء.',
       },
@@ -87,7 +97,7 @@ export default {
     description:
       'Create a free wa.me WhatsApp link for your number with a pre-filled message, a printable QR code and a website button. Runs in your browser; nothing is stored.',
     h1: 'Free WhatsApp link generator, with a message and QR code',
-    updated: 'Updated 6 December 2026',
+    updated: 'Updated 21 December 2026',
     lead: 'Type your number and an optional message to get a wa.me click-to-chat link that opens a WhatsApp chat with you in one tap, without the customer saving your number. You also get a printable QR code and a button you can paste into your website. The tool is free and runs in your browser; we do not store the number or the message.',
     facts: [
       'The link format comes from WhatsApp itself: wa.me followed by the full international number',
@@ -137,6 +147,10 @@ export default {
       },
     ],
     faq: [
+      {
+        q: 'Which country is code 968 on WhatsApp?',
+        a: 'Oman. 968 is Oman’s international calling code, so an Omani number goes into a WhatsApp link as 968 followed by the 8-digit local number, with no leading zero or + sign.',
+      },
       {
         q: 'Is the WhatsApp link generator free?',
         a: 'Yes, completely free, with no sign-up. The link, QR code and button code are yours to use as you like.',

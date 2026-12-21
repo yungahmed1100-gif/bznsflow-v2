@@ -11,7 +11,13 @@ export default {
   path: '/guides/whatsapp-greeting-away-messages',
   updatedIso: '2026-12-21',
   schema: 'article',
-  related: ['/whatsapp-ai-assistant', '/whatsapp-link-generator', '/guides/whatsapp-message-templates', '/compare'],
+  related: [
+    '/guides/ramadan-eid-away-messages',
+    '/whatsapp-ai-assistant',
+    '/whatsapp-link-generator',
+    '/guides/whatsapp-message-templates',
+    '/compare',
+  ],
   ar: {
     crumb: 'رسالة الترحيب والغياب في واتساب',
     seoTitle: 'رسالة الترحيب والغياب في واتساب للأعمال مع أمثلة | BznsFlow',
@@ -87,7 +93,7 @@ export default {
         ],
       },
       {
-        h: 'مثال توضيحي: رسائل ترحيب وغياب جاهزة',
+        h: 'مثال توضيحي: رسائل ترحيب وغياب وردود سريعة جاهزة',
         list: [
           'ترحيب: "أهلاً بك في {اسم النشاط}! اكتب طلبك أو سؤالك، وسنرد عليك في أقرب وقت. لمعرفة الأسعار اكتب: الأسعار."',
           'ترحيب لمتجر: "مرحباً بك! أرسل اسم المنتج أو صورته، وأخبرنا بولايتك لنؤكد التوصيل."',
@@ -95,6 +101,8 @@ export default {
           'غياب في عطلة: "مغلقون بمناسبة العيد ونعود يوم {التاريخ}. اترك رسالتك وسنرد عليك فور عودتنا."',
           'غياب قصير: "غير متاحين الآن. اترك رسالتك وسنرد عليك قبل {الساعة}."',
           'غياب مع خطوة تالية: "نحن خارج الدوام حتى {الساعة}. اترك اسمك وطلبك وسنرد عليك أول الصباح. للطلبات العاجلة اتصل على {الرقم}."',
+          'رد سريع للأسعار: "أسعارنا تبدأ من {السعر}، وتختلف حسب {الخيار}. أخبرنا بما تحتاجه لنرسل لك السعر الدقيق."',
+          'رد سريع للموقع: "موقعنا في {المنطقة}، {رابط الخريطة}. ساعات العمل من {الساعة} إلى {الساعة}."',
         ],
         p2: ['هذه أمثلة للتوضيح. استبدل ما بين القوسين بمعلومات نشاطك.'],
       },
@@ -111,6 +119,10 @@ export default {
       },
     ],
     faq: [
+      {
+        q: 'ما الرسائل الآلية التي يمكن ضبطها في واتساب للأعمال؟',
+        a: 'نوعان: رسالة الترحيب، وتُرسل عندما يراسلك عميل لأول مرة أو بعد 14 يوماً دون محادثة، ورسالة الغياب، وتُرسل في الأوقات التي تختارها. أما الردود السريعة فإجابات محفوظة ترسلها أنت بنفسك.',
+      },
       {
         q: 'ما معنى "Away, leave a message" في واتساب؟',
         a: 'غالباً هي النبذة (About)، الحالة القصيرة التي تعرضها واتساب أعلى المحادثات وفي الملف الشخصي. معناها أن الشخص أو النشاط غير متاح الآن، ويمكنك أن ترسل رسالتك.',
@@ -214,7 +226,7 @@ export default {
         ],
       },
       {
-        h: 'Illustrative examples: greeting and away messages to copy',
+        h: 'Illustrative examples: greeting, away and quick reply messages to copy',
         list: [
           'Greeting: "Welcome to {business name}! Send your request or question and we will reply as soon as we can. For prices, type: prices."',
           'Greeting for a shop: "Hello! Send the product name or a photo, and tell us your area so we can confirm delivery."',
@@ -222,6 +234,8 @@ export default {
           'Holiday away: "We are closed for Eid and back on {date}. Leave your message and we will reply when we return."',
           'Short away: "Away right now. Leave a message and we will reply by {time}."',
           'Away with a next step: "We are away until {time}. Leave your name and what you need, and we will reply first thing. For urgent orders, call {number}."',
+          'Quick reply for prices: "Our prices start at {price} and depend on {option}. Tell us what you need and we will send the exact price."',
+          'Quick reply for location: "We are in {area}: {map link}. Opening hours are {time} to {time}."',
         ],
         p2: ['These are examples only. Replace the parts in brackets with your business details.'],
       },
@@ -238,6 +252,10 @@ export default {
       },
     ],
     faq: [
+      {
+        q: 'What automatic messages can you set in WhatsApp Business?',
+        a: 'Two: a greeting message, sent when a customer messages you for the first time or after 14 days without a conversation, and an away message, sent at times you choose. Quick replies are saved answers you send yourself.',
+      },
       {
         q: 'What does “Away, leave a message” mean on WhatsApp?',
         a: 'It is usually an About, the short status WhatsApp shows at the top of chats and on profiles. It means the person or business is unavailable right now, and you can still send your message.',

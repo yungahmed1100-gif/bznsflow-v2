@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { WIZARD_EVENTS, isAnalyticsHost, isPrivatePath, privateEvent } from '../src/lib/posthog.js';
+import { WIZARD_EVENTS, aiSource, isAnalyticsHost, isPrivatePath, privateEvent } from '../src/lib/posthog.js';
 import { readCompact, routedPaths } from './helpers/source.mjs';
 
 const read = file => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
@@ -136,4 +136,17 @@ test("on a private page only the website brief's funnel events leave, stripped t
     /persistence:'memory',disable_session_recording:true/,
     'private mode stores nothing and records nothing',
   );
+});
+
+test('visits from AI assistants are labelled by one word, from the referrer host or utm_source', () => {
+  assert.equal(aiSource('https://chatgpt.com/c/abc?x=1'), 'chatgpt');
+  assert.equal(aiSource('', '?utm_source=chatgpt.com'), 'chatgpt');
+  assert.equal(aiSource('https://www.perplexity.ai/search/q'), 'perplexity');
+  assert.equal(aiSource('https://gemini.google.com/app'), 'gemini');
+  assert.equal(aiSource('https://copilot.microsoft.com/'), 'copilot');
+  assert.equal(aiSource('https://claude.ai/chat/1'), 'claude');
+  assert.equal(aiSource('https://www.google.com/'), null);
+  assert.equal(aiSource('https://notchatgpt.com.evil.example/'), null);
+  assert.equal(aiSource('not a url', '?utm_source=newsletter'), null);
+  assert.equal(aiSource(''), null);
 });

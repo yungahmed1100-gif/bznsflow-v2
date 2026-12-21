@@ -113,7 +113,7 @@ export const SEO_META = {
       "description": "شرح مبسّط لواتساب API: الفرق عن واتساب العادي وتطبيق الأعمال، ونافذة الـ24 ساعة، وكيف تحتسب Meta الرسائل، وكيف تربط رقمك في عُمان."
     },
     "en": {
-      "title": "WhatsApp Business API explained: vs the app, pricing, Oman",
+      "title": "WhatsApp vs Business app vs Business API: differences, cost",
       "description": "A plain guide to the WhatsApp Business API: how it differs from WhatsApp and the Business app, the 24-hour window, Meta’s charges and Oman setup."
     }
   },
@@ -220,11 +220,11 @@ export const SEO_META = {
   "/guides": {
     "ar": {
       "title": "أدلة واتساب للأعمال بالعربي: التوثيق والقوالب والردود | BznsFlow",
-      "description": "أدلة عملية بالعربي لأصحاب الأنشطة في عُمان والخليج: توثيق واتساب للأعمال، وقوالب الرسائل وموافقة Meta، ورسائل الترحيب والغياب."
+      "description": "أدلة عملية بالعربي لأصحاب الأنشطة في عُمان والخليج: توثيق واتساب، وأسعار واتساب API في عُمان، وقوالب الرسائل، ورسائل الغياب في رمضان والعيد."
     },
     "en": {
       "title": "WhatsApp Business guides: verification, templates, replies",
-      "description": "Practical WhatsApp Business guides for business owners in Oman and the GCC: verification, message templates and Meta approval, greeting and away messages."
+      "description": "Practical WhatsApp Business guides for owners in Oman and the GCC: verification, API pricing in Oman, templates, and away messages for Ramadan and Eid."
     }
   },
   "/guides/click-to-whatsapp-ads": {
@@ -253,7 +253,7 @@ export const SEO_META = {
       "description": "دليل قوالب رسائل واتساب: متى تحتاجها، والفرق بين التسويقية والخدمية وقوالب التحقق، وكيف تراجعها Meta، وأشهر أسباب الرفض، مع أمثلة عربية."
     },
     "en": {
-      "title": "WhatsApp message templates: categories, approval, examples",
+      "title": "WhatsApp message template examples, categories and approval",
       "description": "A guide to WhatsApp message templates: when you need one, marketing vs utility vs authentication, how Meta reviews them, common rejections and examples."
     }
   },
@@ -265,6 +265,26 @@ export const SEO_META = {
     "en": {
       "title": "Away, leave a message: WhatsApp away & greeting message setup",
       "description": "What “Away, leave a message” means on WhatsApp, and how to set away and greeting messages in WhatsApp Business on your phone, with examples to copy."
+    }
+  },
+  "/guides/whatsapp-api-pricing-oman": {
+    "ar": {
+      "title": "أسعار رسائل واتساب API في عُمان: كم تكلّف الرسالة؟",
+      "description": "كم تكلّف رسائل واتساب API في عُمان: أسعار Meta لكل رسالة تسويقية وخدمية وتحقق ورد على العملاء، وما هو مجاني، وأمثلة لحساب التكلفة الشهرية."
+    },
+    "en": {
+      "title": "WhatsApp API pricing in Oman 2026: cost per message",
+      "description": "What WhatsApp Business API messages cost in Oman: Meta’s per-message rates for marketing, utility, authentication and service, what is free, with examples."
+    }
+  },
+  "/guides/ramadan-eid-away-messages": {
+    "ar": {
+      "title": "رسائل غياب رمضان والعيد في واتساب للأعمال مع أمثلة",
+      "description": "رسائل غياب جاهزة لرمضان وعيد الفطر في واتساب للأعمال، وكيف تجدولها مسبقاً وتعدّل ساعات العمل، مع موعد رمضان 2027 المتوقع."
+    },
+    "en": {
+      "title": "Ramadan and Eid away messages for WhatsApp Business",
+      "description": "Ready-to-copy Ramadan and Eid al-Fitr away messages for WhatsApp Business, how to schedule them in advance, and the expected Ramadan 2027 dates."
     }
   }
 };

@@ -85,6 +85,36 @@ export function privateEvent(event, location) {
   return { ...rest, properties };
 }
 
+/** AI assistants whose links bring visitors, by the referrer's host (2026-12-21, for AI-search reporting). */
+const AI_HOSTS = [
+  ['chatgpt', /(^|\.)(chatgpt\.com|chat\.openai\.com)$/],
+  ['perplexity', /(^|\.)perplexity\.ai$/],
+  ['gemini', /(^|\.)gemini\.google\.com$/],
+  ['copilot', /(^|\.)copilot\.microsoft\.com$/],
+  ['claude', /(^|\.)claude\.ai$/],
+];
+
+/**
+ * Which AI assistant sent this visit, from the referrer's host or a utm_source naming one; null otherwise.
+ * Only this one word is kept: never the referring URL or its query.
+ */
+export function aiSource(referrer, search = '') {
+  let host = '';
+  try {
+    host = referrer ? new URL(referrer).hostname.toLowerCase() : '';
+  } catch {
+    host = '';
+  }
+  let utm = '';
+  try {
+    utm = (new URLSearchParams(search).get('utm_source') || '').toLowerCase();
+  } catch {
+    utm = '';
+  }
+  for (const [name, pattern] of AI_HOSTS) if (pattern.test(host) || pattern.test(utm)) return name;
+  return null;
+}
+
 let client = null;
 let starting = false;
 let replayPaused = false;
@@ -114,6 +144,9 @@ function start({ privateMode = false } = {}) {
             isPrivatePath(window.location.pathname) ? privateEvent(event, window.location) : event,
         });
         client = posthog;
+        // First touch only: which AI assistant, if any, brought this visitor (public pages only).
+        const ai = privateMode ? null : aiSource(document.referrer, window.location.search);
+        if (ai) posthog.register_once({ ai_source: ai });
         followPage(window.location.pathname);
         for (const [name, props] of pending.splice(0)) client.capture(name, props);
       })

@@ -13,6 +13,7 @@ export default {
   updatedIso: '2026-12-21',
   schema: 'article',
   related: [
+    '/guides/whatsapp-api-pricing-oman',
     '/whatsapp-ai-assistant',
     '/pricing',
     '/guides/whatsapp-message-templates',
@@ -73,6 +74,7 @@ export default {
             label: 'أسعار Meta الرسمية لواتساب',
             href: 'https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing',
           },
+          { label: 'أسعار رسائل واتساب API في عُمان بالتفصيل', path: '/guides/whatsapp-api-pricing-oman' },
           { label: 'أسعار BznsFlow', path: '/pricing' },
         ],
       },
@@ -118,7 +120,7 @@ export default {
   },
   en: {
     crumb: 'What is the WhatsApp Business API?',
-    seoTitle: 'WhatsApp Business API explained: vs the app, pricing, Oman',
+    seoTitle: 'WhatsApp vs Business app vs Business API: differences, cost',
     description:
       'A plain guide to the WhatsApp Business API: how it differs from WhatsApp and the Business app, the 24-hour window, Meta’s charges and Oman setup.',
     h1: 'What is the WhatsApp Business API, and when do you need it?',
@@ -181,6 +183,7 @@ export default {
             label: 'Meta’s official WhatsApp pricing',
             href: 'https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing',
           },
+          { label: 'WhatsApp API pricing in Oman, per message', path: '/guides/whatsapp-api-pricing-oman' },
           { label: 'BznsFlow pricing', path: '/pricing' },
         ],
       },

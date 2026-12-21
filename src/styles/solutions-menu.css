@@ -75,6 +75,21 @@
   justify-content: center;
 }
 
+/* A quiet route to the guides under the FAQ's WhatsApp button (2026-12-21). */
+.faq-guides {
+  margin-top: var(--space-4);
+  color: var(--text-secondary);
+}
+.faq-guides a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.faq-guides a:hover,
+.faq-guides a:focus-visible {
+  color: var(--text-primary);
+}
+
 /* ============================================================
    FLUSH LAYOUT PASS — headings and CTAs sit on the grid.
    Centring every header made each section a self-contained poster and

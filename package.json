@@ -31,6 +31,7 @@
     "green:import": "node ops/migration/import-green-supabase.mjs",
     "typecheck:convex": "tsc -p convex/tsconfig.json --noEmit",
     "test:release": "node scripts/verify-release.mjs",
+    "seo:freshness": "node scripts/seo-freshness.mjs",
     "test:browser": "node scripts/run-browser-tests.mjs",
     "preview:product": "node scripts/product-preview.mjs",
     "diagnose:global": "node scripts/check-global-reachability.mjs",

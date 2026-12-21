@@ -11,7 +11,14 @@ export default {
   path: '/pricing',
   updatedIso: '2026-12-05',
   schema: 'pricing',
-  related: ['/whatsapp-ai-assistant', '/compare', '/industries', '/customers', '/audit'],
+  related: [
+    '/whatsapp-ai-assistant',
+    '/compare',
+    '/guides/whatsapp-api-pricing-oman',
+    '/industries',
+    '/customers',
+    '/audit',
+  ],
   ar: {
     crumb: 'الأسعار',
     seoTitle: 'أسعار الرد الآلي على واتساب وإنستغرام في عُمان | BznsFlow',

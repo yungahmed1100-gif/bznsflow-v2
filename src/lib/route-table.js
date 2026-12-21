@@ -32,6 +32,8 @@ export const GUIDE_PAGES = [
   'whatsapp-business-verification',
   'whatsapp-message-templates',
   'whatsapp-greeting-away-messages',
+  'whatsapp-api-pricing-oman',
+  'ramadan-eid-away-messages',
 ];
 
 /**
@@ -100,9 +102,9 @@ export const PAGES = [
   {
     path: '/whatsapp-link-generator',
     module: 'whatsapp-link-generator',
-    seo: { changefreq: 'monthly', priority: 0.8, lastmod: '2026-12-06' },
+    seo: { changefreq: 'monthly', priority: 0.8, lastmod: '2026-12-21' },
   },
-  { path: '/guides', module: 'guides', seo: { changefreq: 'weekly', priority: 0.7, lastmod: '2026-12-06' } },
+  { path: '/guides', module: 'guides', seo: { changefreq: 'weekly', priority: 0.7, lastmod: '2026-12-21' } },
   {
     path: '/guides/:guide',
     module: 'guides-guide',

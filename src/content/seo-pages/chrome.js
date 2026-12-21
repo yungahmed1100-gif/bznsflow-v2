@@ -60,6 +60,8 @@ const PAGE_NAMES = [
   ['/guides/whatsapp-business-verification', 'توثيق واتساب للأعمال', 'WhatsApp business verification'],
   ['/guides/whatsapp-message-templates', 'قوالب رسائل واتساب', 'WhatsApp message templates'],
   ['/guides/whatsapp-greeting-away-messages', 'رسالة الترحيب والغياب', 'Greeting and away messages'],
+  ['/guides/whatsapp-api-pricing-oman', 'أسعار واتساب API في عُمان', 'WhatsApp API pricing in Oman'],
+  ['/guides/ramadan-eid-away-messages', 'رسائل غياب رمضان والعيد', 'Ramadan and Eid away messages'],
   ['/contact', 'التواصل', 'Contact'],
   ['/services', 'نطاق الخدمات', 'Service scope'],
   ['/support', 'المساعدة والدعم', 'Help & support'],

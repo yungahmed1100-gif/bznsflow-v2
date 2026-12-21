@@ -12,6 +12,17 @@ const FOOTER_SERVICE_PAGES = [
   '/compare',
 ];
 const FOOTER_COMPANY_PAGES = ['/pricing', '/industries', '/customers', '/about'];
+// The guides and the free tool, linked from the home page so its authority reaches them (2026-12-21).
+const FOOTER_GUIDE_PAGES = [
+  '/guides/whatsapp-greeting-away-messages',
+  '/guides/whatsapp-business-verification',
+  '/guides/click-to-whatsapp-ads',
+  '/guides/whatsapp-api-pricing-oman',
+  '/guides/ramadan-eid-away-messages',
+  '/guides/whatsapp-message-templates',
+  '/whatsapp-link-generator',
+  '/guides',
+];
 
 export function Footer({ t, lang, auditHref, WHATSAPP_URL, onSmoothScroll }) {
   const pageName = path => SEO_UI[lang === 'en' ? 'en' : 'ar'].pageNames[path];
@@ -90,6 +101,17 @@ export function Footer({ t, lang, auditHref, WHATSAPP_URL, onSmoothScroll }) {
                     {t.footer_nav_2}
                   </a>
                 </li>
+              </ul>
+            </div>
+
+            <div className="footer-col">
+              <h3 className="footer-heading">{t.footer_guides_heading}</h3>
+              <ul className="footer-links">
+                {FOOTER_GUIDE_PAGES.map(path => (
+                  <li key={path}>
+                    <a href={localePath(lang, path)}>{pageName(path)}</a>
+                  </li>
+                ))}
               </ul>
             </div>
 

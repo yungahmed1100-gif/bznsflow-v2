@@ -1,10 +1,11 @@
 import React from 'react';
 import { Icon } from '../ui/Icon';
 import { waLink } from '../../lib/whatsapp';
+import { localePath } from '../../lib/paths';
 
 const FAQ_KEYS = ['faq_q1', 'faq_q2', 'faq_q3', 'faq_q4', 'faq_q5', 'faq_q6'];
 
-export function FAQSection({ t, trackEvent }) {
+export function FAQSection({ t, lang, trackEvent }) {
   return (
     <section className="section" id="faq">
       <div className="container">
@@ -53,6 +54,9 @@ export function FAQSection({ t, trackEvent }) {
             <span>{t.wa_cta}</span>
           </a>
         </div>
+        <p className="faq-guides" data-reveal>
+          {t.faq_guides_lead} <a href={localePath(lang, '/guides')}>{t.faq_guides_link}</a>
+        </p>
       </div>
     </section>
   );

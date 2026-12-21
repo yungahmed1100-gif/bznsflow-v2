@@ -33,6 +33,8 @@
 | 2026-12-06 | whatsapp-message-templates | whatsapp message templates, قوالب رسائل واتساب |
 | 2026-12-06 | whatsapp-greeting-away-messages | whatsapp away message, greeting message |
 | 2026-12-06 | click-to-whatsapp-ads | click to whatsapp ads, اعلانات واتساب |
+| 2026-12-21 | whatsapp-api-pricing-oman | اسعار رسائل واتساب, whatsapp api pricing oman |
+| 2026-12-21 | ramadan-eid-away-messages | رسالة غياب رمضان, eid away message |
 
 ## Next, in order
 
@@ -42,6 +44,15 @@
 | 2026-12-20 | connect-whatsapp-instagram | "connect whatsapp to instagram" (10), "ربط واتساب بالانستقرام" | WhatsApp and Instagram help (linking accounts, profile button) |
 | 2026-12-27 | whatsapp-catalogue | "whatsapp catalogue" (10: image size, link) | WhatsApp Business help on catalogues; Meta commerce docs |
 | 2027-01-03 | whatsapp-business-account-banned | "whatsapp business account banned" (10: solution, recover) | WhatsApp Business Messaging Policy; Meta docs on quality rating and enforcement |
-| 2027-01-10 | whatsapp-api-pricing-oman | "اسعار رسائل واتساب" | Meta rate card CSV (Oman row) for the current quarter, dated |
 
 Review this list on each checkpoint (2026-12-20, 2027-01-05) against Search Console queries pulled through mcp-gsc. A query that already shows impressions moves up.
+
+## Quarterly re-check (from 2026-12-21)
+
+Meta changes prices, menus and policies often, and stale how-to pages lose both rankings and AI citations.
+
+1. Run `npm run seo:freshness`. It lists content pages not updated in 90 days (pass a number for another threshold).
+2. For each one, re-check every fact against the source named in the module's header comment, and change what changed.
+3. Bump `updatedIso`, the visible "updated" line and the page's `lastmod` in `src/lib/route-table.js`. Do this only when something really changed: a new date on unchanged text is not a refresh.
+4. Rate-card pages (`whatsapp-api-pricing-oman`): re-read the USD list rate card on Meta's pricing page each quarter, and whenever Meta announces a change.
+5. Seasonal pages (`ramadan-eid-away-messages`): update the expected dates each December for the coming Ramadan.

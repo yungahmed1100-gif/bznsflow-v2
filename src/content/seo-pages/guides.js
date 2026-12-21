@@ -24,6 +24,8 @@
 
 import clickToWhatsappAds from './guide-click-to-whatsapp-ads.js';
 import greeting from './guide-whatsapp-greeting-away-messages.js';
+import pricingOman from './guide-whatsapp-api-pricing-oman.js';
+import ramadanEid from './guide-ramadan-eid-away-messages.js';
 
 /** The guides, in hub order. Longer guides live in their own guide-*.js module. */
 export const GUIDE_SLUGS = [
@@ -31,6 +33,8 @@ export const GUIDE_SLUGS = [
   'whatsapp-business-verification',
   'whatsapp-message-templates',
   'whatsapp-greeting-away-messages',
+  'whatsapp-api-pricing-oman',
+  'ramadan-eid-away-messages',
 ];
 
 const verification = {
@@ -319,6 +323,7 @@ const templates = {
   schema: 'article',
   related: [
     '/whatsapp-business-api',
+    '/guides/whatsapp-api-pricing-oman',
     '/guides/whatsapp-business-verification',
     '/guides/whatsapp-greeting-away-messages',
     '/guides/click-to-whatsapp-ads',
@@ -426,7 +431,7 @@ const templates = {
   },
   en: {
     crumb: 'WhatsApp message templates',
-    seoTitle: 'WhatsApp message templates: categories, approval, examples',
+    seoTitle: 'WhatsApp message template examples, categories and approval',
     description:
       'A guide to WhatsApp message templates: when you need one, marketing vs utility vs authentication, how Meta reviews them, common rejections and examples.',
     h1: 'WhatsApp message templates: categories, approval and examples',
@@ -539,12 +544,14 @@ export const GUIDE_PAGES = {
   'whatsapp-business-verification': verification,
   'whatsapp-message-templates': templates,
   'whatsapp-greeting-away-messages': greeting,
+  'whatsapp-api-pricing-oman': pricingOman,
+  'ramadan-eid-away-messages': ramadanEid,
 };
 
 /** The hub page. */
 export const GUIDES_HUB = {
   path: '/guides',
-  updatedIso: '2026-12-06',
+  updatedIso: '2026-12-21',
   schema: 'collection',
   children: GUIDE_SLUGS.map(slug => `/guides/${slug}`),
   related: ['/whatsapp-link-generator', '/whatsapp-business-api', '/whatsapp-ai-assistant'],
@@ -552,9 +559,9 @@ export const GUIDES_HUB = {
     crumb: 'أدلة واتساب للأعمال',
     seoTitle: 'أدلة واتساب للأعمال بالعربي: التوثيق والقوالب والردود | BznsFlow',
     description:
-      'أدلة عملية بالعربي لأصحاب الأنشطة في عُمان والخليج: توثيق واتساب للأعمال، وقوالب الرسائل وموافقة Meta، ورسائل الترحيب والغياب.',
+      'أدلة عملية بالعربي لأصحاب الأنشطة في عُمان والخليج: توثيق واتساب، وأسعار واتساب API في عُمان، وقوالب الرسائل، ورسائل الغياب في رمضان والعيد.',
     h1: 'أدلة واتساب للأعمال',
-    updated: 'آخر تحديث: ٦ ديسمبر ٢٠٢٦',
+    updated: 'آخر تحديث: ٢١ ديسمبر ٢٠٢٦',
     lead: 'أدلة قصيرة تجيب عن أسئلة يطرحها أصحاب الأنشطة في عُمان والخليج عن واتساب للأعمال. كل دليل يبدأ بالجواب، ويعتمد على وثائق Meta وواتساب الرسمية، ويذكر تاريخ آخر تحديث.',
     sections: [
       {
@@ -565,6 +572,8 @@ export const GUIDES_HUB = {
         links: [
           { label: 'أنشئ رابط واتساب ورمز QR', path: '/whatsapp-link-generator' },
           { label: 'ما هو واتساب API؟', path: '/whatsapp-business-api' },
+          { label: 'أسعار رسائل واتساب API في عُمان', path: '/guides/whatsapp-api-pricing-oman' },
+          { label: 'رسائل غياب رمضان والعيد', path: '/guides/ramadan-eid-away-messages' },
         ],
       },
     ],
@@ -579,9 +588,9 @@ export const GUIDES_HUB = {
     crumb: 'WhatsApp Business guides',
     seoTitle: 'WhatsApp Business guides: verification, templates, replies',
     description:
-      'Practical WhatsApp Business guides for business owners in Oman and the GCC: verification, message templates and Meta approval, greeting and away messages.',
+      'Practical WhatsApp Business guides for owners in Oman and the GCC: verification, API pricing in Oman, templates, and away messages for Ramadan and Eid.',
     h1: 'WhatsApp Business guides',
-    updated: 'Updated 6 December 2026',
+    updated: 'Updated 21 December 2026',
     lead: 'Short guides that answer the questions business owners in Oman and the GCC ask about WhatsApp Business. Each one opens with the answer, is based on Meta’s and WhatsApp’s official documentation, and shows when it was last updated.',
     sections: [
       {
@@ -592,6 +601,8 @@ export const GUIDES_HUB = {
         links: [
           { label: 'Create a WhatsApp link and QR code', path: '/whatsapp-link-generator' },
           { label: 'What is the WhatsApp Business API?', path: '/whatsapp-business-api' },
+          { label: 'WhatsApp API pricing in Oman', path: '/guides/whatsapp-api-pricing-oman' },
+          { label: 'Ramadan and Eid away messages', path: '/guides/ramadan-eid-away-messages' },
         ],
       },
     ],

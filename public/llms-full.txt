@@ -225,7 +225,7 @@ Meta charges per message, and the rate depends on the message category (marketin
 
 These charges are separate from any provider’s price. At BznsFlow we explain how Meta’s charges apply to your number before you start, and the Catalyst plan itself has a fixed price.
 
-[Meta’s official WhatsApp pricing](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing) · [BznsFlow pricing](https://www.bznsflowai.com/en/pricing)
+[Meta’s official WhatsApp pricing](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing) · [WhatsApp API pricing in Oman, per message](https://www.bznsflowai.com/en/guides/whatsapp-api-pricing-oman) · [BznsFlow pricing](https://www.bznsflowai.com/en/pricing)
 
 ### Can I keep using the WhatsApp Business app after connecting?
 
@@ -661,7 +661,7 @@ Meta’s documentation does not describe a badge for Tech Providers, and it list
 
 ## Free WhatsApp link generator, with a message and QR code
 
-URL: https://www.bznsflowai.com/en/whatsapp-link-generator · Updated 6 December 2026
+URL: https://www.bznsflowai.com/en/whatsapp-link-generator · Updated 21 December 2026
 
 Type your number and an optional message to get a wa.me click-to-chat link that opens a WhatsApp chat with you in one tap, without the customer saving your number. You also get a printable QR code and a button you can paste into your website. The tool is free and runs in your browser; we do not store the number or the message.
 
@@ -698,6 +698,9 @@ A link makes it easy for customers to message you, but it does not reply for you
 
 ### Frequently asked questions
 
+**Which country is code 968 on WhatsApp?**
+Oman. 968 is Oman’s international calling code, so an Omani number goes into a WhatsApp link as 968 followed by the 8-digit local number, with no leading zero or + sign.
+
 **Is the WhatsApp link generator free?**
 Yes, completely free, with no sign-up. The link, QR code and button code are yours to use as you like.
 
@@ -714,7 +717,7 @@ Yes. The wa.me format works with any number active on WhatsApp, whether in Whats
 
 ## WhatsApp Business guides
 
-URL: https://www.bznsflowai.com/en/guides · Updated 6 December 2026
+URL: https://www.bznsflowai.com/en/guides · Updated 21 December 2026
 
 Short guides that answer the questions business owners in Oman and the GCC ask about WhatsApp Business. Each one opens with the answer, is based on Meta’s and WhatsApp’s official documentation, and shows when it was last updated.
 
@@ -722,7 +725,7 @@ Short guides that answer the questions business owners in Oman and the GCC ask a
 
 If you use the WhatsApp Business app today, start with greeting and away messages and a direct WhatsApp link. If you are thinking about connecting your number to a system or an AI assistant, read the WhatsApp API explainer and then the templates guide.
 
-[Create a WhatsApp link and QR code](https://www.bznsflowai.com/en/whatsapp-link-generator) · [What is the WhatsApp Business API?](https://www.bznsflowai.com/en/whatsapp-business-api)
+[Create a WhatsApp link and QR code](https://www.bznsflowai.com/en/whatsapp-link-generator) · [What is the WhatsApp Business API?](https://www.bznsflowai.com/en/whatsapp-business-api) · [WhatsApp API pricing in Oman](https://www.bznsflowai.com/en/guides/whatsapp-api-pricing-oman) · [Ramadan and Eid away messages](https://www.bznsflowai.com/en/guides/ramadan-eid-away-messages)
 
 ### Frequently asked questions
 
@@ -804,6 +807,9 @@ No. According to Meta, it applies only when the customer messages you from the W
 
 **Do I need the WhatsApp API for click-to-WhatsApp ads?**
 An ad can also point to a WhatsApp Business app number. Per-message charges and the free entry point window are part of the WhatsApp Business Platform (the API).
+
+**Can I see which ad or product a customer saw before messaging me?**
+On the WhatsApp Business Platform (the API), yes. When a customer messages you from a click-to-WhatsApp ad, Meta sends the ad’s details with their message: its ID, headline, text and image or video link. A system built on the API, such as a shared inbox or an AI assistant, can show your team which product the customer saw.
 
 **How do I know which ad a customer came from?**
 Write a different greeting or pre-filled message for each campaign, so the first message tells you where the customer came from.
@@ -1040,7 +1046,7 @@ These are the usual reasons:
 4. Meta Business Agent is connected to your account. WhatsApp turns greeting messages off while it is connected.
 5. A customer did not get your greeting. It goes only to new customers, to customers who return after 14 days without a conversation, and to the recipients you chose.
 
-### Illustrative examples: greeting and away messages to copy
+### Illustrative examples: greeting, away and quick reply messages to copy
 
 1. Greeting: "Welcome to {business name}! Send your request or question and we will reply as soon as we can. For prices, type: prices."
 2. Greeting for a shop: "Hello! Send the product name or a photo, and tell us your area so we can confirm delivery."
@@ -1048,6 +1054,8 @@ These are the usual reasons:
 4. Holiday away: "We are closed for Eid and back on {date}. Leave your message and we will reply when we return."
 5. Short away: "Away right now. Leave a message and we will reply by {time}."
 6. Away with a next step: "We are away until {time}. Leave your name and what you need, and we will reply first thing. For urgent orders, call {number}."
+7. Quick reply for prices: "Our prices start at {price} and depend on {option}. Tell us what you need and we will send the exact price."
+8. Quick reply for location: "We are in {area}: {map link}. Opening hours are {time} to {time}."
 
 These are examples only. Replace the parts in brackets with your business details.
 
@@ -1060,6 +1068,9 @@ When inquiries grow and the same questions repeat, a business needs an assistant
 [How Layla answers on WhatsApp](https://www.bznsflowai.com/en/whatsapp-ai-assistant) · [Compare options](https://www.bznsflowai.com/en/compare)
 
 ### Frequently asked questions
+
+**What automatic messages can you set in WhatsApp Business?**
+Two: a greeting message, sent when a customer messages you for the first time or after 14 days without a conversation, and an away message, sent at times you choose. Quick replies are saved answers you send yourself.
 
 **What does “Away, leave a message” mean on WhatsApp?**
 It is usually an About, the short status WhatsApp shows at the top of chats and on profiles. It means the person or business is unavailable right now, and you can still send your message.
@@ -1078,6 +1089,139 @@ No. It sends one fixed text. To answer questions from your business facts you ne
 
 **How do I get customers to message me in the first place?**
 Share a direct WhatsApp link or QR code on Instagram, Google Maps and print. You can create both free with the BznsFlow tool.
+
+---
+
+## WhatsApp API pricing in Oman
+
+URL: https://www.bznsflowai.com/en/guides/whatsapp-api-pricing-oman · Updated 21 December 2026
+
+Meta charges for the WhatsApp Business API per delivered message, by message type and by the country code of the number you send to. For Omani numbers (+968), a marketing message costs USD 0.0341 (about 13 baisa), and utility, authentication and customer service replies cost USD 0.0247 (about 9.5 baisa), on Meta’s rate card effective 1 October 2026. Messages customers send you are always free, and each number’s first 1,000 service replies a month are free.
+
+- Priced per delivered message, not per conversation, since July 2025
+- The rate follows the recipient’s country code: a message to a Saudi number is charged the Saudi rate
+- Oman has been its own market on Meta’s rate card since 1 October 2026
+- The first 1,000 service messages a month per number are free
+- Meta publishes no rate card in Omani rials
+
+### How much does a WhatsApp API message cost in Oman?
+
+| Message type | Used for | USD per message | About, in baisa |
+| --- | --- | --- | --- |
+| Marketing | Offers, promotions and broadcasts | 0.0341 | 13 |
+| Utility | Order confirmations, appointment reminders, invoices | 0.0247 | 9.5 |
+| Authentication | One-time login codes | 0.0247 | 9.5 |
+| Authentication-International | Login codes sent by a company outside Oman | 0.06 | 23 |
+| Service | Your replies within 24 hours of the customer’s message | 0.0247 after the first 1,000 a month | 9.5 |
+
+Rates are from Meta’s USD rate card effective 1 October 2026, checked on 21 December 2026. Baisa figures are approximate, at the fixed rate of 1 US dollar = 0.3845 Omani rials. Meta changes its rates from time to time, so check the card before you budget.
+
+[Meta’s WhatsApp pricing page and rate cards](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing)
+
+### Which WhatsApp API messages are free?
+
+1. Every message a customer sends you: customers never pay.
+2. Each number’s first 1,000 service messages a month. Unused messages do not roll over.
+3. Utility messages you send in reply to a customer inside the 24-hour window.
+4. All your messages to a customer who wrote to you from a click-to-WhatsApp ad, during a free entry point window of up to 7 days.
+
+[The 7-day window after WhatsApp ads](https://www.bznsflowai.com/en/guides/click-to-whatsapp-ads) · [The 24-hour window](https://www.bznsflowai.com/en/whatsapp-business-api)
+
+### What changed for Oman on 1 October 2026?
+
+Oman used to sit in Meta’s "Rest of Middle East" group. Since 1 October 2026 it has been its own market with its own rates. Utility and authentication rates went up, and an authentication-international rate was added for companies that send login codes to Omani numbers from outside Oman.
+
+On the same date Meta started charging for service messages after each number’s first 1,000 a month; before, they were free.
+
+### Illustrative example: what might a month of messages cost?
+
+1. A shop sends one offer to 1,000 Omani customers: 1,000 × 0.0341 = USD 34.10.
+2. A clinic sends 500 appointment reminders outside the 24-hour window: 500 × 0.0247 = USD 12.35.
+3. A business answers 800 inquiries within 24 hours of each customer’s message: nothing, because they fall within the first 1,000 service messages.
+
+These are examples at Meta’s current rates. They leave out any provider’s fee.
+
+### Who pays Meta, and how?
+
+You pay Meta’s charges to Meta directly, with the payment method you add to your WhatsApp Business account. They are separate from your plan with any provider, BznsFlow included. We explain how they apply to your number before you start.
+
+[BznsFlow pricing](https://www.bznsflowai.com/en/pricing) · [Message templates and their categories](https://www.bznsflowai.com/en/guides/whatsapp-message-templates)
+
+### Frequently asked questions
+
+**Do customers pay to message me on WhatsApp?**
+No. Meta does not charge for any message a customer sends to your business.
+
+**Is the WhatsApp Business app free in Oman?**
+Yes. These rates are for the WhatsApp Business Platform (the API) only; the app is free.
+
+**Which rate applies to a message from an Omani number to a Saudi number?**
+The Saudi rate, because Meta charges by the country code of the number the message goes to.
+
+**Are Meta’s rates in Omani rials?**
+No. Meta publishes rate cards in several currencies, none of them the Omani rial. The figures here come from its US dollar card.
+
+---
+
+## Ramadan and Eid away messages for WhatsApp Business
+
+URL: https://www.bznsflowai.com/en/guides/ramadan-eid-away-messages · Updated 21 December 2026
+
+Ramadan 2027 is expected to begin on Monday 8 February, and Eid al-Fitr on 9 or 10 March, depending on the moon sighting. Prepare one away message for Ramadan hours and another for the Eid holiday before the season starts: in the WhatsApp Business app, open Away message, choose Custom schedule and set the start and end, and it sends on those days only.
+
+- Ramadan 2027 is expected on 8 February, and Eid al-Fitr on 9 or 10 March
+- An away message can run between set dates with Custom schedule
+- The "outside business hours" option follows the hours in your business profile
+- Away messages are free in the WhatsApp Business app
+
+### When do Ramadan 2027 and Eid al-Fitr start?
+
+By the Umm al-Qura calendar, Ramadan 1448 is expected to begin on Monday 8 February 2027, with Eid al-Fitr on Tuesday 9 March or Wednesday 10 March, depending on whether the month has 29 or 30 days. The actual date is announced after the moon sighting and can differ by a day between countries, so set your message and adjust it on the day if needed.
+
+### How do I schedule an away message for Ramadan or Eid?
+
+1. Open the WhatsApp Business app on your phone, go to the Tools tab, tap Away message and turn on Send away message.
+2. Write the message, choose Custom schedule and set the start and end of the period, such as your Eid holiday.
+3. Choose the recipients: everyone, people not in your contacts, or a list you pick. Then save.
+
+For daily Ramadan hours, use "outside business hours" instead of a custom schedule, after updating the hours in your business profile. WhatsApp also says your phone needs an internet connection for away messages to be sent.
+
+[The full greeting and away message guide](https://www.bznsflowai.com/en/guides/whatsapp-greeting-away-messages)
+
+### Illustrative examples: away messages for Ramadan hours
+
+1. "Ramadan Kareem! Our Ramadan hours are {time} to {time}, and again after Taraweeh until {time}. Leave your message and we will reply as soon as we are back."
+2. "Welcome to {business name}. We are outside working hours now. Send your order and your area, and we will confirm delivery after Iftar."
+3. "Thanks for getting in touch. Ramadan hours: mornings from {time} and evenings from {time}. To book, type: book, with the day that suits you."
+
+These are examples only. Replace the parts in brackets with your business details.
+
+### Illustrative examples: away messages for the Eid holiday
+
+1. "Eid Mubarak! {business name} is closed for Eid and back on {date}. Leave your message and we will reply when we return."
+2. "Eid Mubarak. Orders that reach us over Eid are prepared on {date}. Send yours now to be first in line."
+3. "Eid Mubarak! We are closed until {date}. For anything urgent, call {number}."
+
+These are examples only. Replace the parts in brackets with your business details.
+
+### What are the limits of an away message in a busy season?
+
+An away message is one fixed text: it tells the customer you are unavailable, but it does not answer their question or take their order. In Ramadan and Eid, questions about offers, appointments and delivery pile up, and a message left waiting until you return can go to a competitor.
+
+Layla replies to WhatsApp and Instagram inquiries from the facts you approve, asks the qualifying questions you set, and hands you the chat with the customer’s details.
+
+[How Layla answers on WhatsApp](https://www.bznsflowai.com/en/whatsapp-ai-assistant) · [A WhatsApp link with a ready message for your Ramadan offer](https://www.bznsflowai.com/en/whatsapp-link-generator)
+
+### Frequently asked questions
+
+**Can I schedule an away message for the Eid holiday in advance?**
+Yes. Choose Custom schedule in Away message and set the start and end of the holiday; the message sends during that period only.
+
+**Should I change my business hours for Ramadan?**
+Yes, if your hours change. The "outside business hours" option follows the hours set in your business profile.
+
+**Does the away message go to everyone who messages me?**
+It goes to the people you choose: everyone, people not in your contacts, everyone except people you pick, or only people you pick.
 
 ---
 
@@ -1326,7 +1470,7 @@ URL: https://www.bznsflowai.com/whatsapp-business-api · آخر تحديث: ٢١
 
 هذه الرسوم منفصلة عن سعر أي مزوّد. في BznsFlow نوضّح لك كيف تنطبق رسوم Meta على رقمك قبل البدء، واشتراك كاتاليست نفسه بسعر ثابت.
 
-[أسعار Meta الرسمية لواتساب](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing) · [أسعار BznsFlow](https://www.bznsflowai.com/pricing)
+[أسعار Meta الرسمية لواتساب](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing) · [أسعار رسائل واتساب API في عُمان بالتفصيل](https://www.bznsflowai.com/guides/whatsapp-api-pricing-oman) · [أسعار BznsFlow](https://www.bznsflowai.com/pricing)
 
 ### هل أستطيع الاستمرار في استخدام تطبيق واتساب للأعمال بعد الربط؟
 
@@ -1762,7 +1906,7 @@ BznsFlow تبني وتشغّل الذكاء الاصطناعي والأتمتة 
 
 ## إنشاء رابط واتساب مباشر مع رسالة جاهزة ورمز QR
 
-URL: https://www.bznsflowai.com/whatsapp-link-generator · آخر تحديث: ٦ ديسمبر ٢٠٢٦
+URL: https://www.bznsflowai.com/whatsapp-link-generator · آخر تحديث: ٢١ ديسمبر ٢٠٢٦
 
 اكتب رقمك واختر رسالة جاهزة، فتحصل على رابط واتساب مباشر بصيغة wa.me يفتح محادثة معك بضغطة واحدة، دون أن يحفظ العميل رقمك. تحصل أيضاً على رمز QR للطباعة وكود زر تضعه في موقعك. الأداة مجانية وتعمل في متصفحك، ولا نحفظ الرقم ولا الرسالة.
 
@@ -1799,6 +1943,9 @@ URL: https://www.bznsflowai.com/whatsapp-link-generator · آخر تحديث: ٦
 
 ### أسئلة شائعة
 
+**أي دولة رمزها 968 في واتساب؟**
+عُمان. رمز الاتصال الدولي لعُمان هو 968، فيُكتب الرقم العُماني في رابط واتساب هكذا: 968 ثم الرقم المحلي المكوّن من 8 أرقام، دون صفر أو علامة +.
+
 **هل أداة إنشاء رابط واتساب مجانية؟**
 نعم، مجانية بالكامل ولا تحتاج تسجيلاً. الرابط ورمز QR وكود الزر لك تستخدمها كما تشاء.
 
@@ -1815,7 +1962,7 @@ URL: https://www.bznsflowai.com/whatsapp-link-generator · آخر تحديث: ٦
 
 ## أدلة واتساب للأعمال
 
-URL: https://www.bznsflowai.com/guides · آخر تحديث: ٦ ديسمبر ٢٠٢٦
+URL: https://www.bznsflowai.com/guides · آخر تحديث: ٢١ ديسمبر ٢٠٢٦
 
 أدلة قصيرة تجيب عن أسئلة يطرحها أصحاب الأنشطة في عُمان والخليج عن واتساب للأعمال. كل دليل يبدأ بالجواب، ويعتمد على وثائق Meta وواتساب الرسمية، ويذكر تاريخ آخر تحديث.
 
@@ -1823,7 +1970,7 @@ URL: https://www.bznsflowai.com/guides · آخر تحديث: ٦ ديسمبر ٢�
 
 إن كنت تستخدم تطبيق واتساب للأعمال اليوم، ابدأ برسائل الترحيب والغياب ورابط واتساب مباشر. وإن كنت تفكر في ربط رقمك بنظام أو مساعد ذكي، اقرأ شرح واتساب API ثم دليل القوالب.
 
-[أنشئ رابط واتساب ورمز QR](https://www.bznsflowai.com/whatsapp-link-generator) · [ما هو واتساب API؟](https://www.bznsflowai.com/whatsapp-business-api)
+[أنشئ رابط واتساب ورمز QR](https://www.bznsflowai.com/whatsapp-link-generator) · [ما هو واتساب API؟](https://www.bznsflowai.com/whatsapp-business-api) · [أسعار رسائل واتساب API في عُمان](https://www.bznsflowai.com/guides/whatsapp-api-pricing-oman) · [رسائل غياب رمضان والعيد](https://www.bznsflowai.com/guides/ramadan-eid-away-messages)
 
 ### أسئلة شائعة
 
@@ -1905,6 +2052,9 @@ URL: https://www.bznsflowai.com/guides/click-to-whatsapp-ads · آخر تحدي�
 
 **هل أحتاج واتساب API لإعلانات النقر إلى واتساب؟**
 يمكن توجيه الإعلان إلى رقم تطبيق واتساب للأعمال أيضاً. أما احتساب الرسائل والنافذة المجانية فخاصان بمنصة واتساب للأعمال (واتساب API).
+
+**هل أستطيع معرفة الإعلان أو المنتج الذي رآه العميل قبل أن يراسلني؟**
+على منصة واتساب للأعمال (واتساب API) نعم. عندما يراسلك العميل من إعلان النقر إلى واتساب، ترسل Meta مع رسالته تفاصيل الإعلان: رقمه وعنوانه ونصه ورابط صورته أو الفيديو. والنظام المبني على الـAPI، مثل صندوق محادثات أو مساعد ذكي، يستطيع أن يعرض لفريقك المنتج الذي رآه العميل.
 
 **كيف أعرف أي إعلان جاء منه العميل؟**
 اكتب رسالة ترحيب أو رسالة جاهزة مختلفة لكل حملة، فتعرف من أول رسالة من أين وصل العميل.
@@ -2141,7 +2291,7 @@ URL: https://www.bznsflowai.com/guides/whatsapp-greeting-away-messages · آخر
 4. وكيل أعمال Meta (Meta Business Agent) مربوط بحسابك. توقف واتساب رسائل الترحيب ما دام مربوطاً.
 5. عميل لم تصله رسالة الترحيب. هي تُرسل للعملاء الجدد، وللعائدين بعد 14 يوماً دون محادثة، وللمستلمين الذين اخترتهم فقط.
 
-### مثال توضيحي: رسائل ترحيب وغياب جاهزة
+### مثال توضيحي: رسائل ترحيب وغياب وردود سريعة جاهزة
 
 1. ترحيب: "أهلاً بك في {اسم النشاط}! اكتب طلبك أو سؤالك، وسنرد عليك في أقرب وقت. لمعرفة الأسعار اكتب: الأسعار."
 2. ترحيب لمتجر: "مرحباً بك! أرسل اسم المنتج أو صورته، وأخبرنا بولايتك لنؤكد التوصيل."
@@ -2149,6 +2299,8 @@ URL: https://www.bznsflowai.com/guides/whatsapp-greeting-away-messages · آخر
 4. غياب في عطلة: "مغلقون بمناسبة العيد ونعود يوم {التاريخ}. اترك رسالتك وسنرد عليك فور عودتنا."
 5. غياب قصير: "غير متاحين الآن. اترك رسالتك وسنرد عليك قبل {الساعة}."
 6. غياب مع خطوة تالية: "نحن خارج الدوام حتى {الساعة}. اترك اسمك وطلبك وسنرد عليك أول الصباح. للطلبات العاجلة اتصل على {الرقم}."
+7. رد سريع للأسعار: "أسعارنا تبدأ من {السعر}، وتختلف حسب {الخيار}. أخبرنا بما تحتاجه لنرسل لك السعر الدقيق."
+8. رد سريع للموقع: "موقعنا في {المنطقة}، {رابط الخريطة}. ساعات العمل من {الساعة} إلى {الساعة}."
 
 هذه أمثلة للتوضيح. استبدل ما بين القوسين بمعلومات نشاطك.
 
@@ -2161,6 +2313,9 @@ URL: https://www.bznsflowai.com/guides/whatsapp-greeting-away-messages · آخر
 [كيف ترد ليلى على واتساب](https://www.bznsflowai.com/whatsapp-ai-assistant) · [مقارنة الخيارات](https://www.bznsflowai.com/compare)
 
 ### أسئلة شائعة
+
+**ما الرسائل الآلية التي يمكن ضبطها في واتساب للأعمال؟**
+نوعان: رسالة الترحيب، وتُرسل عندما يراسلك عميل لأول مرة أو بعد 14 يوماً دون محادثة، ورسالة الغياب، وتُرسل في الأوقات التي تختارها. أما الردود السريعة فإجابات محفوظة ترسلها أنت بنفسك.
 
 **ما معنى "Away, leave a message" في واتساب؟**
 غالباً هي النبذة (About)، الحالة القصيرة التي تعرضها واتساب أعلى المحادثات وفي الملف الشخصي. معناها أن الشخص أو النشاط غير متاح الآن، ويمكنك أن ترسل رسالتك.
@@ -2179,6 +2334,139 @@ URL: https://www.bznsflowai.com/guides/whatsapp-greeting-away-messages · آخر
 
 **كيف أجعل العملاء يراسلونني أصلاً؟**
 شارك رابط واتساب مباشراً أو رمز QR في إنستغرام وخرائط Google والمطبوعات، ويمكنك إنشاؤهما مجاناً من أداة BznsFlow.
+
+---
+
+## أسعار رسائل واتساب API في عُمان
+
+URL: https://www.bznsflowai.com/guides/whatsapp-api-pricing-oman · آخر تحديث: ٢١ ديسمبر ٢٠٢٦
+
+تحتسب Meta رسوم واتساب API لكل رسالة تُسلَّم، حسب نوع الرسالة ورمز الدولة للرقم الذي تُرسل إليه. للأرقام العُمانية (+968) يبلغ سعر الرسالة التسويقية 0.0341 دولار (نحو 13 بيسة)، والخدمية والتحقق وردود خدمة العملاء 0.0247 دولار (نحو 9.5 بيسة)، بحسب جدول Meta الساري منذ 1 أكتوبر 2026. رسائل العملاء إليك مجانية دائماً، وأول 1,000 رد خدمة شهرياً لكل رقم مجانية.
+
+- السعر لكل رسالة تُسلَّم، وليس لكل محادثة، منذ يوليو 2025
+- السعر يتبع رمز دولة المستلم: رسالة إلى رقم سعودي تُحتسب بسعر السعودية
+- أصبحت عُمان سوقاً مستقلاً في جدول Meta منذ 1 أكتوبر 2026
+- أول 1,000 رسالة خدمة شهرياً لكل رقم مجانية
+- لا تنشر Meta جدول أسعار بالريال العُماني
+
+### كم سعر رسالة واتساب API في عُمان؟
+
+| نوع الرسالة | تُستخدم في | بالدولار لكل رسالة | بالبيسة تقريباً |
+| --- | --- | --- | --- |
+| تسويقية (Marketing) | العروض والتخفيضات والرسائل الجماعية | 0.0341 | 13 |
+| خدمية (Utility) | تأكيد الطلب، تذكير الموعد، الفاتورة | 0.0247 | 9.5 |
+| تحقق (Authentication) | رموز الدخول لمرة واحدة | 0.0247 | 9.5 |
+| تحقق دولي (Authentication-International) | رموز التحقق التي ترسلها شركة من خارج عُمان | 0.06 | 23 |
+| خدمة (Service) | ردودك على العميل خلال 24 ساعة من رسالته | 0.0247 بعد أول 1,000 شهرياً | 9.5 |
+
+الأسعار من جدول Meta بالدولار الأمريكي، الساري منذ 1 أكتوبر 2026، وراجعناها في 21 ديسمبر 2026. أرقام البيسة تقريبية على السعر الثابت: الدولار الواحد = 0.3845 ريال عُماني. تتغير أسعار Meta من وقت لآخر، فراجع الجدول قبل أي ميزانية.
+
+[صفحة أسعار واتساب من Meta وجداولها](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing)
+
+### ما الرسائل المجانية في واتساب API؟
+
+1. كل رسالة يرسلها العميل إليك، فالعميل لا يدفع شيئاً.
+2. أول 1,000 رسالة خدمة شهرياً لكل رقم، ولا ينتقل الرصيد غير المستخدم إلى الشهر التالي.
+3. الرسائل الخدمية (Utility) التي ترسلها رداً على العميل خلال نافذة الـ24 ساعة.
+4. كل رسائلك لعميل راسلك من إعلان النقر إلى واتساب، خلال نافذة دخول مجانية تصل إلى 7 أيام.
+
+[نافذة الـ7 أيام بعد إعلانات واتساب](https://www.bznsflowai.com/guides/click-to-whatsapp-ads) · [نافذة الـ24 ساعة](https://www.bznsflowai.com/whatsapp-business-api)
+
+### ما الذي تغيّر لعُمان في 1 أكتوبر 2026؟
+
+كانت عُمان ضمن مجموعة "باقي الشرق الأوسط" في جدول Meta، وأصبحت منذ 1 أكتوبر 2026 سوقاً مستقلاً بأسعارها الخاصة. ارتفع سعر الرسائل الخدمية ورسائل التحقق، وأُضيف سعر "تحقق دولي" للشركات التي ترسل رموز التحقق إلى أرقام عُمانية من خارج عُمان.
+
+وفي التاريخ نفسه بدأت Meta تحتسب رسائل الخدمة بعد أول 1,000 رسالة شهرياً لكل رقم، بعد أن كانت مجانية.
+
+### مثال توضيحي: كم قد تكلّف رسائل شهر؟
+
+1. متجر يرسل عرضاً واحداً إلى 1,000 عميل عُماني: 1,000 × 0.0341 = 34.10 دولاراً.
+2. عيادة ترسل 500 تذكير بالمواعيد خارج نافذة الـ24 ساعة: 500 × 0.0247 = 12.35 دولاراً.
+3. نشاط يرد على 800 استفسار خلال 24 ساعة من رسالة العميل: صفر، لأنها ضمن أول 1,000 رسالة خدمة.
+
+هذه أمثلة للتوضيح بأسعار جدول Meta الحالي، ولا تشمل رسوم أي مزوّد خدمة.
+
+### من يدفع لـMeta، وكيف؟
+
+تدفع رسوم Meta مباشرة لـMeta بوسيلة الدفع التي تضيفها في حساب واتساب للأعمال. وهي منفصلة عن اشتراكك مع أي مزوّد، ومنها BznsFlow. نوضّح لك كيف تنطبق على رقمك قبل البدء.
+
+[أسعار BznsFlow](https://www.bznsflowai.com/pricing) · [قوالب الرسائل وأنواعها](https://www.bznsflowai.com/guides/whatsapp-message-templates)
+
+### أسئلة شائعة
+
+**هل يدفع العميل مقابل مراسلتي على واتساب؟**
+لا. Meta لا تحتسب أي رسالة يرسلها العميل إلى نشاطك.
+
+**هل تطبيق واتساب للأعمال مجاني في عُمان؟**
+نعم. هذه الأسعار لمنصة واتساب للأعمال (واتساب API) فقط، أما التطبيق فمجاني.
+
+**بأي سعر تُحتسب رسالة من رقم عُماني إلى رقم سعودي؟**
+بسعر السعودية، لأن Meta تحتسب الرسالة حسب رمز دولة الرقم الذي تُرسل إليه.
+
+**هل أسعار Meta بالريال العُماني؟**
+لا. تنشر Meta جداولها بعدة عملات ليس بينها الريال العُماني، والأرقام هنا من جدولها بالدولار الأمريكي.
+
+---
+
+## رسائل غياب رمضان والعيد في واتساب للأعمال
+
+URL: https://www.bznsflowai.com/guides/ramadan-eid-away-messages · آخر تحديث: ٢١ ديسمبر ٢٠٢٦
+
+يُتوقع أن يبدأ رمضان 2027 يوم الاثنين 8 فبراير، وعيد الفطر يوم 9 أو 10 مارس، بحسب رؤية الهلال. جهّز رسالة غياب لساعات رمضان وأخرى لإجازة العيد قبل الموسم: في تطبيق واتساب للأعمال تختار رسالة الغياب، ثم "جدول مخصص" بتاريخ البداية والنهاية، فتُرسل وحدها في تلك الأيام فقط.
+
+- رمضان 2027 متوقع يوم 8 فبراير، وعيد الفطر يوم 9 أو 10 مارس
+- رسالة الغياب تُجدول بتاريخ بداية ونهاية من "جدول مخصص"
+- خيار "خارج ساعات العمل" يتبع الساعات المحددة في ملف نشاطك
+- الرسالة مجانية في تطبيق واتساب للأعمال
+
+### متى يبدأ رمضان 2027 ومتى عيد الفطر؟
+
+بحسب تقويم أم القرى، يُتوقع أن يبدأ رمضان 1448 يوم الاثنين 8 فبراير 2027، وأن يكون عيد الفطر يوم الثلاثاء 9 مارس أو الأربعاء 10 مارس، حسب عدد أيام الشهر. التاريخ الفعلي يُعلن بعد رؤية الهلال، وقد يختلف يوماً بين دولة وأخرى، فاضبط رسالتك ثم عدّل يومها إن لزم.
+
+### كيف أجدول رسالة غياب لرمضان أو العيد؟
+
+1. افتح تطبيق واتساب للأعمال على هاتفك، ثم تبويب الأدوات (Tools)، ثم رسالة الغياب (Away message)، وفعّل إرسالها.
+2. اكتب الرسالة، ثم اختر "جدول مخصص" (Custom schedule) وحدد بداية الفترة ونهايتها، مثل أيام إجازة العيد.
+3. اختر المستلمين: الجميع، أو من ليسوا في جهات الاتصال، أو قائمة تحددها، ثم احفظ.
+
+لساعات رمضان اليومية استخدم خيار "خارج ساعات العمل" بدلاً من الجدول المخصص، بعد تعديل ساعات العمل في ملف النشاط. وتذكر واتساب أن هاتفك يحتاج اتصالاً بالإنترنت لتُرسل رسالة الغياب.
+
+[الدليل الكامل لرسالة الترحيب والغياب](https://www.bznsflowai.com/guides/whatsapp-greeting-away-messages)
+
+### مثال توضيحي: رسائل غياب لساعات رمضان
+
+1. "رمضان كريم! ساعات عملنا في رمضان من {الساعة} إلى {الساعة}، ومن بعد التراويح حتى {الساعة}. اترك رسالتك وسنرد عليك في أول وقت دوام."
+2. "أهلاً بك في {اسم النشاط}. نحن خارج الدوام الآن. اكتب طلبك وولايتك، وسنؤكد لك التوصيل بعد الإفطار إن شاء الله."
+3. "شكراً لتواصلك. مواعيد رمضان: صباحاً من {الساعة} ومساءً من {الساعة}. لحجز موعد اكتب: حجز، مع اليوم المناسب لك."
+
+هذه أمثلة للتوضيح. استبدل ما بين القوسين بمعلومات نشاطك.
+
+### مثال توضيحي: رسائل غياب لإجازة العيد
+
+1. "عيدكم مبارك! {اسم النشاط} في إجازة العيد ونعود يوم {التاريخ}. اترك رسالتك وسنرد عليك فور عودتنا."
+2. "كل عام وأنتم بخير. الطلبات التي تصلنا في العيد نجهّزها يوم {التاريخ}. اكتب طلبك الآن ليكون أول القائمة."
+3. "عيد مبارك! نحن مغلقون حتى {التاريخ}. للحالات العاجلة اتصل على {الرقم}."
+
+هذه أمثلة للتوضيح. استبدل ما بين القوسين بمعلومات نشاطك.
+
+### ما حدود رسالة الغياب في موسم مزدحم؟
+
+رسالة الغياب نص واحد ثابت: تخبر العميل أنك غير متاح، لكنها لا تجيب عن سؤاله ولا تسجّل طلبه. في رمضان والعيد تكثر الاستفسارات عن العروض والمواعيد والتوصيل، وكل رسالة تنتظر حتى تعود قد تذهب لمنافس.
+
+ليلى ترد على استفسارات واتساب وإنستغرام من معلوماتك المعتمدة، وتسأل أسئلة التأهيل التي تحددها، وتسلّمك المحادثة مع تفاصيل العميل.
+
+[كيف ترد ليلى على واتساب](https://www.bznsflowai.com/whatsapp-ai-assistant) · [رابط واتساب برسالة جاهزة لعرض رمضان](https://www.bznsflowai.com/whatsapp-link-generator)
+
+### أسئلة شائعة
+
+**هل أستطيع جدولة رسالة الغياب لأيام العيد مسبقاً؟**
+نعم. اختر "جدول مخصص" في رسالة الغياب وحدد بداية الإجازة ونهايتها، فتُرسل الرسالة في تلك الفترة فقط.
+
+**هل أعدّل ساعات العمل في ملف النشاط لرمضان؟**
+نعم إن تغيّر دوامك. خيار "خارج ساعات العمل" في رسالة الغياب يتبع الساعات المحددة في ملف النشاط.
+
+**هل تصل رسالة الغياب لكل من يراسلني؟**
+تصل لمن تختارهم: الجميع، أو من ليسوا في جهات الاتصال، أو الجميع باستثناء من تحددهم، أو قائمة محددة فقط.
 
 ---
 
