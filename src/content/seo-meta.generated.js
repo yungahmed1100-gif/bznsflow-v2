@@ -110,11 +110,11 @@ export const SEO_META = {
   "/whatsapp-business-api": {
     "ar": {
       "title": "ما هو واتساب API للأعمال؟ الفرق والسعر والربط | BznsFlow",
-      "description": "شرح مبسّط لواتساب API للأعمال: الفرق عن تطبيق واتساب للأعمال، ونافذة الـ24 ساعة، وكيف تحتسب Meta الرسائل، وكيف تربط رقمك في عُمان."
+      "description": "شرح مبسّط لواتساب API: الفرق عن واتساب العادي وتطبيق الأعمال، ونافذة الـ24 ساعة، وكيف تحتسب Meta الرسائل، وكيف تربط رقمك في عُمان."
     },
     "en": {
       "title": "WhatsApp Business API explained: vs the app, pricing, Oman",
-      "description": "A plain guide to the WhatsApp Business API: how it differs from the WhatsApp Business app, the 24-hour window, how Meta charges and how to connect in Oman."
+      "description": "A plain guide to the WhatsApp Business API: how it differs from WhatsApp and the Business app, the 24-hour window, Meta’s charges and Oman setup."
     }
   },
   "/compare": {
@@ -229,22 +229,22 @@ export const SEO_META = {
   },
   "/guides/click-to-whatsapp-ads": {
     "ar": {
-      "title": "إعلانات واتساب: كيف تعمل وكم تكلّف رسائلها؟ | BznsFlow",
-      "description": "دليل إعلانات النقر إلى واتساب من فيسبوك وإنستغرام: كيف تعمل، ومتى تصبح رسائلك مجانية لمدة تصل إلى 7 أيام بحسب Meta، وكيف تستفيد من كل محادثة تصلك."
+      "title": "إعلانات واتساب: كم تكلّف وكيف تعمل ومتى تصبح الرسائل مجانية؟",
+      "description": "كم تكلّف إعلانات النقر إلى واتساب، وكيف تنشئها على فيسبوك وإنستغرام، ومتى تجعل Meta ردودك على واتساب مجانية لمدة تصل إلى 7 أيام."
     },
     "en": {
-      "title": "Click-to-WhatsApp ads: how they work and what messages cost",
-      "description": "A guide to click-to-WhatsApp ads on Facebook and Instagram: how they work, when Meta makes your replies free for up to 7 days, and how to use every chat."
+      "title": "Click-to-WhatsApp ads: cost, setup and the free 7-day window",
+      "description": "What click-to-WhatsApp ads cost, how to set them up on Facebook and Instagram, and when Meta makes your WhatsApp replies free for up to 7 days."
     }
   },
   "/guides/whatsapp-business-verification": {
     "ar": {
-      "title": "توثيق واتساب للأعمال: كيف تحصل على العلامة الزرقاء؟ | BznsFlow",
-      "description": "كيف تحصل على علامة التوثيق في واتساب للأعمال (العلامة الخضراء سابقاً): الشروط من Meta، وخطوات الطلب، والفرق بين التطبيق ومنصة واتساب للأعمال."
+      "title": "توثيق واتساب للأعمال: العلامة الزرقاء مجاناً أو Meta Verified",
+      "description": "كيف تحصل على علامة التوثيق في واتساب (العلامة الخضراء سابقاً): الطلب لأرقام واتساب API، وما يتضمنه Meta Verified المدفوع، وشروط Meta."
     },
     "en": {
-      "title": "WhatsApp green tick in 2026: how to get the verified badge",
-      "description": "How to get the WhatsApp verified badge (formerly the green tick): Meta’s eligibility rules, how to request it, and how the app differs from the platform."
+      "title": "WhatsApp green tick 2026: free badge vs paid Meta Verified",
+      "description": "How to get the WhatsApp verified badge (the old green tick): the request for API numbers, what paid Meta Verified includes, and Meta’s rules."
     }
   },
   "/guides/whatsapp-message-templates": {
@@ -260,11 +260,11 @@ export const SEO_META = {
   "/guides/whatsapp-greeting-away-messages": {
     "ar": {
       "title": "رسالة الترحيب والغياب في واتساب للأعمال مع أمثلة | BznsFlow",
-      "description": "كيف تفعّل رسالة الترحيب ورسالة الغياب والردود السريعة في تطبيق واتساب للأعمال، مع أمثلة عربية جاهزة، ومتى تحتاج مساعداً ذكياً بدلاً منها."
+      "description": "كيف تفعّل رسالة الترحيب والغياب في واتساب للأعمال من الهاتف، ولماذا لا يظهر الخيار أحياناً، ومعنى Away, leave a message، مع أمثلة عربية جاهزة."
     },
     "en": {
-      "title": "WhatsApp Business greeting and away messages: steps, examples",
-      "description": "How to turn on greeting messages, away messages and quick replies in the WhatsApp Business app, with ready examples, and when you need an AI assistant instead."
+      "title": "Away, leave a message: WhatsApp away & greeting message setup",
+      "description": "What “Away, leave a message” means on WhatsApp, and how to set away and greeting messages in WhatsApp Business on your phone, with examples to copy."
     }
   }
 };

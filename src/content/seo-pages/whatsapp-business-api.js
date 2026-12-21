@@ -5,9 +5,12 @@
 // window, and coexistence via Embedded Signup. Prices are not quoted: Meta's page
 // is linked instead, because Meta changes them. BznsFlow's Tech Provider status:
 // vault Resources/Tech-Stack (verified 2026-09-16).
+// Three-way comparison added 2026-12-21 (Search Console: "difference between WhatsApp,
+// WhatsApp Business and the API"). Checked faq.whatsapp.com/487873433380321: Messenger is
+// for personal communication, the Business app for customers, free to download.
 export default {
   path: '/whatsapp-business-api',
-  updatedIso: '2026-12-05',
+  updatedIso: '2026-12-21',
   schema: 'article',
   related: [
     '/whatsapp-ai-assistant',
@@ -21,9 +24,9 @@ export default {
     crumb: 'ما هو واتساب API؟',
     seoTitle: 'ما هو واتساب API للأعمال؟ الفرق والسعر والربط | BznsFlow',
     description:
-      'شرح مبسّط لواتساب API للأعمال: الفرق عن تطبيق واتساب للأعمال، ونافذة الـ24 ساعة، وكيف تحتسب Meta الرسائل، وكيف تربط رقمك في عُمان.',
+      'شرح مبسّط لواتساب API: الفرق عن واتساب العادي وتطبيق الأعمال، ونافذة الـ24 ساعة، وكيف تحتسب Meta الرسائل، وكيف تربط رقمك في عُمان.',
     h1: 'ما هو واتساب API للأعمال، ومتى تحتاجه؟',
-    updated: 'آخر تحديث: ٥ ديسمبر ٢٠٢٦',
+    updated: 'آخر تحديث: ٢١ ديسمبر ٢٠٢٦',
     lead: 'واتساب API (منصة WhatsApp Business، وتُسمّى Cloud API) هي الطريقة الرسمية من Meta لربط رقم واتساب للأعمال ببرنامج أو نظام، بدل الرد يدوياً من التطبيق. تحتاجها عندما تريد أن يرد مساعد ذكي أو نظام على عملائك، أو أن يعمل عدة أشخاص على نفس الرقم، أو أن تُحفظ المحادثات في سجل عملاء. لا يوجد "تحميل" لواتساب API: يتم الربط عبر مزوّد معتمد من Meta.',
     facts: [
       'تطبيق واتساب للأعمال مجاني ويُدار يدوياً من الهاتف',
@@ -34,20 +37,23 @@ export default {
     ],
     sections: [
       {
-        h: 'ما الفرق بين تطبيق واتساب للأعمال وواتساب API؟',
+        h: 'ما الفرق بين واتساب العادي وتطبيق واتساب للأعمال وواتساب API؟',
         table: {
-          head: ['', 'تطبيق واتساب للأعمال', 'واتساب API'],
+          head: ['', 'واتساب العادي', 'تطبيق واتساب للأعمال', 'واتساب API'],
           rows: [
-            ['طريقة الاستخدام', 'تطبيق على الهاتف أو الويب', 'ربط بنظام أو برنامج'],
-            ['الرد', 'يدوي، مع ردود سريعة ثابتة', 'آلي أو يدوي من لوحة النظام'],
-            ['ربط مساعد ذكي خاص بنشاطك', 'لا', 'نعم، عبر مزوّد يبني عليه'],
-            ['التكلفة من Meta', 'مجاني', 'رسوم لكل رسالة حسب النوع والبلد'],
-            ['الإعداد', 'تنزيل التطبيق', 'تسجيل عبر Meta أو مزوّد معتمد'],
+            ['مصمّم لـ', 'المحادثات الشخصية', 'التواصل مع العملاء', 'ربط رقم النشاط ببرنامج'],
+            ['طريقة الاستخدام', 'تطبيق على الهاتف أو الويب', 'تطبيق على الهاتف أو الويب', 'ربط بنظام أو برنامج'],
+            ['ملف النشاط التجاري', 'لا', 'نعم', 'نعم'],
+            ['الرد', 'يدوي', 'يدوي، مع ترحيب وغياب وردود سريعة ثابتة', 'آلي أو يدوي من لوحة النظام'],
+            ['ربط مساعد ذكي خاص بنشاطك', 'لا', 'لا', 'نعم، عبر مزوّد يبني عليه'],
+            ['التكلفة من Meta', 'مجاني', 'مجاني', 'رسوم لكل رسالة حسب النوع والبلد'],
+            ['الإعداد', 'تنزيل التطبيق', 'تنزيل تطبيق منفصل', 'تسجيل عبر Meta أو مزوّد معتمد'],
           ],
         },
         p2: [
-          'التطبيق مناسب عندما يرد شخص واحد على عدد محدود من الرسائل. واتساب API مناسب عندما تريد أن يُرد على كل استفسار بنفس الجودة، وأن تبقى البيانات منظّمة.',
+          'تذكر واتساب أن التطبيق العادي مصمّم للتواصل الشخصي، وتطبيق الأعمال للتواصل مع العملاء. التطبيق مناسب عندما يرد شخص واحد على عدد محدود من الرسائل. واتساب API مناسب عندما تريد أن يُرد على كل استفسار بنفس الجودة، وأن تبقى البيانات منظّمة.',
         ],
+        links: [{ label: 'رسالة الترحيب والغياب في تطبيق الأعمال', path: '/guides/whatsapp-greeting-away-messages' }],
       },
       {
         h: 'ما هي نافذة الـ24 ساعة في واتساب؟',
@@ -93,6 +99,10 @@ export default {
         a: 'هو الطريقة الرسمية من Meta لربط رقم واتساب للأعمال ببرنامج أو نظام، ليرد مساعد ذكي أو فريق كامل على العملاء من لوحة واحدة.',
       },
       {
+        q: 'ما الفرق بين واتساب وواتساب للأعمال؟',
+        a: 'واتساب العادي مصمّم للمحادثات الشخصية. واتساب للأعمال تطبيق مجاني منفصل للتواصل مع العملاء، فيه ملف للنشاط وأدوات مثل رسالة الترحيب ورسالة الغياب والردود السريعة.',
+      },
+      {
         q: 'هل واتساب API مجاني؟',
         a: 'لا. تطبيق واتساب للأعمال مجاني، أما واتساب API فتحتسب Meta رسوماً لكل رسالة حسب نوعها والبلد، مع حصة مجانية شهرية لرسائل الخدمة.',
       },
@@ -110,9 +120,9 @@ export default {
     crumb: 'What is the WhatsApp Business API?',
     seoTitle: 'WhatsApp Business API explained: vs the app, pricing, Oman',
     description:
-      'A plain guide to the WhatsApp Business API: how it differs from the WhatsApp Business app, the 24-hour window, how Meta charges and how to connect in Oman.',
+      'A plain guide to the WhatsApp Business API: how it differs from WhatsApp and the Business app, the 24-hour window, Meta’s charges and Oman setup.',
     h1: 'What is the WhatsApp Business API, and when do you need it?',
-    updated: 'Updated 5 December 2026',
+    updated: 'Updated 21 December 2026',
     lead: 'The WhatsApp Business API (Meta’s WhatsApp Business Platform, also called the Cloud API) is Meta’s official way to connect a WhatsApp Business number to software instead of replying by hand in the app. You need it when you want an AI assistant or a system to answer customers, several people to work from one number, or conversations saved as customer records. There is nothing to download: you connect through Meta or a Meta-approved provider.',
     facts: [
       'The WhatsApp Business app is free and run by hand from a phone',
@@ -123,19 +133,34 @@ export default {
     ],
     sections: [
       {
-        h: 'WhatsApp Business app vs WhatsApp Business API: what is the difference?',
+        h: 'WhatsApp vs WhatsApp Business app vs WhatsApp Business API: what is the difference?',
         table: {
-          head: ['', 'WhatsApp Business app', 'WhatsApp Business API'],
+          head: ['', 'WhatsApp', 'WhatsApp Business app', 'WhatsApp Business API'],
           rows: [
-            ['How you use it', 'An app on your phone or the web', 'Connected to a system or software'],
-            ['Replies', 'By hand, with fixed quick replies', 'Automatic or by hand from a dashboard'],
-            ['Connect your own AI assistant', 'No', 'Yes, through a provider that builds on it'],
-            ['Meta’s cost', 'Free', 'Per message, by type and country'],
-            ['Setup', 'Download the app', 'Sign up through Meta or an approved provider'],
+            ['Built for', 'Personal chats', 'Talking to customers', 'Connecting a business number to software'],
+            [
+              'How you use it',
+              'An app on your phone or the web',
+              'An app on your phone or the web',
+              'Connected to a system or software',
+            ],
+            ['Business profile', 'No', 'Yes', 'Yes'],
+            [
+              'Replies',
+              'By hand',
+              'By hand, with fixed greeting, away and quick replies',
+              'Automatic or by hand from a dashboard',
+            ],
+            ['Connect your own AI assistant', 'No', 'No', 'Yes, through a provider that builds on it'],
+            ['Meta’s cost', 'Free', 'Free', 'Per message, by type and country'],
+            ['Setup', 'Download the app', 'Download a separate app', 'Sign up through Meta or an approved provider'],
           ],
         },
         p2: [
-          'The app suits one person answering a modest number of messages. The API suits a business that wants every inquiry answered to the same standard, with the data kept organised.',
+          'WhatsApp says regular WhatsApp is built for personal communication and the Business app for talking to customers. The app suits one person answering a modest number of messages. The API suits a business that wants every inquiry answered to the same standard, with the data kept organised.',
+        ],
+        links: [
+          { label: 'Greeting and away messages in the Business app', path: '/guides/whatsapp-greeting-away-messages' },
         ],
       },
       {
@@ -180,6 +205,10 @@ export default {
       {
         q: 'What is the WhatsApp Business API?',
         a: 'It is Meta’s official way to connect a WhatsApp Business number to software, so an AI assistant or a whole team can answer customers from one dashboard.',
+      },
+      {
+        q: 'What is the difference between WhatsApp and WhatsApp Business?',
+        a: 'WhatsApp is built for personal chats. WhatsApp Business is a separate free app for talking to customers, with a business profile and tools such as greeting messages, away messages and quick replies.',
       },
       {
         q: 'Is the WhatsApp Business API free?',

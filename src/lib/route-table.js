@@ -84,7 +84,7 @@ export const PAGES = [
   {
     path: '/whatsapp-business-api',
     module: 'whatsapp-business-api',
-    seo: { changefreq: 'monthly', priority: 0.8, lastmod: '2026-12-10' },
+    seo: { changefreq: 'monthly', priority: 0.8, lastmod: '2026-12-21' },
   },
   { path: '/compare', module: 'compare', seo: { changefreq: 'monthly', priority: 0.7, lastmod: '2026-12-10' } },
   { path: '/industries', module: 'industries', seo: { changefreq: 'monthly', priority: 0.8, lastmod: '2026-12-10' } },
@@ -95,7 +95,7 @@ export const PAGES = [
     seo: { changefreq: 'monthly', priority: 0.7, lastmod: '2026-12-10' },
   },
   { path: '/customers', module: 'customers', seo: { changefreq: 'monthly', priority: 0.7, lastmod: '2026-12-05' } },
-  { path: '/about', module: 'about', seo: { changefreq: 'yearly', priority: 0.6, lastmod: '2026-12-10' } },
+  { path: '/about', module: 'about', seo: { changefreq: 'yearly', priority: 0.6, lastmod: '2026-12-21' } },
   // Discoverability (2026-12-06): a free tool and WhatsApp guides, the page types every competitor ranks with.
   {
     path: '/whatsapp-link-generator',
@@ -107,7 +107,7 @@ export const PAGES = [
     path: '/guides/:guide',
     module: 'guides-guide',
     params: { guide: GUIDE_PAGES },
-    seo: { changefreq: 'monthly', priority: 0.7, lastmod: '2026-12-06' },
+    seo: { changefreq: 'monthly', priority: 0.7, lastmod: '2026-12-21' },
   },
 
   // Not in the sitemap: accounts, setup and administration.

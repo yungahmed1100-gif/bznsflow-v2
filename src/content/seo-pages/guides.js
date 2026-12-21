@@ -10,8 +10,20 @@
 // - greeting and away messages: the WhatsApp Business app's Business tools; menu names
 //   vary by app version, so the steps say so.
 // Examples are labelled illustrative and are never a client's messages.
+// Search Console gaps added 2026-12-21 (12-month export: "away, leave a message" was
+// ~410 impressions at position 8 with no page using the phrase). Checked that day:
+// - About: blog.whatsapp.com/reintroducing-about-an-improved-way-to-share-what-youre-up-to
+//   (20 Nov 2025; top of 1-1 chats and profile; expires after a day, timer and audience
+//   settable). No help page lists "Away, leave a message" as a preset, so none is claimed.
+// - greeting/away: faq.whatsapp.com/501866148528310 and /2565868990219715 (Tools tab;
+//   greeting to new customers and after 14 days; off while Meta Business Agent is
+//   connected; phone needs internet; steps given for Android and iOS only).
+// - Meta Verified: faq.whatsapp.com/3872729742954601 and /794517045178057 (four business
+//   plans, paid monthly, availability limited, prices may change, badge not assured and
+//   not permanent). No price is quoted.
 
 import clickToWhatsappAds from './guide-click-to-whatsapp-ads.js';
+import greeting from './guide-whatsapp-greeting-away-messages.js';
 
 /** The guides, in hub order. Longer guides live in their own guide-*.js module. */
 export const GUIDE_SLUGS = [
@@ -23,7 +35,7 @@ export const GUIDE_SLUGS = [
 
 const verification = {
   path: '/guides/whatsapp-business-verification',
-  updatedIso: '2026-12-06',
+  updatedIso: '2026-12-21',
   schema: 'article',
   related: [
     '/guides/whatsapp-message-templates',
@@ -34,10 +46,10 @@ const verification = {
   ar: {
     crumb: 'توثيق واتساب للأعمال',
     description:
-      'كيف تحصل على علامة التوثيق في واتساب للأعمال (العلامة الخضراء سابقاً): الشروط من Meta، وخطوات الطلب، والفرق بين التطبيق ومنصة واتساب للأعمال.',
-    seoTitle: 'توثيق واتساب للأعمال: كيف تحصل على العلامة الزرقاء؟ | BznsFlow',
+      'كيف تحصل على علامة التوثيق في واتساب (العلامة الخضراء سابقاً): الطلب لأرقام واتساب API، وما يتضمنه Meta Verified المدفوع، وشروط Meta.',
+    seoTitle: 'توثيق واتساب للأعمال: العلامة الزرقاء مجاناً أو Meta Verified',
     h1: 'توثيق واتساب للأعمال: كيف تحصل على علامة التوثيق؟',
-    updated: 'آخر تحديث: ٦ ديسمبر ٢٠٢٦',
+    updated: 'آخر تحديث: ٢١ ديسمبر ٢٠٢٦',
     lead: 'علامة التوثيق التي كانت تُعرف بالعلامة الخضراء تظهر اليوم بلون أزرق بجانب اسم النشاط. للأرقام المربوطة بمنصة واتساب للأعمال (واتساب API) تُسمّى حساب الأعمال الرسمي (Official Business Account)، وتمنحها Meta بعد طلب ومراجعة إذا تحققت شروط منها توثيق النشاط في Meta وتفعيل التحقق بخطوتين. أرقام تطبيق واتساب للأعمال لا تحصل على هذه الحالة، ولها مسار آخر هو اشتراك Meta Verified المدفوع حيث يتوفر.',
     facts: [
       'العلامة تظهر بجانب اسم النشاط في المحادثة وجهات الاتصال',
@@ -85,12 +97,38 @@ const verification = {
         links: [{ label: 'أنشئ رابط واتساب ورمز QR مجاناً', path: '/whatsapp-link-generator' }],
       },
       {
-        h: 'ماذا عن تطبيق واتساب للأعمال؟',
-        p: [
-          'حالة حساب الأعمال الرسمي خاصة بأرقام منصة واتساب للأعمال. لأرقام التطبيق توفّر Meta اشتراكاً مدفوعاً باسم Meta Verified في بعض الدول، يضيف علامة التوثيق ومزايا أخرى. تحقّق من توفّره وسعره من داخل تطبيقك، لأنهما يختلفان حسب الدولة.',
-          'إن كنت تفكر في ربط رقمك بالمنصة، اقرأ الفرق بين التطبيق وواتساب API أولاً.',
+        h: 'هل علامة التوثيق في واتساب مجانية؟',
+        p: ['هناك طريقان، واحد منهما فقط مدفوع.'],
+        table: {
+          head: ['', 'حساب الأعمال الرسمي', 'Meta Verified'],
+          rows: [
+            ['لمن', 'أرقام منصة واتساب للأعمال (واتساب API)', 'حسابات تطبيق واتساب للأعمال'],
+            ['التكلفة', 'لا تذكر Meta رسوماً للطلب', 'اشتراك شهري مدفوع'],
+            ['من يقرر', 'Meta بعد المراجعة', 'Meta، والاشتراك وحده لا يعني الحصول على العلامة'],
+            ['كيف تبدأ', 'Submit Request في مدير واتساب', 'الإعدادات أو أدوات الأعمال ثم Meta Verified في التطبيق'],
+          ],
+        },
+        p2: [
+          'تذكر واتساب أن الاشتراك في Meta Verified لا يمنحك العلامة تلقائياً، وأن العلامة ليست دائمة: قد تُزال إن لم يكتمل التوثيق.',
         ],
-        links: [{ label: 'ما هو واتساب API؟', path: '/whatsapp-business-api' }],
+        links: [{ label: 'واتساب: عن حسابات الأعمال الموثّقة', href: 'https://faq.whatsapp.com/794517045178057' }],
+      },
+      {
+        h: 'ماذا يتضمن Meta Verified لواتساب للأعمال، وكم سعره؟',
+        p: [
+          'تذكر واتساب أربع باقات من Meta Verified للأعمال: Business Standard وBusiness Plus وBusiness Premium وBusiness Max. كلها تشمل علامة التوثيق والحماية من انتحال الهوية ودعم Meta Verified. الباقات الأعلى تضيف أجهزة مرتبطة وقنوات موثّقة أكثر، وتشمل Business Plus وما فوقها الرسائل الجماعية للأعمال.',
+          'لا تنشر واتساب سعراً واحداً: قد تقتصر الباقات على بعض الأنشطة والدول، وتذكر أن الأسعار قد تتغير. لتعرف إن كانت متاحة لك وبكم:',
+        ],
+        list: [
+          'افتح تطبيق واتساب للأعمال.',
+          'اذهب إلى الإعدادات أو أدوات الأعمال.',
+          'اضغط Meta Verified. إن كان متاحاً لنشاطك تظهر الباقات وأسعارها هناك.',
+        ],
+        p2: ['وإن كنت تفكر في ربط رقمك بالمنصة بدلاً من ذلك، اقرأ الفرق بين التطبيق وواتساب API أولاً.'],
+        links: [
+          { label: 'واتساب: عن Meta Verified للأعمال', href: 'https://faq.whatsapp.com/3872729742954601' },
+          { label: 'ما هو واتساب API؟', path: '/whatsapp-business-api' },
+        ],
       },
       {
         h: 'كيف تساعدك BznsFlow؟',
@@ -109,6 +147,18 @@ const verification = {
         a: 'العلامة نفسها ما زالت موجودة لكن لونها اليوم أزرق. تصفها Meta بأنها علامة زرقاء بجانب اسم حساب الأعمال الرسمي.',
       },
       {
+        q: 'هل العلامة الخضراء في واتساب مجانية؟',
+        a: 'لأرقام منصة واتساب للأعمال تطلب حالة حساب الأعمال الرسمي من مدير واتساب، ولا تذكر Meta رسوماً لذلك. أما حسابات تطبيق واتساب للأعمال فتأتي العلامة فيها مع Meta Verified، وهو اشتراك شهري مدفوع.',
+      },
+      {
+        q: 'كم سعر Meta Verified في واتساب؟',
+        a: 'يختلف حسب الباقة والدولة، وتذكر واتساب أن الأسعار قد تتغير. افتح الإعدادات أو أدوات الأعمال في تطبيق واتساب للأعمال واضغط Meta Verified لترى الباقات المتاحة لك.',
+      },
+      {
+        q: 'لماذا لا يظهر Meta Verified في تطبيقي؟',
+        a: 'تذكر واتساب أن الباقات قد تقتصر على بعض الأنشطة والمواقع. حدّث التطبيق وابحث في الإعدادات أو أدوات الأعمال، وإن لم تجده فهو غير متاح لحسابك بعد.',
+      },
+      {
         q: 'هل يمكن توثيق رقم تطبيق واتساب للأعمال؟',
         a: 'لا تمنح Meta حالة حساب الأعمال الرسمي لأرقام التطبيق. لها اشتراك Meta Verified المدفوع حيث يتوفر.',
       },
@@ -124,11 +174,11 @@ const verification = {
   },
   en: {
     crumb: 'WhatsApp business verification',
-    seoTitle: 'WhatsApp green tick in 2026: how to get the verified badge',
+    seoTitle: 'WhatsApp green tick 2026: free badge vs paid Meta Verified',
     description:
-      'How to get the WhatsApp verified badge (formerly the green tick): Meta’s eligibility rules, how to request it, and how the app differs from the platform.',
+      'How to get the WhatsApp verified badge (the old green tick): the request for API numbers, what paid Meta Verified includes, and Meta’s rules.',
     h1: 'WhatsApp business verification: how to get the verified badge',
-    updated: 'Updated 6 December 2026',
+    updated: 'Updated 21 December 2026',
     lead: 'The verification badge once known as the green tick now shows as a blue checkmark beside a business’s name. For numbers on the WhatsApp Business Platform (the API) it is called an Official Business Account, and Meta grants it after a request and review if conditions are met, including business verification and two-step verification. WhatsApp Business app numbers cannot get this status; they have a separate route, the paid Meta Verified subscription, where it is available.',
     facts: [
       'The badge appears beside the business name in chats and contacts',
@@ -178,12 +228,46 @@ const verification = {
         links: [{ label: 'Create a free WhatsApp link and QR code', path: '/whatsapp-link-generator' }],
       },
       {
-        h: 'What about the WhatsApp Business app?',
-        p: [
-          'Official Business Account status is for numbers on the WhatsApp Business Platform. For app numbers, Meta offers a paid subscription called Meta Verified in some countries, which adds the badge and other features. Check availability and price inside your app, because both vary by country.',
-          'If you are thinking about moving your number to the platform, read how the app and the API differ first.',
+        h: 'Is the WhatsApp verified badge free?',
+        p: ['There are two routes, and only one of them is paid.'],
+        table: {
+          head: ['', 'Official Business Account', 'Meta Verified'],
+          rows: [
+            ['For', 'Numbers on the WhatsApp Business Platform (the API)', 'WhatsApp Business app accounts'],
+            ['Cost', 'Meta lists no fee for the request', 'Paid monthly subscription'],
+            ['Who decides', 'Meta, after a review', 'Meta; subscribing alone does not get you the badge'],
+            [
+              'How to start',
+              'Submit Request in WhatsApp Manager',
+              'Settings or Business tools, then Meta Verified, in the app',
+            ],
+          ],
+        },
+        p2: [
+          'WhatsApp says subscribing to Meta Verified does not by itself get you a verified badge, and that the badge is not permanent: it can be removed if verification is not completed.',
         ],
-        links: [{ label: 'What is the WhatsApp Business API?', path: '/whatsapp-business-api' }],
+        links: [
+          { label: 'WhatsApp: about verified business accounts', href: 'https://faq.whatsapp.com/794517045178057' },
+        ],
+      },
+      {
+        h: 'What does Meta Verified for WhatsApp Business include, and what does it cost?',
+        p: [
+          'WhatsApp lists four Meta Verified plans for businesses: Business Standard, Business Plus, Business Premium and Business Max. Each includes a verified badge, impersonation protection and Meta Verified support. Higher plans add more linked devices and verified channels, and Business Plus and above include business broadcasts.',
+          'WhatsApp does not publish one price: plans can be limited to some businesses and countries, and it says subscription prices may change. To see whether it is offered to you, and at what price:',
+        ],
+        list: [
+          'Open the WhatsApp Business app.',
+          'Go to Settings or Business tools.',
+          'Tap Meta Verified. If it is available for your business, the plans and prices are shown there.',
+        ],
+        p2: [
+          'If you are thinking about moving your number to the platform instead, read how the app and the API differ first.',
+        ],
+        links: [
+          { label: 'WhatsApp: about Meta Verified for Business', href: 'https://faq.whatsapp.com/3872729742954601' },
+          { label: 'What is the WhatsApp Business API?', path: '/whatsapp-business-api' },
+        ],
       },
       {
         h: 'How does BznsFlow help?',
@@ -200,6 +284,18 @@ const verification = {
       {
         q: 'Does the WhatsApp green tick still exist?',
         a: 'The badge still exists, but it is now blue. Meta describes it as a blue checkmark beside an Official Business Account’s name.',
+      },
+      {
+        q: 'Is the WhatsApp green tick free?',
+        a: 'For numbers on the WhatsApp Business Platform, you request Official Business Account status in WhatsApp Manager, and Meta lists no fee for it. For WhatsApp Business app accounts, the badge comes with Meta Verified, a paid monthly subscription.',
+      },
+      {
+        q: 'How much does Meta Verified cost on WhatsApp?',
+        a: 'It depends on the plan and the country, and WhatsApp says prices may change. Open Settings or Business tools in the WhatsApp Business app and tap Meta Verified to see the plans offered to you.',
+      },
+      {
+        q: 'Why don’t I see Meta Verified in my app?',
+        a: 'WhatsApp says the plans may be limited to some businesses and locations. Update the app and check Settings or Business tools; if it is not there, it is not offered to your account yet.',
       },
       {
         q: 'Can a WhatsApp Business app number be verified?',
@@ -432,163 +528,6 @@ const templates = {
       {
         q: 'Do I need templates in the WhatsApp Business app?',
         a: 'No. Approved templates are for the WhatsApp Business Platform (the API). The app has greeting messages, away messages and quick replies instead.',
-      },
-    ],
-  },
-};
-
-const greeting = {
-  path: '/guides/whatsapp-greeting-away-messages',
-  updatedIso: '2026-12-06',
-  schema: 'article',
-  related: ['/whatsapp-ai-assistant', '/whatsapp-link-generator', '/guides/whatsapp-message-templates', '/compare'],
-  ar: {
-    crumb: 'رسالة الترحيب والغياب في واتساب',
-    seoTitle: 'رسالة الترحيب والغياب في واتساب للأعمال مع أمثلة | BznsFlow',
-    description:
-      'كيف تفعّل رسالة الترحيب ورسالة الغياب والردود السريعة في تطبيق واتساب للأعمال، مع أمثلة عربية جاهزة، ومتى تحتاج مساعداً ذكياً بدلاً منها.',
-    h1: 'رسالة الترحيب ورسالة الغياب في واتساب للأعمال، مع أمثلة',
-    updated: 'آخر تحديث: ٦ ديسمبر ٢٠٢٦',
-    lead: 'تطبيق واتساب للأعمال فيه ثلاث أدوات رد مجانية: رسالة ترحيب تصل العميل عندما يراسلك، ورسالة غياب تُرسل في الأوقات التي تحددها، وردود سريعة تحفظ فيها إجاباتك المتكررة. تجدها في أدوات الأعمال داخل التطبيق. كلها نص ثابت: نفس الرد لكل عميل مهما كان سؤاله.',
-    facts: [
-      'الأدوات الثلاث مجانية داخل تطبيق واتساب للأعمال',
-      'تجدها في أدوات الأعمال (Business tools)، وقد يختلف اسم القائمة حسب إصدار التطبيق',
-      'تختار من يستلم الرسالة: الجميع، أو من ليسوا في جهات الاتصال، أو قائمة تحددها',
-      'رسالة الغياب يمكن جدولتها خارج ساعات العمل أو في وقت تحدده',
-    ],
-    sections: [
-      {
-        h: 'كيف أفعّل رسالة الترحيب في واتساب للأعمال؟',
-        list: [
-          'افتح تطبيق واتساب للأعمال، ثم الأدوات (Tools) أو الإعدادات ثم أدوات الأعمال.',
-          'اختر رسالة الترحيب (Greeting message) وفعّل إرسالها.',
-          'اكتب نص الرسالة، ثم اختر المستلمين، واحفظ.',
-        ],
-        p2: ['أسماء القوائم تختلف قليلاً بين أندرويد وآيفون وبين إصدارات التطبيق، فاتبع ما تراه على شاشتك.'],
-      },
-      {
-        h: 'كيف أفعّل رسالة الغياب؟',
-        list: [
-          'من أدوات الأعمال اختر رسالة الغياب (Away message) وفعّلها.',
-          'اكتب النص، ثم اختر الجدول: دائماً، أو وقت مخصص، أو خارج ساعات العمل المحددة في ملف نشاطك.',
-          'اختر المستلمين واحفظ.',
-        ],
-        p2: ['لاستخدام خيار "خارج ساعات العمل" أضف ساعات العمل في ملف النشاط أولاً.'],
-      },
-      {
-        h: 'مثال توضيحي: رسائل ترحيب وغياب جاهزة',
-        list: [
-          'ترحيب: "أهلاً بك في {اسم النشاط}! اكتب طلبك أو سؤالك، وسنرد عليك في أقرب وقت. لمعرفة الأسعار اكتب: الأسعار."',
-          'ترحيب لمتجر: "مرحباً بك! أرسل اسم المنتج أو صورته، وأخبرنا بولايتك لنؤكد التوصيل."',
-          'غياب: "شكراً لتواصلك مع {اسم النشاط}. نحن خارج ساعات العمل الآن، وسنرد عليك صباح الغد إن شاء الله."',
-          'غياب في عطلة: "مغلقون بمناسبة العيد ونعود يوم {التاريخ}. اترك رسالتك وسنرد عليك فور عودتنا."',
-        ],
-        p2: ['هذه أمثلة للتوضيح. استبدل ما بين القوسين بمعلومات نشاطك.'],
-      },
-      {
-        h: 'ما حدود الرد الآلي في التطبيق؟',
-        p: [
-          'رسائل الترحيب والغياب نص ثابت يُرسل كما هو. لا تجيب عن سؤال العميل الفعلي، ولا تسأله عن ميزانيته أو موقعه، ولا تحفظ تفاصيله في سجل. هي مناسبة عندما تكون الرسائل قليلة وترد عليها بنفسك سريعاً.',
-          'عندما تكثر الاستفسارات وتتكرر الأسئلة، يحتاج النشاط مساعداً يرد من معلوماته ويسأل أسئلة التأهيل. هذا ما تفعله ليلى على واتساب وإنستغرام، وتسلّمك المحادثة مع تفاصيل العميل.',
-        ],
-        links: [
-          { label: 'كيف ترد ليلى على واتساب', path: '/whatsapp-ai-assistant' },
-          { label: 'مقارنة الخيارات', path: '/compare' },
-        ],
-      },
-    ],
-    faq: [
-      {
-        q: 'هل رسالة الترحيب والغياب مجانية؟',
-        a: 'نعم. هي من أدوات تطبيق واتساب للأعمال المجانية.',
-      },
-      {
-        q: 'هل تعمل رسالة الغياب في تطبيق واتساب العادي؟',
-        a: 'لا. رسائل الترحيب والغياب والردود السريعة في تطبيق واتساب للأعمال فقط.',
-      },
-      {
-        q: 'هل يستطيع الرد الآلي في التطبيق الإجابة عن أسئلة العملاء؟',
-        a: 'لا. يرسل نصاً ثابتاً واحداً. للإجابة عن الأسئلة من معلومات نشاطك تحتاج مساعداً ذكياً مربوطاً بواتساب API.',
-      },
-      {
-        q: 'كيف أجعل العملاء يراسلونني أصلاً؟',
-        a: 'شارك رابط واتساب مباشراً أو رمز QR في إنستغرام وخرائط Google والمطبوعات، ويمكنك إنشاؤهما مجاناً من أداة BznsFlow.',
-      },
-    ],
-  },
-  en: {
-    crumb: 'WhatsApp greeting and away messages',
-    seoTitle: 'WhatsApp Business greeting and away messages: steps, examples',
-    description:
-      'How to turn on greeting messages, away messages and quick replies in the WhatsApp Business app, with ready examples, and when you need an AI assistant instead.',
-    h1: 'WhatsApp Business greeting and away messages, with examples',
-    updated: 'Updated 6 December 2026',
-    lead: 'The WhatsApp Business app has three free reply tools: a greeting message sent when a customer messages you, an away message sent at times you set, and quick replies that store your common answers. You find them under Business tools in the app. All three are fixed text: every customer gets the same reply, whatever they asked.',
-    facts: [
-      'All three tools are free in the WhatsApp Business app',
-      'They are under Business tools; the menu name can vary by app version',
-      'You choose who receives the message: everyone, people not in your contacts, or a list you pick',
-      'The away message can be scheduled outside business hours or at times you set',
-    ],
-    sections: [
-      {
-        h: 'How do I turn on a greeting message in WhatsApp Business?',
-        list: [
-          'Open the WhatsApp Business app, then Tools, or Settings and then Business tools.',
-          'Choose Greeting message and turn it on.',
-          'Write the message, choose the recipients and save.',
-        ],
-        p2: [
-          'Menu names differ slightly between Android, iPhone and app versions, so follow what you see on your screen.',
-        ],
-      },
-      {
-        h: 'How do I set an away message?',
-        list: [
-          'In Business tools, choose Away message and turn it on.',
-          'Write the message, then pick a schedule: always, a custom time, or outside the business hours in your profile.',
-          'Choose the recipients and save.',
-        ],
-        p2: ['To use "outside business hours", add your hours to your business profile first.'],
-      },
-      {
-        h: 'Illustrative examples: greeting and away messages to copy',
-        list: [
-          'Greeting: "Welcome to {business name}! Send your request or question and we will reply as soon as we can. For prices, type: prices."',
-          'Greeting for a shop: "Hello! Send the product name or a photo, and tell us your area so we can confirm delivery."',
-          'Away: "Thanks for contacting {business name}. We are outside working hours now and will reply tomorrow morning."',
-          'Holiday away: "We are closed for Eid and back on {date}. Leave your message and we will reply when we return."',
-        ],
-        p2: ['These are examples only. Replace the parts in brackets with your business details.'],
-      },
-      {
-        h: 'What are the limits of the app’s auto-replies?',
-        p: [
-          'Greeting and away messages are fixed text sent as written. They do not answer the customer’s actual question, ask about their budget or location, or save their details in a record. They work when messages are few and you reply quickly yourself.',
-          'When inquiries grow and the same questions repeat, a business needs an assistant that replies from its facts and asks the qualifying questions. That is what Layla does on WhatsApp and Instagram, and she hands you the chat with the customer’s details.',
-        ],
-        links: [
-          { label: 'How Layla answers on WhatsApp', path: '/whatsapp-ai-assistant' },
-          { label: 'Compare options', path: '/compare' },
-        ],
-      },
-    ],
-    faq: [
-      {
-        q: 'Are greeting and away messages free?',
-        a: 'Yes. They are free tools in the WhatsApp Business app.',
-      },
-      {
-        q: 'Do away messages work in regular WhatsApp?',
-        a: 'No. Greeting messages, away messages and quick replies are only in the WhatsApp Business app.',
-      },
-      {
-        q: 'Can the app’s auto-reply answer customer questions?',
-        a: 'No. It sends one fixed text. To answer questions from your business facts you need an AI assistant connected to the WhatsApp API.',
-      },
-      {
-        q: 'How do I get customers to message me in the first place?',
-        a: 'Share a direct WhatsApp link or QR code on Instagram, Google Maps and print. You can create both free with the BznsFlow tool.',
       },
     ],
   },

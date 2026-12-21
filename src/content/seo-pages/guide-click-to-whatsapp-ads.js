@@ -9,18 +9,22 @@
 // desktop and web are not supported; Oman (968) is its own market on the rate card;
 // 1,000 free service messages per number per month since 2026-10-01. Ad spend itself is
 // billed by Meta Ads separately. No reply-time or conversion claim is made.
+// Ad cost section added 2026-12-21 (Search Console: "whatsapp ad cost"). Checked that day:
+// whatsappbusiness.com/products/create-ads-that-click-to-whatsapp (Ads Manager, set your
+// budget, run at least seven days) and the Marketing API docs (daily or lifetime budget,
+// lifetime needs an end time). No ad price is quoted.
 export default {
   path: '/guides/click-to-whatsapp-ads',
-  updatedIso: '2026-12-06',
+  updatedIso: '2026-12-21',
   schema: 'article',
   related: ['/whatsapp-ai-assistant', '/guides/whatsapp-message-templates', '/whatsapp-link-generator', '/pricing'],
   ar: {
     crumb: 'إعلانات واتساب',
-    seoTitle: 'إعلانات واتساب: كيف تعمل وكم تكلّف رسائلها؟ | BznsFlow',
+    seoTitle: 'إعلانات واتساب: كم تكلّف وكيف تعمل ومتى تصبح الرسائل مجانية؟',
     description:
-      'دليل إعلانات النقر إلى واتساب من فيسبوك وإنستغرام: كيف تعمل، ومتى تصبح رسائلك مجانية لمدة تصل إلى 7 أيام بحسب Meta، وكيف تستفيد من كل محادثة تصلك.',
+      'كم تكلّف إعلانات النقر إلى واتساب، وكيف تنشئها على فيسبوك وإنستغرام، ومتى تجعل Meta ردودك على واتساب مجانية لمدة تصل إلى 7 أيام.',
     h1: 'إعلانات واتساب: كيف تعمل، ومتى تصبح رسائلك مجانية؟',
-    updated: 'آخر تحديث: ٦ ديسمبر ٢٠٢٦',
+    updated: 'آخر تحديث: ٢١ ديسمبر ٢٠٢٦',
     lead: 'إعلانات النقر إلى واتساب (Click to WhatsApp) إعلانات على فيسبوك وإنستغرام يفتح زرها محادثة واتساب مع نشاطك مباشرة. تدفع لـMeta ثمن الإعلان نفسه، أما الرسائل فلها ميزة: إذا راسلك العميل من الإعلان عبر تطبيق الهاتف ورددت عليه خلال 24 ساعة، فردّك مجاني ويفتح نافذة دخول مجانية تصل إلى 7 أيام لا تحتسب فيها Meta رسائلك إليه. هذه الميزة لأرقام منصة واتساب للأعمال (واتساب API).',
     facts: [
       'الإعلان يظهر في فيسبوك وإنستغرام، وزره يفتح محادثة واتساب',
@@ -40,6 +44,24 @@ export default {
         ],
         p2: [
           'أسماء الخطوات في مدير الإعلانات تتغير من وقت لآخر، لكن الفكرة واحدة: الإعلان وجهته محادثة واتساب بدلاً من موقع أو نموذج.',
+        ],
+      },
+      {
+        h: 'كم تكلّف إعلانات النقر إلى واتساب؟',
+        p: [
+          'لا يوجد سعر ثابت. أنت تحدد الميزانية في مدير الإعلانات (Ads Manager)، يومية أو ميزانية إجمالية بتاريخ انتهاء، وتحاسبك Meta على الإعلان عبر Meta Ads. تكلفة كل محادثة تختلف حسب جمهورك وإعلانك، فابدأ بميزانية صغيرة وقارن الحملات بعدد الاستفسارات التي تجلبها.',
+          'التكلفة من جزأين:',
+        ],
+        list: [
+          'الإعلان: ميزانيتك، وتحاسبك عليها Meta Ads.',
+          'الرسائل: العميل لا يدفع شيئاً ليراسلك. ردودك مجانية داخل النافذة المشروحة أدناه، وخارجها تحتسب Meta كل رسالة على منصة واتساب للأعمال.',
+        ],
+        p2: ['توصي واتساب بتشغيل الإعلان سبعة أيام على الأقل للحصول على أفضل نتيجة.'],
+        links: [
+          {
+            label: 'واتساب: إنشاء إعلانات النقر إلى واتساب',
+            href: 'https://whatsappbusiness.com/products/create-ads-that-click-to-whatsapp/',
+          },
         ],
       },
       {
@@ -90,6 +112,10 @@ export default {
         a: 'لا. ثمن الإعلان يُدفع لـMeta. لكن ردّك على العميل الذي راسلك من الإعلان خلال 24 ساعة مجاني، ويفتح نافذة تصل إلى 7 أيام لا تُحتسب فيها رسائلك إليه.',
       },
       {
+        q: 'كم سعر إعلان واتساب؟',
+        a: 'أنت تحدد الميزانية في مدير الإعلانات، يومية أو للحملة كاملة، ولا يوجد سعر ثابت. رسائل واتساب تُحتسب منفصلة، والردود داخل نافذة الدخول المجانية لا تكلّف شيئاً.',
+      },
+      {
         q: 'هل تعمل النافذة المجانية إذا راسلني العميل من واتساب ويب؟',
         a: 'لا. بحسب Meta، تعمل عندما يراسلك العميل من تطبيق واتساب على أندرويد أو آيفون فقط.',
       },
@@ -105,11 +131,11 @@ export default {
   },
   en: {
     crumb: 'Click-to-WhatsApp ads',
-    seoTitle: 'Click-to-WhatsApp ads: how they work and what messages cost',
+    seoTitle: 'Click-to-WhatsApp ads: cost, setup and the free 7-day window',
     description:
-      'A guide to click-to-WhatsApp ads on Facebook and Instagram: how they work, when Meta makes your replies free for up to 7 days, and how to use every chat.',
+      'What click-to-WhatsApp ads cost, how to set them up on Facebook and Instagram, and when Meta makes your WhatsApp replies free for up to 7 days.',
     h1: 'Click-to-WhatsApp ads: how they work, and when messages are free',
-    updated: 'Updated 6 December 2026',
+    updated: 'Updated 21 December 2026',
     lead: 'Click-to-WhatsApp ads are Facebook and Instagram ads whose button opens a WhatsApp chat with your business. You pay Meta for the ad itself, and the messages get a benefit: if a customer messages you from the ad on the phone app and you reply within 24 hours, your reply is free and opens a free entry point window of up to 7 days in which Meta does not charge for your messages to them. The benefit applies to numbers on the WhatsApp Business Platform (the API).',
     facts: [
       'The ad runs on Facebook and Instagram, and its button opens a WhatsApp chat',
@@ -129,6 +155,24 @@ export default {
         ],
         p2: [
           'Step names in Ads Manager change from time to time, but the idea is the same: the ad’s destination is a WhatsApp chat instead of a website or a form.',
+        ],
+      },
+      {
+        h: 'How much do click-to-WhatsApp ads cost?',
+        p: [
+          'There is no fixed price. You choose the budget in Ads Manager, either a daily budget or a lifetime budget with an end date, and Meta bills the ad through Meta Ads. What each chat ends up costing varies with your audience and your ad, so start small and compare campaigns by the inquiries they bring.',
+          'The cost has two parts:',
+        ],
+        list: [
+          'The ad: your budget, billed by Meta Ads.',
+          'The messages: customers never pay to message you. Your replies are free inside the window explained below; outside it, Meta charges per message on the WhatsApp Business Platform.',
+        ],
+        p2: ['WhatsApp recommends running an ad for at least seven days for best results.'],
+        links: [
+          {
+            label: 'WhatsApp: create ads that click to WhatsApp',
+            href: 'https://whatsappbusiness.com/products/create-ads-that-click-to-whatsapp/',
+          },
         ],
       },
       {
@@ -177,6 +221,10 @@ export default {
       {
         q: 'Are click-to-WhatsApp ads free?',
         a: 'No. You pay Meta for the ad. But replying within 24 hours to a customer who messaged you from the ad is free, and opens a window of up to 7 days in which your messages to them are not charged.',
+      },
+      {
+        q: 'How much does a WhatsApp ad cost?',
+        a: 'There is no fixed price: you set the budget yourself in Ads Manager, daily or for the whole campaign. WhatsApp messages are billed separately, and replies inside the free entry point window cost nothing.',
       },
       {
         q: 'Does the free window apply if the customer uses WhatsApp Web?',

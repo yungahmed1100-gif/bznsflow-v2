@@ -187,7 +187,7 @@ No. Catalyst is OMR 12 a month and covers WhatsApp, Instagram or both.
 
 ## What is the WhatsApp Business API, and when do you need it?
 
-URL: https://www.bznsflowai.com/en/whatsapp-business-api · Updated 5 December 2026
+URL: https://www.bznsflowai.com/en/whatsapp-business-api · Updated 21 December 2026
 
 The WhatsApp Business API (Meta’s WhatsApp Business Platform, also called the Cloud API) is Meta’s official way to connect a WhatsApp Business number to software instead of replying by hand in the app. You need it when you want an AI assistant or a system to answer customers, several people to work from one number, or conversations saved as customer records. There is nothing to download: you connect through Meta or a Meta-approved provider.
 
@@ -197,17 +197,21 @@ The WhatsApp Business API (Meta’s WhatsApp Business Platform, also called the 
 - Outside that window you need a message template approved by Meta
 - Meta charges per message, by message type and country
 
-### WhatsApp Business app vs WhatsApp Business API: what is the difference?
+### WhatsApp vs WhatsApp Business app vs WhatsApp Business API: what is the difference?
 
-|  | WhatsApp Business app | WhatsApp Business API |
-| --- | --- | --- |
-| How you use it | An app on your phone or the web | Connected to a system or software |
-| Replies | By hand, with fixed quick replies | Automatic or by hand from a dashboard |
-| Connect your own AI assistant | No | Yes, through a provider that builds on it |
-| Meta’s cost | Free | Per message, by type and country |
-| Setup | Download the app | Sign up through Meta or an approved provider |
+|  | WhatsApp | WhatsApp Business app | WhatsApp Business API |
+| --- | --- | --- | --- |
+| Built for | Personal chats | Talking to customers | Connecting a business number to software |
+| How you use it | An app on your phone or the web | An app on your phone or the web | Connected to a system or software |
+| Business profile | No | Yes | Yes |
+| Replies | By hand | By hand, with fixed greeting, away and quick replies | Automatic or by hand from a dashboard |
+| Connect your own AI assistant | No | No | Yes, through a provider that builds on it |
+| Meta’s cost | Free | Free | Per message, by type and country |
+| Setup | Download the app | Download a separate app | Sign up through Meta or an approved provider |
 
-The app suits one person answering a modest number of messages. The API suits a business that wants every inquiry answered to the same standard, with the data kept organised.
+WhatsApp says regular WhatsApp is built for personal communication and the Business app for talking to customers. The app suits one person answering a modest number of messages. The API suits a business that wants every inquiry answered to the same standard, with the data kept organised.
+
+[Greeting and away messages in the Business app](https://www.bznsflowai.com/en/guides/whatsapp-greeting-away-messages)
 
 ### What is the WhatsApp 24-hour window?
 
@@ -237,6 +241,9 @@ BznsFlow has been a Meta Verified Tech Provider since September 2026. Numbers ar
 
 **What is the WhatsApp Business API?**
 It is Meta’s official way to connect a WhatsApp Business number to software, so an AI assistant or a whole team can answer customers from one dashboard.
+
+**What is the difference between WhatsApp and WhatsApp Business?**
+WhatsApp is built for personal chats. WhatsApp Business is a separate free app for talking to customers, with a business profile and tools such as greeting messages, away messages and quick replies.
 
 **Is the WhatsApp Business API free?**
 No. The WhatsApp Business app is free; on the API, Meta charges per message by type and country, with a monthly free allowance for service messages.
@@ -596,7 +603,7 @@ We do not promise that. Results depend on your business, inquiry volume and setu
 
 ## About BznsFlow
 
-URL: https://www.bznsflowai.com/en/about · Updated 5 December 2026
+URL: https://www.bznsflowai.com/en/about · Updated 21 December 2026
 
 BznsFlow builds and runs AI and automation for small and medium businesses in Oman and the GCC. Its core service, Catalyst, puts Layla on WhatsApp and Instagram: she answers inquiries from the business facts you approve, asks your qualifying questions and hands you the conversation and customer record.
 
@@ -624,7 +631,11 @@ We do not promise guaranteed sales or claim that AI replaces your team. What we 
 
 Meta verified BznsFlow as a Tech Provider on 16 September 2026 and approved advanced WhatsApp messaging and management access. It means your number is connected through Meta’s official signup, and the WhatsApp account stays owned by your business.
 
-[The WhatsApp Business API explained](https://www.bznsflowai.com/en/whatsapp-business-api)
+In Meta’s terms, a Tech Provider builds on the WhatsApp Business Platform and onboards client businesses through Meta’s Embedded Signup. To become one, a company must verify its business with Meta and pass App Review for advanced access to WhatsApp messaging and management. Its clients pay Meta for messages with their own payment method.
+
+It is a different thing from Meta Verified, the paid subscription that adds a verified badge to a business’s own account, and from Meta Business Partner status, which Solution Partners and Tech Partners hold.
+
+[The WhatsApp Business API explained](https://www.bznsflowai.com/en/whatsapp-business-api) · [Meta: becoming a Tech Provider](https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/get-started-for-tech-providers)
 
 ### How can you reach us?
 
@@ -642,6 +653,9 @@ Layla is BznsFlow’s AI assistant. She answers customer inquiries on WhatsApp a
 
 **Where does BznsFlow operate?**
 We serve businesses in Oman and the GCC, in Arabic and English.
+
+**Is there a Meta Tech Provider badge?**
+Meta’s documentation does not describe a badge for Tech Providers, and it lists them as not Meta Business Partners, unlike Solution Partners and Tech Partners. What a Tech Provider has is a business verified by Meta and approved WhatsApp access, which BznsFlow received in September 2026.
 
 ---
 
@@ -719,7 +733,7 @@ The BznsFlow team, a Meta Verified Tech Provider in Oman. We check every fact ag
 
 ## Click-to-WhatsApp ads: how they work, and when messages are free
 
-URL: https://www.bznsflowai.com/en/guides/click-to-whatsapp-ads · Updated 6 December 2026
+URL: https://www.bznsflowai.com/en/guides/click-to-whatsapp-ads · Updated 21 December 2026
 
 Click-to-WhatsApp ads are Facebook and Instagram ads whose button opens a WhatsApp chat with your business. You pay Meta for the ad itself, and the messages get a benefit: if a customer messages you from the ad on the phone app and you reply within 24 hours, your reply is free and opens a free entry point window of up to 7 days in which Meta does not charge for your messages to them. The benefit applies to numbers on the WhatsApp Business Platform (the API).
 
@@ -737,6 +751,19 @@ Click-to-WhatsApp ads are Facebook and Instagram ads whose button opens a WhatsA
 4. You or your assistant reply in WhatsApp.
 
 Step names in Ads Manager change from time to time, but the idea is the same: the ad’s destination is a WhatsApp chat instead of a website or a form.
+
+### How much do click-to-WhatsApp ads cost?
+
+There is no fixed price. You choose the budget in Ads Manager, either a daily budget or a lifetime budget with an end date, and Meta bills the ad through Meta Ads. What each chat ends up costing varies with your audience and your ad, so start small and compare campaigns by the inquiries they bring.
+
+The cost has two parts:
+
+1. The ad: your budget, billed by Meta Ads.
+2. The messages: customers never pay to message you. Your replies are free inside the window explained below; outside it, Meta charges per message on the WhatsApp Business Platform.
+
+WhatsApp recommends running an ad for at least seven days for best results.
+
+[WhatsApp: create ads that click to WhatsApp](https://whatsappbusiness.com/products/create-ads-that-click-to-whatsapp/)
 
 ### When are WhatsApp messages free after an ad?
 
@@ -769,6 +796,9 @@ Layla replies to WhatsApp inquiries from the facts you approve, asks the qualify
 **Are click-to-WhatsApp ads free?**
 No. You pay Meta for the ad. But replying within 24 hours to a customer who messaged you from the ad is free, and opens a window of up to 7 days in which your messages to them are not charged.
 
+**How much does a WhatsApp ad cost?**
+There is no fixed price: you set the budget yourself in Ads Manager, daily or for the whole campaign. WhatsApp messages are billed separately, and replies inside the free entry point window cost nothing.
+
 **Does the free window apply if the customer uses WhatsApp Web?**
 No. According to Meta, it applies only when the customer messages you from the WhatsApp app on Android or iPhone.
 
@@ -782,7 +812,7 @@ Write a different greeting or pre-filled message for each campaign, so the first
 
 ## WhatsApp business verification: how to get the verified badge
 
-URL: https://www.bznsflowai.com/en/guides/whatsapp-business-verification · Updated 6 December 2026
+URL: https://www.bznsflowai.com/en/guides/whatsapp-business-verification · Updated 21 December 2026
 
 The verification badge once known as the green tick now shows as a blue checkmark beside a business’s name. For numbers on the WhatsApp Business Platform (the API) it is called an Official Business Account, and Meta grants it after a request and review if conditions are met, including business verification and two-step verification. WhatsApp Business app numbers cannot get this status; they have a separate route, the paid Meta Verified subscription, where it is available.
 
@@ -821,13 +851,34 @@ Meta says a number that is not an Official Business Account does not appear in W
 
 [Create a free WhatsApp link and QR code](https://www.bznsflowai.com/en/whatsapp-link-generator)
 
-### What about the WhatsApp Business app?
+### Is the WhatsApp verified badge free?
 
-Official Business Account status is for numbers on the WhatsApp Business Platform. For app numbers, Meta offers a paid subscription called Meta Verified in some countries, which adds the badge and other features. Check availability and price inside your app, because both vary by country.
+There are two routes, and only one of them is paid.
 
-If you are thinking about moving your number to the platform, read how the app and the API differ first.
+|  | Official Business Account | Meta Verified |
+| --- | --- | --- |
+| For | Numbers on the WhatsApp Business Platform (the API) | WhatsApp Business app accounts |
+| Cost | Meta lists no fee for the request | Paid monthly subscription |
+| Who decides | Meta, after a review | Meta; subscribing alone does not get you the badge |
+| How to start | Submit Request in WhatsApp Manager | Settings or Business tools, then Meta Verified, in the app |
 
-[What is the WhatsApp Business API?](https://www.bznsflowai.com/en/whatsapp-business-api)
+WhatsApp says subscribing to Meta Verified does not by itself get you a verified badge, and that the badge is not permanent: it can be removed if verification is not completed.
+
+[WhatsApp: about verified business accounts](https://faq.whatsapp.com/794517045178057)
+
+### What does Meta Verified for WhatsApp Business include, and what does it cost?
+
+WhatsApp lists four Meta Verified plans for businesses: Business Standard, Business Plus, Business Premium and Business Max. Each includes a verified badge, impersonation protection and Meta Verified support. Higher plans add more linked devices and verified channels, and Business Plus and above include business broadcasts.
+
+WhatsApp does not publish one price: plans can be limited to some businesses and countries, and it says subscription prices may change. To see whether it is offered to you, and at what price:
+
+1. Open the WhatsApp Business app.
+2. Go to Settings or Business tools.
+3. Tap Meta Verified. If it is available for your business, the plans and prices are shown there.
+
+If you are thinking about moving your number to the platform instead, read how the app and the API differ first.
+
+[WhatsApp: about Meta Verified for Business](https://faq.whatsapp.com/3872729742954601) · [What is the WhatsApp Business API?](https://www.bznsflowai.com/en/whatsapp-business-api)
 
 ### How does BznsFlow help?
 
@@ -839,6 +890,15 @@ BznsFlow is a Meta Verified Tech Provider. We connect your number through Meta�
 
 **Does the WhatsApp green tick still exist?**
 The badge still exists, but it is now blue. Meta describes it as a blue checkmark beside an Official Business Account’s name.
+
+**Is the WhatsApp green tick free?**
+For numbers on the WhatsApp Business Platform, you request Official Business Account status in WhatsApp Manager, and Meta lists no fee for it. For WhatsApp Business app accounts, the badge comes with Meta Verified, a paid monthly subscription.
+
+**How much does Meta Verified cost on WhatsApp?**
+It depends on the plan and the country, and WhatsApp says prices may change. Open Settings or Business tools in the WhatsApp Business app and tap Meta Verified to see the plans offered to you.
+
+**Why don’t I see Meta Verified in my app?**
+WhatsApp says the plans may be limited to some businesses and locations. Update the app and check Settings or Business tools; if it is not there, it is not offered to your account yet.
 
 **Can a WhatsApp Business app number be verified?**
 Meta does not grant Official Business Account status to app numbers. They can use the paid Meta Verified subscription where it is available.
@@ -925,30 +985,60 @@ No. Approved templates are for the WhatsApp Business Platform (the API). The app
 
 ## WhatsApp Business greeting and away messages, with examples
 
-URL: https://www.bznsflowai.com/en/guides/whatsapp-greeting-away-messages · Updated 6 December 2026
+URL: https://www.bznsflowai.com/en/guides/whatsapp-greeting-away-messages · Updated 21 December 2026
 
-The WhatsApp Business app has three free reply tools: a greeting message sent when a customer messages you, an away message sent at times you set, and quick replies that store your common answers. You find them under Business tools in the app. All three are fixed text: every customer gets the same reply, whatever they asked.
+The WhatsApp Business app has three free reply tools: a greeting message sent when a customer messages you, an away message sent at times you set, and quick replies that store your common answers. You find them in the Tools tab of the app on your phone. All three are fixed text: every customer gets the same reply, whatever they asked. If you came here because you saw “Away, leave a message” in a chat, that is a status, explained in the first section.
 
 - All three tools are free in the WhatsApp Business app
-- They are under Business tools; the menu name can vary by app version
+- They are in the Tools tab, or under Business tools in older versions
 - You choose who receives the message: everyone, people not in your contacts, or a list you pick
 - The away message can be scheduled outside business hours or at times you set
 
+### What does “Away, leave a message” mean on WhatsApp?
+
+When “Away, leave a message” appears at the top of a chat or on someone’s profile, it is their About: a short status of a few words and an emoji. WhatsApp brought About back in November 2025 and shows it at the top of one-to-one chats and on profiles. It means the person or business is not available right now. You can still send your message, and they will see it when they are back.
+
+An About lasts one day unless its owner chooses a longer timer, and its owner decides who can see it. If the same words arrive as a reply after you write to a business, that is different: it is the business’s away message, an automatic reply set up in the WhatsApp Business app as shown below.
+
+1. To show it yourself: open WhatsApp Settings and tap Set About.
+2. Type “Away, leave a message” and add an emoji, such as 🌙.
+3. Choose how long it shows, then choose who can see it in your privacy settings.
+
+An About does not reply to anyone. If customers write to your business while you are away, an away message is what answers them.
+
+[WhatsApp’s announcement of About](https://blog.whatsapp.com/reintroducing-about-an-improved-way-to-share-what-youre-up-to)
+
 ### How do I turn on a greeting message in WhatsApp Business?
 
-1. Open the WhatsApp Business app, then Tools, or Settings and then Business tools.
-2. Choose Greeting message and turn it on.
+1. Open the WhatsApp Business app on your phone and go to the Tools tab. In older versions, go to Settings, then Business tools.
+2. Tap Greeting message and turn on Send greeting message.
 3. Write the message, choose the recipients and save.
 
-Menu names differ slightly between Android, iPhone and app versions, so follow what you see on your screen.
+WhatsApp sends the greeting to new customers, and to customers who message you after 14 days without a conversation. Menu names differ slightly between Android, iPhone and app versions, so follow what you see on your screen.
 
 ### How do I set an away message?
 
-1. In Business tools, choose Away message and turn it on.
-2. Write the message, then pick a schedule: always, a custom time, or outside the business hours in your profile.
+1. In the Tools tab, tap Away message and turn on Send away message.
+2. Write the message, then pick a schedule: always send, a custom schedule, or outside the business hours in your profile.
 3. Choose the recipients and save.
 
-To use "outside business hours", add your hours to your business profile first.
+To use "outside business hours", add your hours to your business profile first. WhatsApp also says your phone needs an internet connection for away messages to be sent.
+
+### Can I set greeting and away messages from WhatsApp Web or desktop?
+
+WhatsApp’s help pages give the steps for the WhatsApp Business app on Android and iPhone only, and do not describe them for WhatsApp Web or the desktop app. If you cannot find greeting or away messages on your computer, set them up on your phone, then keep replying to customers from WhatsApp Web or desktop as usual.
+
+[WhatsApp help on away messages](https://faq.whatsapp.com/2565868990219715)
+
+### Why can’t I see the Tools tab or the greeting message option?
+
+These are the usual reasons:
+
+1. You are using regular WhatsApp. Greeting and away messages exist only in WhatsApp Business, a separate free app.
+2. Your app is an older version. Look under Settings, then Business tools, or update the app.
+3. You are on WhatsApp Web or desktop. Use the app on your phone.
+4. Meta Business Agent is connected to your account. WhatsApp turns greeting messages off while it is connected.
+5. A customer did not get your greeting. It goes only to new customers, to customers who return after 14 days without a conversation, and to the recipients you chose.
 
 ### Illustrative examples: greeting and away messages to copy
 
@@ -956,6 +1046,8 @@ To use "outside business hours", add your hours to your business profile first.
 2. Greeting for a shop: "Hello! Send the product name or a photo, and tell us your area so we can confirm delivery."
 3. Away: "Thanks for contacting {business name}. We are outside working hours now and will reply tomorrow morning."
 4. Holiday away: "We are closed for Eid and back on {date}. Leave your message and we will reply when we return."
+5. Short away: "Away right now. Leave a message and we will reply by {time}."
+6. Away with a next step: "We are away until {time}. Leave your name and what you need, and we will reply first thing. For urgent orders, call {number}."
 
 These are examples only. Replace the parts in brackets with your business details.
 
@@ -968,6 +1060,12 @@ When inquiries grow and the same questions repeat, a business needs an assistant
 [How Layla answers on WhatsApp](https://www.bznsflowai.com/en/whatsapp-ai-assistant) · [Compare options](https://www.bznsflowai.com/en/compare)
 
 ### Frequently asked questions
+
+**What does “Away, leave a message” mean on WhatsApp?**
+It is usually an About, the short status WhatsApp shows at the top of chats and on profiles. It means the person or business is unavailable right now, and you can still send your message.
+
+**Can I set an away message on WhatsApp Web?**
+WhatsApp’s help pages describe away messages in the WhatsApp Business phone app only. Set it up on your phone; you can keep chatting from WhatsApp Web.
 
 **Are greeting and away messages free?**
 Yes. They are free tools in the WhatsApp Business app.
@@ -1190,7 +1288,7 @@ URL: https://www.bznsflowai.com/instagram-ai-assistant · آخر تحديث: ٥ 
 
 ## ما هو واتساب API للأعمال، ومتى تحتاجه؟
 
-URL: https://www.bznsflowai.com/whatsapp-business-api · آخر تحديث: ٥ ديسمبر ٢٠٢٦
+URL: https://www.bznsflowai.com/whatsapp-business-api · آخر تحديث: ٢١ ديسمبر ٢٠٢٦
 
 واتساب API (منصة WhatsApp Business، وتُسمّى Cloud API) هي الطريقة الرسمية من Meta لربط رقم واتساب للأعمال ببرنامج أو نظام، بدل الرد يدوياً من التطبيق. تحتاجها عندما تريد أن يرد مساعد ذكي أو نظام على عملائك، أو أن يعمل عدة أشخاص على نفس الرقم، أو أن تُحفظ المحادثات في سجل عملاء. لا يوجد "تحميل" لواتساب API: يتم الربط عبر مزوّد معتمد من Meta.
 
@@ -1200,17 +1298,21 @@ URL: https://www.bznsflowai.com/whatsapp-business-api · آخر تحديث: ٥ �
 - خارج هذه النافذة يلزم قالب رسالة توافق عليه Meta
 - تحتسب Meta رسومها لكل رسالة حسب نوعها والبلد
 
-### ما الفرق بين تطبيق واتساب للأعمال وواتساب API؟
+### ما الفرق بين واتساب العادي وتطبيق واتساب للأعمال وواتساب API؟
 
-|  | تطبيق واتساب للأعمال | واتساب API |
-| --- | --- | --- |
-| طريقة الاستخدام | تطبيق على الهاتف أو الويب | ربط بنظام أو برنامج |
-| الرد | يدوي، مع ردود سريعة ثابتة | آلي أو يدوي من لوحة النظام |
-| ربط مساعد ذكي خاص بنشاطك | لا | نعم، عبر مزوّد يبني عليه |
-| التكلفة من Meta | مجاني | رسوم لكل رسالة حسب النوع والبلد |
-| الإعداد | تنزيل التطبيق | تسجيل عبر Meta أو مزوّد معتمد |
+|  | واتساب العادي | تطبيق واتساب للأعمال | واتساب API |
+| --- | --- | --- | --- |
+| مصمّم لـ | المحادثات الشخصية | التواصل مع العملاء | ربط رقم النشاط ببرنامج |
+| طريقة الاستخدام | تطبيق على الهاتف أو الويب | تطبيق على الهاتف أو الويب | ربط بنظام أو برنامج |
+| ملف النشاط التجاري | لا | نعم | نعم |
+| الرد | يدوي | يدوي، مع ترحيب وغياب وردود سريعة ثابتة | آلي أو يدوي من لوحة النظام |
+| ربط مساعد ذكي خاص بنشاطك | لا | لا | نعم، عبر مزوّد يبني عليه |
+| التكلفة من Meta | مجاني | مجاني | رسوم لكل رسالة حسب النوع والبلد |
+| الإعداد | تنزيل التطبيق | تنزيل تطبيق منفصل | تسجيل عبر Meta أو مزوّد معتمد |
 
-التطبيق مناسب عندما يرد شخص واحد على عدد محدود من الرسائل. واتساب API مناسب عندما تريد أن يُرد على كل استفسار بنفس الجودة، وأن تبقى البيانات منظّمة.
+تذكر واتساب أن التطبيق العادي مصمّم للتواصل الشخصي، وتطبيق الأعمال للتواصل مع العملاء. التطبيق مناسب عندما يرد شخص واحد على عدد محدود من الرسائل. واتساب API مناسب عندما تريد أن يُرد على كل استفسار بنفس الجودة، وأن تبقى البيانات منظّمة.
+
+[رسالة الترحيب والغياب في تطبيق الأعمال](https://www.bznsflowai.com/guides/whatsapp-greeting-away-messages)
 
 ### ما هي نافذة الـ24 ساعة في واتساب؟
 
@@ -1240,6 +1342,9 @@ BznsFlow مزوّد تقني موثّق من Meta (Meta Verified Tech Provider) 
 
 **ما هو واتساب API؟**
 هو الطريقة الرسمية من Meta لربط رقم واتساب للأعمال ببرنامج أو نظام، ليرد مساعد ذكي أو فريق كامل على العملاء من لوحة واحدة.
+
+**ما الفرق بين واتساب وواتساب للأعمال؟**
+واتساب العادي مصمّم للمحادثات الشخصية. واتساب للأعمال تطبيق مجاني منفصل للتواصل مع العملاء، فيه ملف للنشاط وأدوات مثل رسالة الترحيب ورسالة الغياب والردود السريعة.
 
 **هل واتساب API مجاني؟**
 لا. تطبيق واتساب للأعمال مجاني، أما واتساب API فتحتسب Meta رسوماً لكل رسالة حسب نوعها والبلد، مع حصة مجانية شهرية لرسائل الخدمة.
@@ -1599,7 +1704,7 @@ URL: https://www.bznsflowai.com/customers · آخر تحديث: ٥ ديسمبر 
 
 ## عن BznsFlow
 
-URL: https://www.bznsflowai.com/about · آخر تحديث: ٥ ديسمبر ٢٠٢٦
+URL: https://www.bznsflowai.com/about · آخر تحديث: ٢١ ديسمبر ٢٠٢٦
 
 BznsFlow تبني وتشغّل الذكاء الاصطناعي والأتمتة للأعمال الصغيرة والمتوسطة في عُمان والخليج. خدمتها الأساسية كاتاليست: ليلى ترد على استفسارات واتساب وإنستغرام من معلومات النشاط المعتمدة، وتسأل أسئلة التأهيل، وتسلّم صاحب العمل المحادثة وسجل العميل.
 
@@ -1627,7 +1732,11 @@ BznsFlow تبني وتشغّل الذكاء الاصطناعي والأتمتة 
 
 وثّقت Meta نشاط BznsFlow كمزوّد تقني في 16 سبتمبر 2026، ووافقت على صلاحيات المراسلة والإدارة المتقدمة لواتساب. هذا يعني أن ربط رقمك يتم عبر تسجيل Meta الرسمي، ويبقى حساب واتساب ملكاً لنشاطك.
 
-[شرح واتساب API](https://www.bznsflowai.com/whatsapp-business-api)
+بحسب Meta، المزوّد التقني (Tech Provider) شركة تبني على منصة واتساب للأعمال وتربط الأنشطة التجارية عبر التسجيل المضمّن من Meta (Embedded Signup). ولتصبح الشركة مزوّداً تقنياً يجب أن توثّق نشاطها لدى Meta وتجتاز مراجعة التطبيق (App Review) لصلاحيات المراسلة والإدارة المتقدمة. ويدفع عملاؤها رسوم الرسائل لـMeta بوسيلة الدفع الخاصة بهم.
+
+وهذا يختلف عن Meta Verified، الاشتراك المدفوع الذي يضيف علامة التوثيق لحساب النشاط نفسه، ويختلف عن صفة شريك أعمال Meta (Meta Business Partner) التي يحملها شركاء الحلول والشركاء التقنيون (Tech Partners).
+
+[شرح واتساب API](https://www.bznsflowai.com/whatsapp-business-api) · [Meta: كيف تصبح مزوّداً تقنياً](https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/get-started-for-tech-providers)
 
 ### كيف تتواصل معنا؟
 
@@ -1645,6 +1754,9 @@ BznsFlow تبني وتشغّل الذكاء الاصطناعي والأتمتة 
 
 **أين تعمل BznsFlow؟**
 نخدم الأعمال في عُمان ودول الخليج، بالعربية والإنجليزية.
+
+**هل توجد شارة للمزوّد التقني من Meta؟**
+لا تذكر وثائق Meta شارة للمزوّدين التقنيين، وتصنّفهم على أنهم ليسوا شركاء أعمال Meta، بخلاف شركاء الحلول والشركاء التقنيين. ما يملكه المزوّد التقني هو نشاط موثّق لدى Meta وصلاحيات واتساب معتمدة، وقد حصلت عليها BznsFlow في سبتمبر 2026.
 
 ---
 
@@ -1722,7 +1834,7 @@ URL: https://www.bznsflowai.com/guides · آخر تحديث: ٦ ديسمبر ٢�
 
 ## إعلانات واتساب: كيف تعمل، ومتى تصبح رسائلك مجانية؟
 
-URL: https://www.bznsflowai.com/guides/click-to-whatsapp-ads · آخر تحديث: ٦ ديسمبر ٢٠٢٦
+URL: https://www.bznsflowai.com/guides/click-to-whatsapp-ads · آخر تحديث: ٢١ ديسمبر ٢٠٢٦
 
 إعلانات النقر إلى واتساب (Click to WhatsApp) إعلانات على فيسبوك وإنستغرام يفتح زرها محادثة واتساب مع نشاطك مباشرة. تدفع لـMeta ثمن الإعلان نفسه، أما الرسائل فلها ميزة: إذا راسلك العميل من الإعلان عبر تطبيق الهاتف ورددت عليه خلال 24 ساعة، فردّك مجاني ويفتح نافذة دخول مجانية تصل إلى 7 أيام لا تحتسب فيها Meta رسائلك إليه. هذه الميزة لأرقام منصة واتساب للأعمال (واتساب API).
 
@@ -1740,6 +1852,19 @@ URL: https://www.bznsflowai.com/guides/click-to-whatsapp-ads · آخر تحدي�
 4. ترد أنت أو مساعدك على المحادثة من واتساب.
 
 أسماء الخطوات في مدير الإعلانات تتغير من وقت لآخر، لكن الفكرة واحدة: الإعلان وجهته محادثة واتساب بدلاً من موقع أو نموذج.
+
+### كم تكلّف إعلانات النقر إلى واتساب؟
+
+لا يوجد سعر ثابت. أنت تحدد الميزانية في مدير الإعلانات (Ads Manager)، يومية أو ميزانية إجمالية بتاريخ انتهاء، وتحاسبك Meta على الإعلان عبر Meta Ads. تكلفة كل محادثة تختلف حسب جمهورك وإعلانك، فابدأ بميزانية صغيرة وقارن الحملات بعدد الاستفسارات التي تجلبها.
+
+التكلفة من جزأين:
+
+1. الإعلان: ميزانيتك، وتحاسبك عليها Meta Ads.
+2. الرسائل: العميل لا يدفع شيئاً ليراسلك. ردودك مجانية داخل النافذة المشروحة أدناه، وخارجها تحتسب Meta كل رسالة على منصة واتساب للأعمال.
+
+توصي واتساب بتشغيل الإعلان سبعة أيام على الأقل للحصول على أفضل نتيجة.
+
+[واتساب: إنشاء إعلانات النقر إلى واتساب](https://whatsappbusiness.com/products/create-ads-that-click-to-whatsapp/)
 
 ### متى تكون رسائل واتساب مجانية بعد الإعلان؟
 
@@ -1772,6 +1897,9 @@ URL: https://www.bznsflowai.com/guides/click-to-whatsapp-ads · آخر تحدي�
 **هل إعلانات واتساب مجانية؟**
 لا. ثمن الإعلان يُدفع لـMeta. لكن ردّك على العميل الذي راسلك من الإعلان خلال 24 ساعة مجاني، ويفتح نافذة تصل إلى 7 أيام لا تُحتسب فيها رسائلك إليه.
 
+**كم سعر إعلان واتساب؟**
+أنت تحدد الميزانية في مدير الإعلانات، يومية أو للحملة كاملة، ولا يوجد سعر ثابت. رسائل واتساب تُحتسب منفصلة، والردود داخل نافذة الدخول المجانية لا تكلّف شيئاً.
+
 **هل تعمل النافذة المجانية إذا راسلني العميل من واتساب ويب؟**
 لا. بحسب Meta، تعمل عندما يراسلك العميل من تطبيق واتساب على أندرويد أو آيفون فقط.
 
@@ -1785,7 +1913,7 @@ URL: https://www.bznsflowai.com/guides/click-to-whatsapp-ads · آخر تحدي�
 
 ## توثيق واتساب للأعمال: كيف تحصل على علامة التوثيق؟
 
-URL: https://www.bznsflowai.com/guides/whatsapp-business-verification · آخر تحديث: ٦ ديسمبر ٢٠٢٦
+URL: https://www.bznsflowai.com/guides/whatsapp-business-verification · آخر تحديث: ٢١ ديسمبر ٢٠٢٦
 
 علامة التوثيق التي كانت تُعرف بالعلامة الخضراء تظهر اليوم بلون أزرق بجانب اسم النشاط. للأرقام المربوطة بمنصة واتساب للأعمال (واتساب API) تُسمّى حساب الأعمال الرسمي (Official Business Account)، وتمنحها Meta بعد طلب ومراجعة إذا تحققت شروط منها توثيق النشاط في Meta وتفعيل التحقق بخطوتين. أرقام تطبيق واتساب للأعمال لا تحصل على هذه الحالة، ولها مسار آخر هو اشتراك Meta Verified المدفوع حيث يتوفر.
 
@@ -1824,13 +1952,34 @@ URL: https://www.bznsflowai.com/guides/whatsapp-business-verification · آخر 
 
 [أنشئ رابط واتساب ورمز QR مجاناً](https://www.bznsflowai.com/whatsapp-link-generator)
 
-### ماذا عن تطبيق واتساب للأعمال؟
+### هل علامة التوثيق في واتساب مجانية؟
 
-حالة حساب الأعمال الرسمي خاصة بأرقام منصة واتساب للأعمال. لأرقام التطبيق توفّر Meta اشتراكاً مدفوعاً باسم Meta Verified في بعض الدول، يضيف علامة التوثيق ومزايا أخرى. تحقّق من توفّره وسعره من داخل تطبيقك، لأنهما يختلفان حسب الدولة.
+هناك طريقان، واحد منهما فقط مدفوع.
 
-إن كنت تفكر في ربط رقمك بالمنصة، اقرأ الفرق بين التطبيق وواتساب API أولاً.
+|  | حساب الأعمال الرسمي | Meta Verified |
+| --- | --- | --- |
+| لمن | أرقام منصة واتساب للأعمال (واتساب API) | حسابات تطبيق واتساب للأعمال |
+| التكلفة | لا تذكر Meta رسوماً للطلب | اشتراك شهري مدفوع |
+| من يقرر | Meta بعد المراجعة | Meta، والاشتراك وحده لا يعني الحصول على العلامة |
+| كيف تبدأ | Submit Request في مدير واتساب | الإعدادات أو أدوات الأعمال ثم Meta Verified في التطبيق |
 
-[ما هو واتساب API؟](https://www.bznsflowai.com/whatsapp-business-api)
+تذكر واتساب أن الاشتراك في Meta Verified لا يمنحك العلامة تلقائياً، وأن العلامة ليست دائمة: قد تُزال إن لم يكتمل التوثيق.
+
+[واتساب: عن حسابات الأعمال الموثّقة](https://faq.whatsapp.com/794517045178057)
+
+### ماذا يتضمن Meta Verified لواتساب للأعمال، وكم سعره؟
+
+تذكر واتساب أربع باقات من Meta Verified للأعمال: Business Standard وBusiness Plus وBusiness Premium وBusiness Max. كلها تشمل علامة التوثيق والحماية من انتحال الهوية ودعم Meta Verified. الباقات الأعلى تضيف أجهزة مرتبطة وقنوات موثّقة أكثر، وتشمل Business Plus وما فوقها الرسائل الجماعية للأعمال.
+
+لا تنشر واتساب سعراً واحداً: قد تقتصر الباقات على بعض الأنشطة والدول، وتذكر أن الأسعار قد تتغير. لتعرف إن كانت متاحة لك وبكم:
+
+1. افتح تطبيق واتساب للأعمال.
+2. اذهب إلى الإعدادات أو أدوات الأعمال.
+3. اضغط Meta Verified. إن كان متاحاً لنشاطك تظهر الباقات وأسعارها هناك.
+
+وإن كنت تفكر في ربط رقمك بالمنصة بدلاً من ذلك، اقرأ الفرق بين التطبيق وواتساب API أولاً.
+
+[واتساب: عن Meta Verified للأعمال](https://faq.whatsapp.com/3872729742954601) · [ما هو واتساب API؟](https://www.bznsflowai.com/whatsapp-business-api)
 
 ### كيف تساعدك BznsFlow؟
 
@@ -1842,6 +1991,15 @@ BznsFlow مزوّد تقني موثّق من Meta. نربط رقمك عبر تس
 
 **هل ما زالت العلامة الخضراء موجودة في واتساب؟**
 العلامة نفسها ما زالت موجودة لكن لونها اليوم أزرق. تصفها Meta بأنها علامة زرقاء بجانب اسم حساب الأعمال الرسمي.
+
+**هل العلامة الخضراء في واتساب مجانية؟**
+لأرقام منصة واتساب للأعمال تطلب حالة حساب الأعمال الرسمي من مدير واتساب، ولا تذكر Meta رسوماً لذلك. أما حسابات تطبيق واتساب للأعمال فتأتي العلامة فيها مع Meta Verified، وهو اشتراك شهري مدفوع.
+
+**كم سعر Meta Verified في واتساب؟**
+يختلف حسب الباقة والدولة، وتذكر واتساب أن الأسعار قد تتغير. افتح الإعدادات أو أدوات الأعمال في تطبيق واتساب للأعمال واضغط Meta Verified لترى الباقات المتاحة لك.
+
+**لماذا لا يظهر Meta Verified في تطبيقي؟**
+تذكر واتساب أن الباقات قد تقتصر على بعض الأنشطة والمواقع. حدّث التطبيق وابحث في الإعدادات أو أدوات الأعمال، وإن لم تجده فهو غير متاح لحسابك بعد.
 
 **هل يمكن توثيق رقم تطبيق واتساب للأعمال؟**
 لا تمنح Meta حالة حساب الأعمال الرسمي لأرقام التطبيق. لها اشتراك Meta Verified المدفوع حيث يتوفر.
@@ -1928,30 +2086,60 @@ URL: https://www.bznsflowai.com/guides/whatsapp-message-templates · آخر تح
 
 ## رسالة الترحيب ورسالة الغياب في واتساب للأعمال، مع أمثلة
 
-URL: https://www.bznsflowai.com/guides/whatsapp-greeting-away-messages · آخر تحديث: ٦ ديسمبر ٢٠٢٦
+URL: https://www.bznsflowai.com/guides/whatsapp-greeting-away-messages · آخر تحديث: ٢١ ديسمبر ٢٠٢٦
 
-تطبيق واتساب للأعمال فيه ثلاث أدوات رد مجانية: رسالة ترحيب تصل العميل عندما يراسلك، ورسالة غياب تُرسل في الأوقات التي تحددها، وردود سريعة تحفظ فيها إجاباتك المتكررة. تجدها في أدوات الأعمال داخل التطبيق. كلها نص ثابت: نفس الرد لكل عميل مهما كان سؤاله.
+تطبيق واتساب للأعمال فيه ثلاث أدوات رد مجانية: رسالة ترحيب تصل العميل عندما يراسلك، ورسالة غياب تُرسل في الأوقات التي تحددها، وردود سريعة تحفظ فيها إجاباتك المتكررة. تجدها في تبويب الأدوات داخل التطبيق على هاتفك. كلها نص ثابت: نفس الرد لكل عميل مهما كان سؤاله. وإن وصلت إلى هنا لأنك رأيت عبارة "Away, leave a message" في محادثة، فهي حالة نشرحها في القسم الأول.
 
 - الأدوات الثلاث مجانية داخل تطبيق واتساب للأعمال
-- تجدها في أدوات الأعمال (Business tools)، وقد يختلف اسم القائمة حسب إصدار التطبيق
+- تجدها في تبويب الأدوات (Tools)، أو في أدوات الأعمال في الإصدارات الأقدم
 - تختار من يستلم الرسالة: الجميع، أو من ليسوا في جهات الاتصال، أو قائمة تحددها
 - رسالة الغياب يمكن جدولتها خارج ساعات العمل أو في وقت تحدده
 
+### ما معنى "Away, leave a message" في واتساب؟
+
+عندما تظهر عبارة "Away, leave a message" أعلى المحادثة أو في ملف شخص ما، فهي النبذة (About): حالة قصيرة من كلمات قليلة ورمز تعبيري. أعادت واتساب هذه الميزة في نوفمبر 2025، وتعرضها أعلى المحادثات الفردية وفي الملف الشخصي. معناها أن الشخص أو النشاط غير متاح الآن، ويمكنك أن ترسل رسالتك وسيراها عند عودته.
+
+تبقى النبذة يوماً واحداً ما لم يختر صاحبها مدة أطول، وهو من يحدد من يراها. أما إذا وصلتك العبارة نفسها كرد بعد أن راسلت نشاطاً تجارياً، فهي رسالة الغياب الخاصة به: رد آلي يُضبط في تطبيق واتساب للأعمال كما نشرح أدناه.
+
+1. لتضعها بنفسك: افتح الإعدادات في واتساب واضغط تعيين النبذة (Set About).
+2. اكتب العبارة، مثل "غير متاح، اترك رسالة"، وأضف رمزاً تعبيرياً مثل 🌙.
+3. اختر مدة ظهورها، ثم حدد من يراها من إعدادات الخصوصية.
+
+النبذة لا ترد على أحد. إذا راسلك العملاء وأنت غير متاح، فرسالة الغياب هي التي ترد عليهم.
+
+[إعلان واتساب عن ميزة النبذة](https://blog.whatsapp.com/reintroducing-about-an-improved-way-to-share-what-youre-up-to)
+
 ### كيف أفعّل رسالة الترحيب في واتساب للأعمال؟
 
-1. افتح تطبيق واتساب للأعمال، ثم الأدوات (Tools) أو الإعدادات ثم أدوات الأعمال.
+1. افتح تطبيق واتساب للأعمال على هاتفك، ثم تبويب الأدوات (Tools). في الإصدارات الأقدم: الإعدادات ثم أدوات الأعمال.
 2. اختر رسالة الترحيب (Greeting message) وفعّل إرسالها.
 3. اكتب نص الرسالة، ثم اختر المستلمين، واحفظ.
 
-أسماء القوائم تختلف قليلاً بين أندرويد وآيفون وبين إصدارات التطبيق، فاتبع ما تراه على شاشتك.
+تُرسل رسالة الترحيب للعملاء الجدد، وللعملاء الذين يراسلونك بعد 14 يوماً دون محادثة. أسماء القوائم تختلف قليلاً بين أندرويد وآيفون وبين إصدارات التطبيق، فاتبع ما تراه على شاشتك.
 
 ### كيف أفعّل رسالة الغياب؟
 
-1. من أدوات الأعمال اختر رسالة الغياب (Away message) وفعّلها.
-2. اكتب النص، ثم اختر الجدول: دائماً، أو وقت مخصص، أو خارج ساعات العمل المحددة في ملف نشاطك.
+1. من تبويب الأدوات اختر رسالة الغياب (Away message) وفعّل إرسالها.
+2. اكتب النص، ثم اختر الجدول: الإرسال دائماً، أو جدول مخصص، أو خارج ساعات العمل المحددة في ملف نشاطك.
 3. اختر المستلمين واحفظ.
 
-لاستخدام خيار "خارج ساعات العمل" أضف ساعات العمل في ملف النشاط أولاً.
+لاستخدام خيار "خارج ساعات العمل" أضف ساعات العمل في ملف النشاط أولاً. وتذكر واتساب أن هاتفك يحتاج اتصالاً بالإنترنت لتُرسل رسالة الغياب.
+
+### هل أستطيع ضبط رسالة الترحيب والغياب من واتساب ويب أو الكمبيوتر؟
+
+صفحات مساعدة واتساب تشرح الخطوات في تطبيق واتساب للأعمال على أندرويد وآيفون فقط، ولا تذكرها لواتساب ويب أو تطبيق الكمبيوتر. إن لم تجد رسالة الترحيب أو الغياب على الكمبيوتر فاضبطها من هاتفك، ثم تابع الرد على العملاء من واتساب ويب أو الكمبيوتر كالمعتاد.
+
+[مساعدة واتساب عن رسائل الغياب](https://faq.whatsapp.com/2565868990219715)
+
+### لماذا لا يظهر تبويب الأدوات أو خيار رسالة الترحيب؟
+
+هذه أكثر الأسباب شيوعاً:
+
+1. تستخدم واتساب العادي. رسائل الترحيب والغياب موجودة في واتساب للأعمال فقط، وهو تطبيق مجاني منفصل.
+2. إصدار تطبيقك أقدم. ابحث في الإعدادات ثم أدوات الأعمال، أو حدّث التطبيق.
+3. تستخدم واتساب ويب أو الكمبيوتر. استخدم التطبيق على هاتفك.
+4. وكيل أعمال Meta (Meta Business Agent) مربوط بحسابك. توقف واتساب رسائل الترحيب ما دام مربوطاً.
+5. عميل لم تصله رسالة الترحيب. هي تُرسل للعملاء الجدد، وللعائدين بعد 14 يوماً دون محادثة، وللمستلمين الذين اخترتهم فقط.
 
 ### مثال توضيحي: رسائل ترحيب وغياب جاهزة
 
@@ -1959,6 +2147,8 @@ URL: https://www.bznsflowai.com/guides/whatsapp-greeting-away-messages · آخر
 2. ترحيب لمتجر: "مرحباً بك! أرسل اسم المنتج أو صورته، وأخبرنا بولايتك لنؤكد التوصيل."
 3. غياب: "شكراً لتواصلك مع {اسم النشاط}. نحن خارج ساعات العمل الآن، وسنرد عليك صباح الغد إن شاء الله."
 4. غياب في عطلة: "مغلقون بمناسبة العيد ونعود يوم {التاريخ}. اترك رسالتك وسنرد عليك فور عودتنا."
+5. غياب قصير: "غير متاحين الآن. اترك رسالتك وسنرد عليك قبل {الساعة}."
+6. غياب مع خطوة تالية: "نحن خارج الدوام حتى {الساعة}. اترك اسمك وطلبك وسنرد عليك أول الصباح. للطلبات العاجلة اتصل على {الرقم}."
 
 هذه أمثلة للتوضيح. استبدل ما بين القوسين بمعلومات نشاطك.
 
@@ -1971,6 +2161,12 @@ URL: https://www.bznsflowai.com/guides/whatsapp-greeting-away-messages · آخر
 [كيف ترد ليلى على واتساب](https://www.bznsflowai.com/whatsapp-ai-assistant) · [مقارنة الخيارات](https://www.bznsflowai.com/compare)
 
 ### أسئلة شائعة
+
+**ما معنى "Away, leave a message" في واتساب؟**
+غالباً هي النبذة (About)، الحالة القصيرة التي تعرضها واتساب أعلى المحادثات وفي الملف الشخصي. معناها أن الشخص أو النشاط غير متاح الآن، ويمكنك أن ترسل رسالتك.
+
+**هل أستطيع ضبط رسالة الغياب من واتساب ويب؟**
+صفحات مساعدة واتساب تشرح رسالة الغياب في تطبيق واتساب للأعمال على الهاتف فقط. اضبطها من هاتفك، ويمكنك متابعة المحادثات من واتساب ويب.
 
 **هل رسالة الترحيب والغياب مجانية؟**
 نعم. هي من أدوات تطبيق واتساب للأعمال المجانية.
