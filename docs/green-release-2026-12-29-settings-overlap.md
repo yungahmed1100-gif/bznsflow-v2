@@ -18,3 +18,17 @@ Its screenshots used an empty business document, and overflow and accessibility 
 
 - `tests/helpers/overlap-probe.mjs` lists every pair of texts or controls drawn over each other. The navigation crawl runs it on every page of all 11 dashboards.
 - `tests/business-details-browser.mjs` edits, leaves, returns, saves and publishes a full document in two sectors, and checks the layout at five sizes in both languages. Its rule, draft and overlap checks were seen failing on the previous live version.
+
+## Checks
+
+1,302 unit tests, format, lint, Convex typecheck, build and `npm audit` (0) passed. 15 of 16 browser groups passed first time. The other stopped at the known light-mode headline contrast on the home page (`h1 > .mark`, intermittent, code unchanged); the home suite then passed all 372 checks on a second run.
+
+## Release
+
+- **Website only:** `dpl_7gdtS7q2KFaATymPShj3UPbBnsDH` from a clean archive of `08d38af`, promoted after Ahmed said "deploy". Convex unchanged.
+- **After:** 11 pages return 200, unsigned dashboard requests get 401, the live dashboard script and styles are identical to the tested build, MCP health 17 of 17, no error logs.
+- **Not proven live:** the signed-in Settings page in Ahmed's own account.
+
+## Rollback
+
+`npx vercel promote dpl_5hAwY6CiN9GNDiXSDQ5SzQGSbrJ2 --yes`.
