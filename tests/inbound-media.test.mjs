@@ -18,10 +18,11 @@ import {
   transcribeVoice,
   understandingConfig,
 } from '../config/media-understanding.js';
+import { instagramShared, whatsappShared } from '../config/shared-message.js';
 import { attachedMedia, expireInboundMedia } from '../convex/blueInboundMedia.js';
 import { sweepOrphanPhotos } from '../convex/hasib/photosState.js';
 import { convexMemory } from './helpers/convex-memory.mjs';
-import { business, env } from './helpers/layla-conversation.mjs';
+import { business, env, scriptedModel } from './helpers/layla-conversation.mjs';
 
 const reason = promise =>
   promise.then(
@@ -70,7 +71,7 @@ test('WhatsApp and Instagram media are recognised; Convex never receives the id 
   );
 });
 
-test('the webhook keeps media for later, skips reactions and still flags what nobody can read', async () => {
+test('the webhook keeps media for later, skips reactions and keeps what a location says', async () => {
   const calls = [];
   const binding = {
     integrationId: 'int1',
@@ -120,8 +121,8 @@ test('the webhook keeps media for later, skips reactions and still flags what no
   assert.deepEqual([events[0].media, events[0].text], [{ kind: 'audio', mimeType: 'audio/ogg', voice: true }, '']);
   assert.ok(!JSON.stringify(events).includes('901'), 'the media id never reaches Convex');
   assert.deepEqual(
-    [events[1].media, events[1].text],
-    [true, '[The customer sent a location, contact card or message type you cannot read]'],
+    [events[1].media, events[1].shared, events[1].text],
+    [undefined, 'location', 'https://www.google.com/maps/search/?api=1&query=23.6,58.5'],
   );
   assert.deepEqual(media, [
     {
@@ -423,4 +424,77 @@ test('a late or repeated reading changes nothing and its file is removed', async
   // The owner's chat list says what arrived.
   const chats = (await b.h.dashboard('conversations', { sessionHash: b.tenant.sessionHash })).value.items;
   assert.deepEqual(chats.find(c => c.contact.number === '96891119999').lastMessage.media, { kind: 'image' });
+});
+
+test('everything a customer shares keeps its content; only what Meta withholds is marked not received', () => {
+  const of = (type, value) => whatsappShared({ type, [type]: value });
+  assert.deepEqual(of('location', { latitude: 23.6, longitude: 58.5, name: 'Clinic\nSeeb', address: 'Way 12' }), {
+    shared: 'location',
+    text: 'Clinic Seeb\nWay 12\nhttps://www.google.com/maps/search/?api=1&query=23.6,58.5',
+  });
+  assert.deepEqual(
+    of('contacts', [
+      { name: { formatted_name: 'Sara' }, org: { company: 'Acme' }, phones: [{ phone: '+968 9100 2000' }] },
+      { name: { formatted_name: 'Ali' }, phones: [{ wa_id: '96891000001' }], emails: [{ email: 'ali@x.om' }] },
+    ]),
+    { shared: 'contact', text: 'Sara\nAcme\n+968 9100 2000\n\nAli\n+96891000001\nali@x.om' },
+  );
+  assert.deepEqual(
+    of('order', {
+      text: 'Love these',
+      product_items: [{ product_retailer_id: 'AB-52', quantity: 2, item_price: 25, currency: 'OMR' }],
+    }),
+    { shared: 'order', text: 'Love these\n2 × AB-52 · 25 OMR' },
+  );
+  assert.deepEqual(
+    of('interactive', {
+      type: 'nfm_reply',
+      nfm_reply: { response_json: '{"flow_token":"secret","visit_day":"Sunday"}' },
+    }),
+    { shared: 'form', text: 'visit day: Sunday' },
+  );
+  for (const m of [
+    { type: 'unsupported', unsupported: { type: 'poll_creation' } },
+    { type: 'unsupported' },
+    { type: 'location', location: { latitude: 'x' } },
+    { type: 'contacts' },
+    { type: 'interactive', interactive: { nfm_reply: { response_json: '{bad' } } },
+    { type: 'constructor' },
+    { type: 'image', image: { id: 'bad id!' } },
+  ])
+    assert.equal(whatsappShared(m).shared, 'unsupported', m.type);
+  assert.equal(whatsappShared({ type: 'unsupported', unsupported: { type: 'pin' } }), null, 'a pin is not a message');
+  assert.deepEqual(
+    instagramShared({ type: 'ig_reel', payload: { title: 'New villa', url: 'https://www.instagram.com/reel/x' } }),
+    { shared: 'link', text: 'New villa\nhttps://www.instagram.com/reel/x' },
+  );
+  assert.equal(instagramShared({ type: 'share', payload: { url: 'javascript:alert(1)' } }).shared, 'unsupported');
+  assert.equal(instagramShared(null).shared, 'unsupported');
+});
+
+test('a shared location reaches the owner and Layla, and is never captured as typed words', async () => {
+  const b = await business({ model: scriptedModel(() => 'Thank you, we received it.') });
+  await b.say('96891118888', { type: 'location', location: { latitude: 23.6, longitude: 58.5, name: 'Al Mouj' } });
+  const row = b.h.m.table('blueMessages').find(m => m.shared === 'location');
+  assert.match(row.text, /^Al Mouj\nhttps:/);
+  const prompt = b.model.calls.at(-1);
+  assert.match(prompt.at(-1).content, /^\[location shared by the customer: Al Mouj https/);
+  assert.match(prompt[0].content + (prompt[1]?.content || ''), /SHARED ITEMS/);
+  assert.doesNotMatch(JSON.stringify(prompt), /did not come through: kindly|cannot listen to voice notes/);
+  assert.deepEqual(b.contact('96891118888').fields || [], [], 'nothing captured');
+  const thread = (
+    await b.h.dashboard('thread', {
+      sessionHash: b.tenant.sessionHash,
+      conversationId: b.conversation('96891118888')._id,
+    })
+  ).value;
+  assert.equal(thread.messages.find(m => m.direction === 'in').shared, 'location');
+
+  // Before Layla answers, the chat list names what arrived.
+  await b.ingest(b.envelope('96891116666', { type: 'contacts', contacts: [{ name: { formatted_name: 'Sara' } }] }));
+  const chats = (await b.h.dashboard('conversations', { sessionHash: b.tenant.sessionHash })).value.items;
+  assert.equal(chats.find(c => c.contact.number === '96891116666').lastMessage.shared, 'contact');
+
+  await b.say('96891117777', { type: 'unsupported', errors: [{ code: 131060 }] });
+  assert.match(JSON.stringify(b.model.calls.at(-1)), /did not come through: kindly ask/);
 });

@@ -24,8 +24,15 @@ import { declinesName, overrideFor, wantsAppointment } from '../config/layla-ove
 const MEDICAL = new Set(['dental', 'clinic']);
 
 export const DAY = 86400000;
-export const TEXT_RETENTION_MS = 30 * DAY;
-export const MESSAGE_RETENTION_MS = 30 * DAY;
+// Chats and broadcast records stay until the business deletes the contact or its account (Ahmed, 2026-12-28).
+// Stored as a date a century away, so every expiry check keeps working.
+export const KEPT_MS = 36500 * DAY;
+export const TEXT_RETENTION_MS = KEPT_MS;
+export const MESSAGE_RETENTION_MS = KEPT_MS;
+// One pass of a contact deletion; a longer chat takes several (deleteContact returns false until the last).
+export const DELETE_BATCH = 1000;
+// A send still in flight when its contact is deleted keeps its empty row this long, so WhatsApp's answer finds it.
+const RECONCILE_MS = 30 * DAY;
 // Dental and clinic chats can carry what a patient says about their health. Their text is kept only
 // for WhatsApp's 24-hour reply window; the captured booking fields stay.
 export const CLINICAL_TEXT_RETENTION_MS = DAY;
@@ -33,6 +40,21 @@ const CLINICAL_TEXT = new Set(['dental', 'clinic']);
 /** How long a message's text is kept, from Layla's sector or the Hasib industry the owner chose. */
 export const textRetentionFor = (sectorId, packId) =>
   CLINICAL_TEXT.has(sectorId) || CLINICAL_TEXT.has(packId) ? CLINICAL_TEXT_RETENTION_MS : TEXT_RETENTION_MS;
+// Clinical text is kept a day; anything given longer dates from the earlier 30-day rule and is now kept.
+const SHORT_LIVED_MS = 2 * DAY;
+/** The patch for a message whose text date has passed: clinical text and its file go, other text is kept. */
+export async function expiredText(ctx, row, now) {
+  const received = Math.max(row.at || 0, row._creationTime || 0);
+  if (row.textExpiresAt - received > SHORT_LIVED_MS) return { textExpiresAt: now + TEXT_RETENTION_MS };
+  return { text: undefined, textExpiresAt: Number.MAX_SAFE_INTEGER, ...(await expireInboundMedia(ctx, row)) };
+}
+/** A message whose row date has passed: gone when its chat was deleted, otherwise kept (the earlier 30-day rule). */
+export async function settleExpiredMessage(ctx, row, now) {
+  if (row.conversationId && (await ctx.db.get(row.conversationId)))
+    return ctx.db.patch(row._id, { expiresAt: now + MESSAGE_RETENTION_MS });
+  await expireInboundMedia(ctx, row);
+  await ctx.db.delete(row._id);
+}
 /**
  * Bring an account's stored chat text down to the clinical window: text older than
  * 24 hours is erased now, newer text expires 24 hours after its message. Newest first,
@@ -42,12 +64,7 @@ export const textRetentionFor = (sectorId, packId) =>
 export async function shortenClinicalText(ctx, accountId, now, before = now + 1, limit = 500) {
   const rows = await ctx.db
     .query('blueMessages')
-    .withIndex('by_account_at', q =>
-      q
-        .eq('accountId', accountId)
-        .gte('at', now - MESSAGE_RETENTION_MS)
-        .lt('at', before),
-    )
+    .withIndex('by_account_at', q => q.eq('accountId', accountId).gte('at', 0).lt('at', before))
     .order('desc')
     .take(limit);
   let shortened = 0;
@@ -453,6 +470,7 @@ export function ownerContactPatch(contact, input, now, catalog = []) {
  * Delete a contact's readable data. Keeps only a PII-free tombstone (keyed hash
  * and opt-out) plus in-flight send records without text, so ambiguous sends
  * stay reconcilable and are never retried.
+ * @returns {Promise<boolean>} false when a very long chat still has messages: call again to finish.
  */
 export async function deleteContact(ctx, contact, now) {
   const conversations = await ctx.db
@@ -463,22 +481,29 @@ export async function deleteContact(ctx, contact, now) {
     const messages = await ctx.db
       .query('blueMessages')
       .withIndex('by_conversation_at', q => q.eq('conversationId', person._id))
-      .take(1000);
+      .take(DELETE_BATCH);
     for (const m of messages) {
       if (['attempting', 'ambiguous'].includes(m.status))
-        await ctx.db.patch(m._id, { text: undefined, textExpiresAt: Number.MAX_SAFE_INTEGER });
+        await ctx.db.patch(m._id, {
+          text: undefined,
+          textExpiresAt: Number.MAX_SAFE_INTEGER,
+          expiresAt: now + RECONCILE_MS,
+        });
       else if (m.status === 'queued')
         await ctx.db.patch(m._id, {
           status: 'blocked',
           reason: 'contact_deleted',
           text: undefined,
           textExpiresAt: Number.MAX_SAFE_INTEGER,
+          expiresAt: now + RECONCILE_MS,
         });
       else {
         await expireInboundMedia(ctx, m);
         await ctx.db.delete(m._id);
       }
     }
+    const settled = messages.filter(m => !['attempting', 'ambiguous', 'queued'].includes(m.status));
+    if (messages.length === DELETE_BATCH && settled.length) return false;
     await ctx.db.delete(person._id);
   }
   const jobs = await ctx.db
@@ -519,6 +544,7 @@ export async function deleteContact(ctx, contact, now) {
     deletedAt: now,
     updatedAt: now,
   });
+  return true;
 }
 
 /** Public contact shape. Never includes hashes, tenant ids or consent batch ids. */

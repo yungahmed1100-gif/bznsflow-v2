@@ -18,6 +18,7 @@ import { PilotError } from './config.js';
 import { credentialContext, openToken } from './customer-meta.js';
 import { inspectReviewConnection } from './review-api.js';
 import { parseEvents } from './webhook.js';
+import { instagramShared, whatsappShared } from '../../../config/shared-message.js';
 import { instagramMedia, storedMedia, whatsappMedia } from './inbound-media.js';
 import { providerResult } from './gateway.js';
 import { campaignStore } from './dashboard-store.js';
@@ -58,9 +59,13 @@ export const instagramMessage = job =>
 // Everything Layla says is written later by the model, from the business's own setup
 // (convex/laylaRespond.js); prices, stock and orders stay deterministic in Convex.
 export const inboundDecision = text => (isOptOut(text) ? { intent: 'optout', reply: null, handoff: false } : {});
-// What Layla cannot read at all (a location, a contact card, an unsupported type): the model is told and asks
-// for it in words. Photos, voice notes, videos and files are kept and read instead (inbound-media.js).
-const MEDIA_TEXT = '[The customer sent a location, contact card or message type you cannot read]';
+// A location, contact card, order, form or shared post is kept as text (config/shared-message.js). Only when Meta
+// sends no content at all is `media: true` set, so Layla asks for it in words. The log carries Meta's codes only.
+const sharedEvent = ({ shared, text }, { channel, type, code }) => {
+  if (shared !== 'unsupported') return { shared, text };
+  console.warn('inbound_unsupported', JSON.stringify({ channel, type: String(type || '').slice(0, 40), code }));
+  return { shared, text, media: true };
+};
 // WhatsApp profile names keyed by wa_id. Only ever used as a display fallback.
 export function profileNames(value) {
   const names = new Map();
@@ -143,7 +148,13 @@ export async function ingestInstagramEnvelope(
         const { handoff, reply, intent, ...plain } = named;
         return { ...plain, text: '', media: storedMedia(media) };
       }
-      if (nonText) return { ...named, text: MEDIA_TEXT, media: true };
+      if (nonText) {
+        const { handoff, reply, intent, ...plain } = named;
+        return {
+          ...plain,
+          ...sharedEvent(instagramShared(attachment), { channel: 'instagram', type: attachment?.type }),
+        };
+      }
       return named.kind === 'message' ? { ...named, ...inboundDecision(named.text) } : named;
     });
     total += events.length;
@@ -253,7 +264,9 @@ export async function ingestBlueEnvelope(
           jobs.push({ integrationId: binding.integrationId, messageId: m.id, channel: 'whatsapp', ...media });
           continue;
         }
-        // Over-long text and anything unreadable are flagged so Layla can say what she can't read.
+        const shared = !title && !tooLong ? whatsappShared(m) : null;
+        if (!title && !tooLong && !shared) continue;
+        // Over-long text is flagged so Layla can say she read only part of it.
         events.push({
           kind: 'message',
           id: m.id,
@@ -263,7 +276,11 @@ export async function ingestBlueEnvelope(
             ? { text: title }
             : tooLong
               ? { text: m.text.body.slice(0, 1000), tooLong: true }
-              : { text: MEDIA_TEXT, media: true }),
+              : sharedEvent(shared, {
+                  channel: 'whatsapp',
+                  type: m.unsupported?.type || m.type,
+                  code: Number(m.errors?.[0]?.code) || undefined,
+                })),
           ...profile,
         });
       }

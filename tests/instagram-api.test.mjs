@@ -219,8 +219,8 @@ test('Instagram webhook routes by server-bound account; a photo is kept to be re
     'only the server keeps the link',
   );
   assert.deepEqual(
-    [share.media, share.text],
-    [true, '[The customer sent a location, contact card or message type you cannot read]'],
+    [share.media, share.shared, share.text, share.handoff],
+    [undefined, 'link', 'https://www.instagram.com/p/x', undefined],
   );
   assert.ok(!share.reply, 'nothing is answered inside the webhook');
   assert.equal(share.nonText, undefined, 'parser hints never reach Convex');

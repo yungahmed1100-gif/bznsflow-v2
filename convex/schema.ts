@@ -977,6 +977,17 @@ export default defineSchema({
       }),
     ),
     mediaText: v.optional(v.string()),
+    // A location, contact card, order, form or shared post; its content is in `text` (config/shared-message.js).
+    shared: v.optional(
+      v.union(
+        v.literal('location'),
+        v.literal('contact'),
+        v.literal('order'),
+        v.literal('form'),
+        v.literal('link'),
+        v.literal('unsupported'),
+      ),
+    ),
     ai: v.optional(aiMeta),
   })
     .index('by_key', ['key'])

@@ -11,8 +11,10 @@ import { formatPhone } from '../../lib/dashboard/phone';
 import { issueKey } from '../../lib/dashboard/strings.js';
 import { formatDay, formatTime, formatDateTime, sameDay } from '../../lib/dashboard/format';
 import { exportChat } from '../../lib/dashboard/exports';
+import { LinkedText, SharedMessage, sharedKind } from './SharedMessage';
 import { StatusTicks, QualificationChip } from './Badges';
 import { CampaignWizard } from './CampaignWizard';
+import { FollowUp } from './FollowUp';
 import { Dialog } from './Dialog';
 import { dashboardPermissions } from '../../lib/dashboard/permissions';
 import { handoffReason } from '../../lib/dashboard/handoff';
@@ -25,6 +27,7 @@ export function ThreadView({ s, overview, conversationId, onBack, onChanged }) {
   const [draft, setDraft] = useState({ text: '', id: newRequestId() });
   const [busy, setBusy] = useState(''),
     [error, setError] = useState(''),
+    // true opens the template picker; a template opens straight on its last step.
     [templateOpen, setTemplateOpen] = useState(false);
   const [earlier, setEarlier] = useState({ messages: [], before: undefined });
   const scroller = useRef(null),
@@ -84,6 +87,9 @@ export function ThreadView({ s, overview, conversationId, onBack, onChanged }) {
     }
   };
   const takeover = conversation.takeover;
+  // A chat from a number or account that is no longer connected: readable, nothing to switch or send.
+  const disconnected = !!conversation.earlier;
+  const lastWords = messages.filter(m => m.direction === 'in' && m.text && !m.shared).at(-1)?.text;
   const handoff = conversation.handoff || { state: takeover ? 'open' : 'none', version: 0 };
   const send = e => {
     e.preventDefault();
@@ -138,22 +144,26 @@ export function ThreadView({ s, overview, conversationId, onBack, onChanged }) {
           {/* While Layla replies the switch says it all; once stopped, say why (the owner, a reply from the WhatsApp app, a flood). */}
           {takeover && <p role="status">{handoffReason(handoff.reason, s.ar)}</p>}
           {/* One switch per chat: on, Layla replies here; off, the team does. A refusal moves it back and says why. */}
-          <LaylaSwitch
-            s={s}
-            on={!takeover}
-            channel={conversation.channel}
-            label={!takeover ? s.t('chatLaylaOn') : s.t('chatLaylaOff')}
-            detail={!takeover ? s.t('chatLaylaOnHelp') : contact.optout ? s.t('optedOut') : s.t('chatLaylaOffHelp')}
-            disabled={!!busy || (takeover && contact.optout)}
-            onToggle={async next => {
-              await dashboard(next ? 'return_handoff' : 'takeover_handoff', {
-                conversationId,
-                expectedVersion: handoff.version,
-              });
-              await thread.refresh({ quiet: true });
-              onChanged();
-            }}
-          />
+          {disconnected ? (
+            <p className="ld-help">{s.t('earlierChatHelp')}</p>
+          ) : (
+            <LaylaSwitch
+              s={s}
+              on={!takeover}
+              channel={conversation.channel}
+              label={!takeover ? s.t('chatLaylaOn') : s.t('chatLaylaOff')}
+              detail={!takeover ? s.t('chatLaylaOnHelp') : contact.optout ? s.t('optedOut') : s.t('chatLaylaOffHelp')}
+              disabled={!!busy || (takeover && contact.optout)}
+              onToggle={async next => {
+                await dashboard(next ? 'return_handoff' : 'takeover_handoff', {
+                  conversationId,
+                  expectedVersion: handoff.version,
+                });
+                await thread.refresh({ quiet: true });
+                onChanged();
+              }}
+            />
+          )}
         </section>
         <CapturedDetails
           s={s}
@@ -186,6 +196,11 @@ export function ThreadView({ s, overview, conversationId, onBack, onChanged }) {
             </button>
           </li>
         )}
+        {!messages.length && !olderCursor && (
+          <li className="ld-day">
+            <p className="ld-help">{s.t('emptyChat')}</p>
+          </li>
+        )}
         {messages.map((m, i) => (
           <React.Fragment key={m.id}>
             {(i === 0 || !sameDay(messages[i - 1].at, m.at, overview.timezone)) && (
@@ -213,8 +228,12 @@ export function ThreadView({ s, overview, conversationId, onBack, onChanged }) {
                 <p className="ld-expired" title={clinical ? s.t('textClearedHelp') : undefined}>
                   {clinical ? s.t('textCleared') : s.t('textExpired')}
                 </p>
+              ) : m.direction === 'in' && sharedKind(m) ? (
+                <SharedMessage s={s} message={m} />
               ) : m.text || !m.media ? (
-                <p dir="auto">{m.text}</p>
+                <p dir="auto">
+                  <LinkedText text={m.text} />
+                </p>
               ) : null}
               <span className="ld-bubble-meta">
                 <time dateTime={new Date(m.at).toISOString()} className="ld-num">
@@ -246,7 +265,9 @@ export function ThreadView({ s, overview, conversationId, onBack, onChanged }) {
         </p>
       )}
       <footer className="ld-composer">
-        {contact.optout ? (
+        {disconnected ? (
+          <p className="ld-help">{s.t('earlierChatComposer')}</p>
+        ) : contact.optout ? (
           <p className="ld-help">{s.t('optedOutComposer')}</p>
         ) : windowOpen ? (
           <form onSubmit={send}>
@@ -281,6 +302,17 @@ export function ThreadView({ s, overview, conversationId, onBack, onChanged }) {
                 time: formatDateTime(conversation.windowOpenUntil, s.lang, overview.timezone),
               })}
             </p>
+            {conversation.channel !== 'instagram' && canBroadcast && overview.broadcastEnabled && (
+              <FollowUp
+                key={conversationId}
+                s={s}
+                overview={overview}
+                contact={contact}
+                language={lastWords ? (/[\u0600-\u06ff]/.test(lastWords) ? 'ar' : 'en') : s.lang}
+                onNeedsConsent={setTemplateOpen}
+                onSent={() => thread.refresh({ quiet: true })}
+              />
+            )}
             {conversation.channel !== 'instagram' && canBroadcast && (
               <button
                 type="button"
@@ -303,6 +335,7 @@ export function ThreadView({ s, overview, conversationId, onBack, onChanged }) {
             s={s}
             overview={overview}
             single={contact}
+            preset={templateOpen === true ? undefined : templateOpen}
             onDone={() => {
               setTemplateOpen(false);
               thread.refresh({ quiet: true });

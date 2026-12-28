@@ -2,7 +2,7 @@
 // person was first sent, limited to the people who never got it. Everyone is checked again as if new
 // (consent, opt-out, number, today's sending limit), and one failure can be resent only once.
 import { owned } from './blueTenant.js';
-import { DAY, displayName } from './blueContacts.js';
+import { KEPT_MS, displayName } from './blueContacts.js';
 import { marketingEligibility } from './blueAudienceState.js';
 import { messagingReady } from './blueMessagingState.js';
 import { SECTOR_DRAFT_FIELDS } from './hasib/workspace/sectors.js';
@@ -160,7 +160,7 @@ export async function resendCampaign(ctx, a, tenant, now, helpers) {
       nextAttemptAt: now,
       at: now,
       updatedAt: now,
-      expiresAt: now + 30 * DAY,
+      expiresAt: now + KEPT_MS,
     });
     await ctx.db.patch(recipient._id, { resentIn: campaignId });
   }

@@ -4,7 +4,7 @@ import { v, type Value } from 'convex/values';
 import { executeMessaging } from './blueMessagingState.js';
 import { runReplyTurn, qwenGenerator } from './laylaRespond.js';
 import { aiMeta } from './aiMeta';
-import { expireInboundMedia } from './blueInboundMedia.js';
+import { expiredText, settleExpiredMessage } from './blueContacts.js';
 
 // A photo, voice note, video or file at arrival: its kind and type only (the media id never leaves Vercel).
 const inboundMedia = v.object({
@@ -46,6 +46,16 @@ const event = v.object({
   errorCode: v.optional(v.number()),
   media: v.optional(v.union(v.boolean(), inboundMedia)),
   tooLong: v.optional(v.boolean()),
+  shared: v.optional(
+    v.union(
+      v.literal('location'),
+      v.literal('contact'),
+      v.literal('order'),
+      v.literal('form'),
+      v.literal('link'),
+      v.literal('unsupported'),
+    ),
+  ),
 });
 export { aiMeta };
 export const execute = internalMutation({
@@ -205,27 +215,24 @@ export const maintain = internalMutation({
           .unique();
         if (control) await ctx.db.patch(control._id, { active: false, reason: 'send_outcome_unknown' });
       }
-    // A customer's photo or voice note is content like their words: it goes when the text goes (a day for clinics).
+    // A customer's photo or voice note is content like their words: it goes when the text goes (clinics, after a day).
+    // Everyone else's text is kept: a row still carrying the earlier 30-day date is given the new one.
     const texts = await ctx.db
       .query('blueMessages')
       .withIndex('by_text_expiry', q => q.lt('textExpiresAt', now))
       .take(100);
-    for (const row of texts)
-      await ctx.db.patch(row._id, {
-        text: undefined,
-        textExpiresAt: Number.MAX_SAFE_INTEGER,
-        ...(await expireInboundMedia(ctx, row)),
-      });
-    for (const table of ['blueMessages', 'blueMessageRates'] as const) {
-      const rows = await ctx.db
-        .query(table)
-        .withIndex('by_expiry', q => q.lt('expiresAt', now))
-        .take(100);
-      for (const row of rows) {
-        if (table === 'blueMessages') await expireInboundMedia(ctx, row);
-        await ctx.db.delete(row._id);
-      }
-    }
+    for (const row of texts) await ctx.db.patch(row._id, await expiredText(ctx, row, now));
+    // Messages from the earlier 30-day rule stay from now on; only the short-lived counters are removed.
+    const messages = await ctx.db
+      .query('blueMessages')
+      .withIndex('by_expiry', q => q.lt('expiresAt', now))
+      .take(100);
+    for (const row of messages) await settleExpiredMessage(ctx, row, now);
+    const rates = await ctx.db
+      .query('blueMessageRates')
+      .withIndex('by_expiry', q => q.lt('expiresAt', now))
+      .take(100);
+    for (const row of rates) await ctx.db.delete(row._id);
   },
 });
 

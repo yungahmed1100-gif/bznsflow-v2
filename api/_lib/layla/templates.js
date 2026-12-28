@@ -2,6 +2,7 @@
 // limit. Templates are managed in WhatsApp Manager.
 import { metaRequest } from './customer-meta.js';
 import { PilotError } from './config.js';
+import { FOLLOWUP_LANGUAGES, FOLLOWUP_TEMPLATE, followupTemplate } from '../../../config/layla-followup.js';
 import { MEDIA_HEADERS, messagingAllowance, sanitizeTemplate } from '../../../config/layla-templates.js';
 
 const FIELDS = 'id,name,language,status,category,parameter_format,components';
@@ -34,6 +35,30 @@ export async function fetchApprovedTemplates({ c, integration, token, fetcher })
     after = next;
   }
   return templates;
+}
+
+/**
+ * Submits the follow-up template to Meta for each language it does not have yet, and says where each stands.
+ * Asking again never creates a second one, so the same call also checks on a review.
+ * @returns {Promise<Array<{ language: string, status: string }>>}
+ */
+export async function ensureFollowupTemplate({ c, integration, token, fetcher, businessName }) {
+  const wanted = FOLLOWUP_LANGUAGES.map(language => followupTemplate(language, businessName));
+  if (wanted.some(t => !t)) throw new PilotError('business_name_required', 409);
+  const query = new URLSearchParams({ name: FOLLOWUP_TEMPLATE, fields: 'name,language,status', limit: '25' });
+  const found = await metaRequest(c, `${integration.waba}/message_templates?${query}`, token, fetcher);
+  if (!Array.isArray(found.data)) throw new PilotError('meta_connection_unavailable', 502);
+  // Meta's name filter also matches longer names.
+  const existing = found.data.filter(t => t?.name === FOLLOWUP_TEMPLATE);
+  const states = [];
+  for (const template of wanted) {
+    const known = existing.find(t => String(t.language).startsWith(template.language));
+    const status = known
+      ? known.status
+      : (await metaRequest(c, `${integration.waba}/message_templates`, token, fetcher, template)).status;
+    states.push({ language: template.language, status: String(status || 'PENDING').toUpperCase() });
+  }
+  return states;
 }
 
 /** Portfolio limit on unique users per 24 hours outside a service window. Unknown → 0. */

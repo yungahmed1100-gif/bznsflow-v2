@@ -6,11 +6,11 @@
 // full account deletion is handled by verified email requests. Retention figures match
 // src/content/privacy.js. If either changes, this file must change with it.
 
-export const DATA_DELETION_UPDATED_ISO = '2026-09-23';
+export const DATA_DELETION_UPDATED_ISO = '2026-12-28';
 
 const en = {
   title: 'Data Deletion Instructions',
-  updated: 'Last updated 23 September 2026',
+  updated: 'Last updated 28 December 2026',
   lead: 'How to remove the data BznsFlow holds about you or your business, including data we received when you connected WhatsApp through Facebook Login for Business.',
   sections: [
     {
@@ -33,14 +33,14 @@ const en = {
       ],
       p2: [
         'If a customer had opted out of your messages, we keep only a one-way keyed code of their number with the opt-out, so they are never messaged again. It cannot be turned back into the number.',
-        'Readable message text is already deleted automatically after 30 days.',
+        'Chats and broadcast records are kept until the business deletes the contact or closes its account. Message text for dental and clinic businesses on industry plans is deleted after 24 hours.',
       ],
     },
     {
       h: 'Instagram data and access',
       p: [
-        'Include your Instagram username when requesting deletion by email. To stop the connection, select Disconnect in the Instagram connection card, or remove BznsFlow from Instagram’s connected apps. Disconnecting removes the saved credential and stops replies; existing chat records remain until deleted or their retention period ends.',
-        'You can delete Instagram contacts from the same Contacts screen as WhatsApp contacts. A data-deletion request delivered by Meta stops the connection and schedules deletion of its Instagram conversations and contacts. The confirmation link returned to Meta reports whether that cleanup is pending or complete. Instagram message text is retained for 30 days.',
+        'Include your Instagram username when requesting deletion by email. To stop the connection, select Disconnect in the Instagram connection card, or remove BznsFlow from Instagram’s connected apps. Disconnecting removes the saved credential and stops replies; existing chat records remain until deleted.',
+        'You can delete Instagram contacts from the same Contacts screen as WhatsApp contacts. A data-deletion request delivered by Meta stops the connection and schedules deletion of its Instagram conversations and contacts. The confirmation link returned to Meta reports whether that cleanup is pending or complete. Instagram chats are kept until the business deletes the contact, or a deletion request is completed.',
       ],
     },
     {
@@ -71,7 +71,7 @@ const en = {
 
 const ar = {
   title: 'تعليمات حذف البيانات',
-  updated: 'آخر تحديث ٢٣ سبتمبر ٢٠٢٦',
+  updated: 'آخر تحديث ٢٨ ديسمبر ٢٠٢٦',
   lead: 'كيف تحذف البيانات التي تحتفظ بها BznsFlow عنك أو عن نشاطك، بما فيها البيانات التي استلمناها عند ربط واتساب عبر تسجيل الدخول بفيسبوك للأعمال.',
   sections: [
     {
@@ -94,14 +94,14 @@ const ar = {
       ],
       p2: [
         'إذا كان أحد العملاء قد ألغى اشتراكه في رسائلك، نحتفظ فقط برمز مشفّر أحادي الاتجاه لرقمه مع إلغاء الاشتراك، حتى لا يُراسَل مجدداً. ولا يمكن تحويله إلى الرقم.',
-        'نص الرسائل المقروء يُحذف تلقائياً بعد ٣٠ يوماً.',
+        'تبقى المحادثات وسجلات الرسائل الجماعية حتى يحذف النشاط جهة الاتصال أو يغلق حسابه. ويُحذف نص رسائل عيادات الأسنان والعيادات المشتركة في باقات القطاعات بعد ٢٤ ساعة.',
       ],
     },
     {
       h: 'بيانات إنستغرام والوصول',
       p: [
-        'اذكر اسم مستخدم إنستغرام عند طلب الحذف بالبريد. لإيقاف الاتصال اختر «فصل الاتصال» في بطاقة إنستغرام، أو أزل BznsFlow من التطبيقات المرتبطة في إنستغرام. الفصل يحذف بيانات الوصول ويوقف الردود؛ وتبقى المحادثات حتى حذفها أو انتهاء مدة الاحتفاظ بها.',
-        'يمكنك حذف جهات اتصال إنستغرام من شاشة جهات الاتصال نفسها. طلب حذف البيانات الذي ترسله Meta يوقف الاتصال ويضيف محادثات إنستغرام وجهات اتصالها إلى قائمة الحذف. يعرض رابط التأكيد المُعاد إلى Meta ما إذا كان الحذف قيد التنفيذ أو مكتملاً. تُحفظ نصوص رسائل إنستغرام لمدة ٣٠ يوماً.',
+        'اذكر اسم مستخدم إنستغرام عند طلب الحذف بالبريد. لإيقاف الاتصال اختر «فصل الاتصال» في بطاقة إنستغرام، أو أزل BznsFlow من التطبيقات المرتبطة في إنستغرام. الفصل يحذف بيانات الوصول ويوقف الردود؛ وتبقى المحادثات حتى حذفها.',
+        'يمكنك حذف جهات اتصال إنستغرام من شاشة جهات الاتصال نفسها. طلب حذف البيانات الذي ترسله Meta يوقف الاتصال ويضيف محادثات إنستغرام وجهات اتصالها إلى قائمة الحذف. يعرض رابط التأكيد المُعاد إلى Meta ما إذا كان الحذف قيد التنفيذ أو مكتملاً. تبقى محادثات إنستغرام حتى يحذف النشاط جهة الاتصال أو يكتمل طلب الحذف.',
       ],
     },
     {

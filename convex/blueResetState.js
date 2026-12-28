@@ -2,7 +2,19 @@
 // setup, chats and contacts so the owner can onboard again from nothing. The
 // login account and its sign-in sessions stay. Nothing here calls Meta; the
 // owner revokes Instagram access in Instagram's own settings.
+import { expireInboundMedia } from './blueInboundMedia.js';
+
 const BATCH = 500;
+// Nothing expires on its own, so the files behind these rows go with them.
+async function deleteFiles(ctx, messages, campaigns = []) {
+  for (const m of messages) await expireInboundMedia(ctx, m);
+  for (const c of campaigns) {
+    const file = c.headerMediaId ? await ctx.db.get(c.headerMediaId) : null;
+    if (!file) continue;
+    if (await ctx.db.system.get(file.storageId)) await ctx.storage.delete(file.storageId);
+    await ctx.db.delete(file._id);
+  }
+}
 const OPEN_SENDS = ['attempting'];
 
 export async function resetAccount(ctx, a) {
@@ -105,6 +117,7 @@ export async function resetAccount(ctx, a) {
   const counts = Object.fromEntries(Object.entries(rows).map(([table, list]) => [table, list.length]));
   if (a.dryRun === true) return { ok: true, value: { dryRun: true, counts } };
 
+  await deleteFiles(ctx, messages, campaigns);
   for (const list of Object.values(rows)) for (const row of list) await ctx.db.delete(row._id);
   // Anything left over (a table over one batch) is picked up by the caller re-running.
   const done = Object.values(rows).every(list => list.length < BATCH);
@@ -148,6 +161,7 @@ export async function resetMessages(ctx, a) {
   };
   const counts = Object.fromEntries(Object.entries(rows).map(([table, list]) => [table, list.length]));
   if (a.dryRun === true) return { ok: true, value: { dryRun: true, counts } };
+  await deleteFiles(ctx, messages);
   for (const list of Object.values(rows)) for (const row of list) await ctx.db.delete(row._id);
   return { ok: true, value: { dryRun: false, done: Object.values(rows).every(list => list.length < BATCH), counts } };
 }

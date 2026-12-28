@@ -36,9 +36,10 @@ async function publicMessage(ctx, m, now) {
   return {
     id: m._id,
     direction: m.direction,
-    text: kept ? m.text : null,
-    textExpired: !kept,
+    text: kept ? (m.text ?? null) : null,
+    textExpired: !kept || m.text === undefined,
     ...(media ? { media } : {}),
+    ...(m.shared ? { shared: m.shared } : {}),
     status: m.status,
     reason: m.reason || null,
     errorCode: m.errorCode ?? null,
@@ -149,6 +150,7 @@ async function lastMessage(ctx, conversationId, contactId, now) {
         direction: m.direction,
         text: m.textExpiresAt > now ? String(m.text || '').slice(0, 140) : null,
         ...(m.media ? { media: { kind: m.media.kind, ...(m.media.voice ? { voice: true } : {}) } } : {}),
+        ...(m.shared ? { shared: m.shared } : {}),
         status: m.status,
         at: m.at,
       }
@@ -172,6 +174,7 @@ async function conversationItem(ctx, person, tenant, now) {
   return {
     id: person._id,
     channel: person.channel || 'whatsapp',
+    ...(ownsIntegration(tenant, person.integrationId) ? {} : { earlier: true }),
     contact: publicContact(contact, person),
     lastMessage: await lastMessage(ctx, person._id, contact._id, now),
     updatedAt: person.updatedAt,
@@ -439,10 +442,7 @@ export async function executeDashboard(ctx, a, now = Date.now()) {
       const items = [];
       for (const contact of await searchContacts(ctx, accountId, a.search.trim(), SEARCH_LIMIT)) {
         const person = await conversationFor(ctx, contact);
-        if (
-          ownsIntegration(tenant, person?.integrationId) &&
-          (!a.channel || (person.channel || 'whatsapp') === a.channel)
-        )
+        if (person && (!a.channel || (person.channel || 'whatsapp') === a.channel))
           items.push(await conversationItem(ctx, person, tenant, now));
       }
       return ok({ items, cursor: null });
@@ -453,17 +453,17 @@ export async function executeDashboard(ctx, a, now = Date.now()) {
       .withIndex('by_account_updated', q =>
         cursor ? q.eq('accountId', accountId).lte('updatedAt', cursor.at) : q.eq('accountId', accountId),
       );
-    // Chats belong to the currently connected number; an old number's threads stay out of the list.
+    // An earlier number's chats are listed too, marked `earlier`: readable, but nothing can be sent from them.
     const rows = afterCursor(await query.order('desc').take(limit + 50), cursor, 'updatedAt').slice(0, limit);
     const items = [];
     for (const person of rows)
-      if (ownsIntegration(tenant, person.integrationId) && (!a.channel || (person.channel || 'whatsapp') === a.channel))
+      if (!a.channel || (person.channel || 'whatsapp') === a.channel)
         items.push(await conversationItem(ctx, person, tenant, now));
     return ok({ items, cursor: rows.length === limit ? encodeCursor(rows.at(-1).updatedAt, rows.at(-1)._id) : null });
   }
   if (a.operation === 'thread') {
     const person = await owned(ctx, a.conversationId, accountId, 'blueConversations');
-    if (!person || !ownsIntegration(tenant, person.integrationId)) return fail('conversation_not_found');
+    if (!person) return fail('conversation_not_found');
     const contact = await linkConversation(ctx, person, { sectorId, now, secret: tenant.secret });
     const before = Number.isSafeInteger(a.before) && a.before > 0 ? a.before : null;
     const page = await threadMessages(ctx, person, contact, before, THREAD_PAGE, now);
@@ -471,6 +471,7 @@ export async function executeDashboard(ctx, a, now = Date.now()) {
       conversation: {
         id: person._id,
         channel: person.channel || 'whatsapp',
+        ...(ownsIntegration(tenant, person.integrationId) ? {} : { earlier: true }),
         takeover: person.takeover,
         handoff: handoffFor(person),
         optout: person.optout || contact.optout,
@@ -531,13 +532,12 @@ export async function executeDashboard(ctx, a, now = Date.now()) {
     const contact = await owned(ctx, a.contactId, accountId, 'blueContacts');
     if (!contact || contact.state !== 'active') return fail('contact_not_found');
     if (a.confirm !== true) return fail('confirmation_required');
-    await deleteContact(ctx, contact, now);
-    return ok({ deleted: true });
+    return ok({ deleted: await deleteContact(ctx, contact, now) });
   }
 
   if (a.operation === 'export_chat') {
     const person = await owned(ctx, a.conversationId, accountId, 'blueConversations');
-    if (!person || !ownsIntegration(tenant, person.integrationId)) return fail('conversation_not_found');
+    if (!person) return fail('conversation_not_found');
     const contact = await linkConversation(ctx, person, { sectorId, now, secret: tenant.secret });
     const page = await threadMessages(ctx, person, contact, null, EXPORT_MESSAGES, now);
     return ok(exportChat(contact, person, page.messages));
@@ -567,9 +567,7 @@ export async function executeDashboard(ctx, a, now = Date.now()) {
       .withIndex('by_account_updated', q =>
         cursor ? q.eq('accountId', accountId).lte('updatedAt', cursor.at) : q.eq('accountId', accountId),
       );
-    const rows = afterCursor(await query.order('desc').take(60), cursor, 'updatedAt')
-      .filter(r => ownsIntegration(tenant, r.integrationId))
-      .slice(0, 10);
+    const rows = afterCursor(await query.order('desc').take(60), cursor, 'updatedAt').slice(0, 10);
     const chats = [];
     for (const person of rows) {
       const contact = await linkConversation(ctx, person, { sectorId, now, secret: tenant.secret });

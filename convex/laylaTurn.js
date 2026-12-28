@@ -13,6 +13,7 @@ import { parseBzns } from '../src/lib/bzns-doc.js';
 import { approvedKnowledge, publishedSections } from './knowledgeSourceState.js';
 import { HASIB_PLANS, planFor } from './hasib/plans.js';
 import { templateSendsFor, sentText, UNSENT } from './blueTemplateSends.js';
+import { sharedLine } from '../config/shared-message.js';
 import { mediaLine } from '../config/media-understanding.js';
 
 // Debounce: a customer's quick run of messages gets one answer.
@@ -119,6 +120,8 @@ export async function transcript(ctx, conversationId, now, limit = 30, contactId
 function turnOf(m, now) {
   const role = m.direction === 'in' ? 'customer' : m.direction === 'human' || m.manual ? 'team' : 'layla';
   const typed = typeof m.text === 'string' ? m.text.trim() : '';
+  if (role === 'customer' && m.shared && typed)
+    return { role, text: sharedLine(m.shared, typed), at: m.at, media: true, shared: true, words: '' };
   const media =
     role === 'customer' && m.media && m.media.status !== 'expired' && m.textExpiresAt > now ? m.media : null;
   const line = media ? mediaLine(media, m.mediaText) : '';

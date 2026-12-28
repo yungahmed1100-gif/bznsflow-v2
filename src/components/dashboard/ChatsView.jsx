@@ -5,6 +5,7 @@ import { formatPhone } from '../../lib/dashboard/phone';
 import { initials, listTimestamp } from '../../lib/dashboard/format';
 import { exportAccount } from '../../lib/dashboard/exports';
 import { ThreadView, mediaLabel } from './ThreadView';
+import { SharedLabel, sharedKind } from './SharedMessage';
 import { StatusTicks, QualificationChip } from './Badges';
 import { dashboardPermissions } from '../../lib/dashboard/permissions';
 
@@ -155,13 +156,17 @@ export function ChatsView({ s, overview, selected, onSelect, reminder = null }) 
                           {item.lastMessage.text ? ' ·' : ''}
                         </span>
                       )}
+                      <SharedLabel s={s} message={item.lastMessage} />
                       <span className="ld-preview" dir="auto">
-                        {item.lastMessage?.text ?? (item.lastMessage ? s.t('textExpired') : '')}
+                        {sharedKind(item.lastMessage) === 'unsupported'
+                          ? ''
+                          : (item.lastMessage?.text ?? (item.lastMessage ? s.t('textExpired') : ''))}
                       </span>
                     </span>
                     <span className="ld-conversation-tags">
                       <span className="ld-chip is-blue">{item.channel === 'instagram' ? 'Instagram' : 'WhatsApp'}</span>
-                      {item.takeover && <span className="ld-chip is-ink">{s.t('handling')}</span>}
+                      {item.earlier && <span className="ld-chip is-muted">{s.t('earlierChat')}</span>}
+                      {item.takeover && !item.earlier && <span className="ld-chip is-ink">{s.t('handling')}</span>}
                       {item.optout && <span className="ld-chip is-coral">{s.t('optedOut')}</span>}
                       {item.contact.status !== 'new' && <QualificationChip s={s} status={item.contact.status} />}
                     </span>

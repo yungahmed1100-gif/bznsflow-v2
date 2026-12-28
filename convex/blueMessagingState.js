@@ -710,7 +710,8 @@ export async function executeMessaging(ctx, a, now = Date.now()) {
       if (e.kind !== 'message' && e.kind !== 'echo') continue;
       const msgKey = `incoming:${a.integrationId}:${e.id}`;
       // What the rest of this turn reads as the customer's words: their text, or a voice note's transcript.
-      let text = e.text || '';
+      // A shared location, card or post is not something they said, so nothing is captured from it.
+      let text = e.shared ? '' : e.text || '';
       const held = e.kind === 'message' && e.media && typeof e.media === 'object' && !e.attach;
       if (e.attach) {
         const original = await message(msgKey);
@@ -729,6 +730,7 @@ export async function executeMessaging(ctx, a, now = Date.now()) {
           text: e.text,
           ...(e.kind === 'message' && MESSAGE_TOPICS.has(e.intent) ? { topic: e.intent } : {}),
           ...(held ? { media: { ...e.media, status: 'pending' } } : {}),
+          ...(e.shared ? { shared: e.shared } : {}),
           at: e.at,
           expiresAt: now + MESSAGE_RETENTION_MS,
           textExpiresAt: e.medicalContentWithheld ? Number.MAX_SAFE_INTEGER : now + textKeep,

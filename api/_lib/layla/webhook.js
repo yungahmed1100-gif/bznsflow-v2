@@ -190,15 +190,21 @@ function instagramEvents(body, c, now) {
         events.push({ kind: 'deleted', id: message.mid, from: senderId });
         continue;
       }
-      // Photos, voice notes, shares, story mentions and over-long text: Layla can't read them, so
-      // the wrapper acknowledges once in the business's style (as on WhatsApp) and the team takes over.
+      // Photos, voice notes, shares, story mentions and over-long text: the wrapper keeps what was sent.
       if (typeof message.text !== 'string' || !message.text.trim() || message.text.length > 1000) {
         const tooLong = typeof message.text === 'string' && message.text.length > 1000;
         // The first attachment's type and link travel with it: a photo or voice note is fetched and read (inbound-media.js).
         const first = !tooLong && Array.isArray(message.attachments) ? message.attachments[0] : null;
+        const { url, title } = first?.payload || {};
         const attachment =
-          typeof first?.type === 'string' && typeof first?.payload?.url === 'string'
-            ? { type: first.type.slice(0, 40), payload: { url: first.payload.url.slice(0, 2000) } }
+          typeof first?.type === 'string'
+            ? {
+                type: first.type.slice(0, 40),
+                payload: {
+                  ...(typeof url === 'string' ? { url: url.slice(0, 2000) } : {}),
+                  ...(typeof title === 'string' ? { title: title.slice(0, 200) } : {}),
+                },
+              }
             : null;
         events.push({
           kind: 'message',

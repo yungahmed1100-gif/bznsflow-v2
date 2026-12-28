@@ -53,6 +53,23 @@ const paymentStopped = (recipients = []) => ({
   recipients,
 });
 
+// Meta's approved "continue our conversation" template: no variables, so one tap sends it.
+const followup = {
+  id: '333',
+  name: 'chat_followup',
+  language: 'en',
+  category: 'MARKETING',
+  status: 'APPROVED',
+  parameterFormat: 'positional',
+  header: null,
+  body: 'Hello, this is Muscat Homes. We would like to continue our conversation.',
+  footer: '',
+  buttons: [{ type: 'QUICK_REPLY', text: 'Continue' }],
+  variables: [],
+  sendable: true,
+  unsupportedReason: null,
+  syncedAt: now,
+};
 function fixture() {
   const contact = (id, name, number, extra = {}) => ({
     id,
@@ -196,6 +213,7 @@ function api(
       state.messages[c.conversationId].filter(x => x.text).at(-1),
     ),
     updatedAt: c.lastActivityAt,
+    ...(c.earlier ? { earlier: true } : {}),
     takeover: !!state.takeover[c.conversationId],
     optout: c.optout,
     windowOpenUntil: c.windowOpenUntil,
@@ -237,6 +255,7 @@ function api(
           contact: c,
           conversation: {
             id: c.conversationId,
+            ...(c.earlier ? { earlier: true } : {}),
             takeover: !!state.takeover[c.conversationId],
             optout: c.optout,
             windowOpenUntil: c.windowOpenUntil,
@@ -252,8 +271,16 @@ function api(
           migrationPending: false,
           qualification: pack,
         });
+      case 'followup_template':
+        state.followup = state.followup === 'review' ? 'approved' : 'review';
+        return ok({
+          templates: state.followup === 'approved' ? [template, followup] : [template],
+          review: { states: [], rejected: false },
+        });
       case 'templates':
       case 'sync_templates': {
+        if (state.followup === 'approved')
+          return ok({ templates: [template, followup], syncedAt: now, stale: false, broadcastAvailable: true });
         // A stale list holds clinics_1 as the pre-release rules judged it, until a sync.
         if (body.action === 'sync_templates') state.synced = true;
         const stale = staleTemplates && !state.synced;
@@ -302,7 +329,12 @@ function api(
         for (const id of body.contactIds) {
           const c = known(id),
             granted = c?.consent?.status === 'granted' && !c.optout;
-          const { parameters, missing } = resolveParameters(template, body.mapping, c, own.get(id));
+          const { parameters, missing } = resolveParameters(
+            body.templateId === followup.id ? followup : template,
+            body.mapping,
+            c,
+            own.get(id),
+          );
           if (!granted || missing.length)
             excluded.push({
               contactId: id,
@@ -1046,7 +1078,7 @@ try {
     const listVisible = await page.locator('.ld-list').isVisible();
     assert.equal(listVisible, width > 768, `list beside thread at ${width}`);
     count++;
-    assert.match(await page.locator('.ld-messages').textContent(), /Text removed after 30 days/);
+    assert.match(await page.locator('.ld-messages').textContent(), /This text was removed/);
     count++;
     // Scrolling past the end of a pane never bounces the page and shows blank paper under the shell.
     assert.deepEqual(
@@ -1103,7 +1135,7 @@ try {
     }
     assert.equal(await page.locator('#ld-reply').count(), 0, 'composer disabled outside 24h');
     count++;
-    assert.match(await page.locator('.ld-window-closed').textContent(), /انتهت نافذة الرد/);
+    assert.match(await page.locator('.ld-window-closed').textContent(), /أرسل قالباً معتمداً الآن/);
     count++;
     assert.match(await page.locator('.ld-messages').textContent(), /131049/);
     count++;
@@ -2873,6 +2905,30 @@ try {
         at: now - 60000,
         media: { kind: 'audio', voice: true, status: 'failed', url: null },
       },
+      {
+        id: 's1',
+        direction: 'in',
+        shared: 'location',
+        text: 'Al Mouj\nhttps://www.google.com/maps/search/?api=1&query=23.6,58.5',
+        status: 'received',
+        at: now - 50000,
+      },
+      {
+        id: 's2',
+        direction: 'in',
+        shared: 'contact',
+        text: 'Sara\n+968 9100 2000',
+        status: 'received',
+        at: now - 40000,
+      },
+      { id: 's3', direction: 'in', text: 'See https://example.com/a.', status: 'received', at: now - 30000 },
+      {
+        id: 's4',
+        direction: 'in',
+        text: '[The customer sent a location, contact card or message type you cannot read]',
+        status: 'received',
+        at: now - 20000,
+      },
     ];
     const t = (en, ar) => (lang === 'ar' ? ar : en),
       tag = `media ${lang} ${width}`;
@@ -2918,6 +2974,14 @@ try {
     count++;
     await bubbles.nth(4).getByText(t('Couldn’t load this file', 'تعذّر تحميل الملف')).waitFor();
     count++;
+    assert.deepEqual(
+      await Promise.all([5, 6, 7].map(i => bubbles.nth(i).locator('a').getAttribute('href'))),
+      ['https://www.google.com/maps/search/?api=1&query=23.6,58.5', 'tel:+96891002000', 'https://example.com/a'],
+      `${tag}: a location, a contact's number and a typed link all open`,
+    );
+    count++;
+    await bubbles.nth(8).getByText(t('Not received', 'لم يصل المحتوى')).waitFor();
+    count++;
     assert.equal(
       await page
         .locator('.ld-messages')
@@ -2937,6 +3001,55 @@ try {
     count++;
     await page.screenshot({ path: `${OUT}/customer-media-${lang}-${width}.png`, fullPage: false });
     await context.close();
+  }
+
+  // After 24 hours: set the follow-up up once, then send it in one tap. Without consent, the usual consent step.
+  // A chat of an earlier connection can only be read.
+  for (const [lang, width] of [
+    ['en', 1280],
+    ['ar', 375],
+  ]) {
+    const t = (en, ar) => (lang === 'ar' ? ar : en);
+    const state = fixture();
+    const open = path => openPage(browser, { width, lang, path, handler: api(state) });
+    const { page, context } = await open('/layla/dashboard?tab=chats&chat=c-k2');
+    await page.getByRole('button', { name: t('Set up follow-up message', 'إعداد رسالة المتابعة') }).click();
+    await page.getByText(t('Meta is reviewing', 'تراجع Meta')).waitFor();
+    count++;
+    await page.getByRole('button', { name: t('Check approval', 'التحقق من الاعتماد') }).click();
+    const send = page.getByRole('button', { name: t('Send follow-up', 'إرسال متابعة'), exact: true });
+    await send.waitFor();
+    assert.equal(state.bodies.filter(b => b.action === 'campaign_create').length, 0, 'nothing is sent before the tap');
+    assert.deepEqual(await axe(page), []);
+    assert.equal(await noOverflow(page), true);
+    count += 3;
+    await page.screenshot({ path: `${OUT}/followup-${lang}-${width}.png` });
+    await send.click();
+    await page.getByText(t('Follow-up accepted', 'قُبلت رسالة المتابعة')).waitFor();
+    const [sent] = state.bodies.filter(b => b.action === 'campaign_create');
+    assert.deepEqual([sent.templateId, sent.contactIds, sent.origin, sent.confirm], ['333', ['k2'], 'chat', true]);
+    count += 2;
+    await context.close();
+
+    state.contacts[1].consent = { status: 'unknown', source: '', date: '', purpose: '' };
+    const asked = await open('/layla/dashboard?tab=chats&chat=c-k2');
+    await asked.page.getByRole('button', { name: t('Send follow-up', 'إرسال متابعة'), exact: true }).click();
+    await asked.page.getByRole('dialog').waitFor();
+    assert.equal(state.bodies.filter(b => b.action === 'campaign_create').length, 1, 'no send without consent');
+    count++;
+    await asked.page.screenshot({ path: `${OUT}/followup-consent-${lang}-${width}.png` });
+    await asked.context.close();
+
+    state.contacts[0].earlier = true;
+    state.messages['c-k1'] = [];
+    const old = await open('/layla/dashboard?tab=chats&chat=c-k1');
+    await old.page.getByText(t('You can read this chat', 'يمكنك قراءة هذه المحادثة')).waitFor();
+    await old.page.getByText(t('No messages are saved', 'لا توجد رسائل محفوظة')).waitFor();
+    assert.equal(await old.page.locator('#ld-reply').count(), 0, 'no composer on an earlier connection');
+    assert.deepEqual(await axe(old.page), []);
+    count += 4;
+    await old.page.screenshot({ path: `${OUT}/earlier-chat-${lang}-${width}.png` });
+    await old.context.close();
   }
 
   console.log(

@@ -977,7 +977,7 @@ test('the worker sends the file link; a missing file stops the campaign; files a
   assert.equal((await h.m.db.get(campaign.id)).reason, 'header_media_missing');
 });
 
-test('a used file stays while the chats show it, and goes 30 days after its campaign ends', async () => {
+test('a used file stays while the chats show it, and goes with its campaign', async () => {
   const { h, t, register, createImage } = await imageTenant();
   const file = h.m.putFile();
   const media = (await register(file)).value.media;
@@ -986,7 +986,11 @@ test('a used file stays while the chats show it, and goes 30 days after its camp
   h.m.advance(86400000 + 1);
   await h.maintain();
   assert.ok(await h.m.db.get(media.id), 'a day later the chats still show the header');
-  h.m.advance(30 * 86400000);
+  h.m.advance(400 * 86400000);
+  await h.maintain();
+  assert.ok(await h.m.db.get(media.id), 'and so they do a year later');
+  assert.ok(h.m.table('blueCampaignRecipients').length, 'with the record of who it was sent to');
+  await h.m.db.delete(campaign.id);
   await h.maintain();
   assert.equal(await h.m.db.get(media.id), null);
   assert.ok(h.m.deletedFiles.includes(file));

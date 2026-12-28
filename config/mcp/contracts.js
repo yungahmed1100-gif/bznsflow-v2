@@ -517,6 +517,13 @@ add('dashboard', 'campaign_billing_check', 'read', {}, [], {
   capability: 'broadcasts',
   description: "After fixing the payment method in Meta Billing, press Check again on the website's Broadcast page.",
 });
+// Submitting a template to Meta is the manager's own step on the website; sending an approved one is campaign_create.
+add('dashboard', 'followup_template', 'edit', {}, [], {
+  disposition: 'handoff',
+  path: '/layla/dashboard',
+  capability: 'broadcasts',
+  description: 'Open a chat past the 24-hour window and press Set up follow-up message on the website.',
+});
 registerProductTools(add, { s, b, arr, obj, id, version });
 for (const tool of rows) {
   const key = tool.name.replace(/^bznsflow_/, '');

@@ -1,4 +1,5 @@
 import { SECTION_VIEW_NAMES } from './view-strings.js';
+import { CHAT_STRINGS, CHAT_REASONS } from './chat-strings.js';
 import { BROADCAST_STRINGS, BROADCAST_REASONS } from './broadcast-strings.js';
 // Dashboard copy, Arabic and English. Plain, specific and short; reasons map
 // server codes to what the owner can do next.
@@ -93,6 +94,7 @@ const en = {
   media_audio: 'Audio',
   media_video: 'Video',
   media_document: 'File',
+  ...CHAT_STRINGS.en,
   mediaPending: 'Loading…',
   mediaFailed: 'Couldn’t load this file',
   mediaTooLarge: 'Too large to keep (over 16 MB)',
@@ -109,14 +111,15 @@ const en = {
   yourTeamApp: 'You · WhatsApp app',
   customer: 'Customer',
   template: 'Template',
-  textExpired: 'Text removed after 30 days',
+  textExpired: 'This text was removed',
   handling: 'Layla stopped',
   optedOut: 'Opted out',
   composer: 'Reply to {name}',
   send: 'Send',
   sending: 'Sending…',
   replyPauses: 'Sending a reply stops Layla in this chat.',
-  windowClosed: 'The 24-hour reply window closed {time}. WhatsApp only allows an approved template now.',
+  windowClosed:
+    'WhatsApp lets a business write freely for 24 hours after the customer’s last message. That ended {time}. Send an approved template now; when they reply, you can write freely again.',
   windowClosedWait: 'The 24-hour reply window closed {time}. You can reply as soon as this customer writes again.',
   sendTemplate: 'Send a template',
   windowOpen: 'Reply window open until {time}',
@@ -579,6 +582,7 @@ const ar = {
   media_audio: 'مقطع صوتي',
   media_video: 'فيديو',
   media_document: 'ملف',
+  ...CHAT_STRINGS.ar,
   mediaPending: 'جارٍ التحميل…',
   mediaFailed: 'تعذّر تحميل الملف',
   mediaTooLarge: 'أكبر من 16 ميغابايت ولم يُحفظ',
@@ -595,14 +599,15 @@ const ar = {
   yourTeamApp: 'أنت · تطبيق واتساب',
   customer: 'العميل',
   template: 'قالب',
-  textExpired: 'حُذف النص بعد ٣٠ يوماً',
+  textExpired: 'حُذف هذا النص',
   handling: 'ليلى متوقفة',
   optedOut: 'ألغى الاشتراك',
   composer: 'رد على {name}',
   send: 'إرسال',
   sending: 'جارٍ الإرسال…',
   replyPauses: 'إرسال رد يوقف ليلى في هذه المحادثة.',
-  windowClosed: 'انتهت نافذة الرد (٢٤ ساعة) {time}. يسمح واتساب الآن بقالب معتمد فقط.',
+  windowClosed:
+    'يسمح واتساب للنشاط بالكتابة بحرية لمدة ٢٤ ساعة بعد آخر رسالة من العميل، وانتهت المدة {time}. أرسل قالباً معتمداً الآن، وعندما يرد العميل يمكنك الكتابة بحرية من جديد.',
   windowClosedWait: 'انتهت نافذة الرد (٢٤ ساعة) {time}. يمكنك الرد فور أن يراسلك هذا العميل مجدداً.',
   sendTemplate: 'إرسال قالب',
   windowOpen: 'نافذة الرد مفتوحة حتى {time}',
@@ -999,6 +1004,7 @@ const reasons = {
     setup_required: 'Finish your business setup first.',
     connection_not_ready: 'WhatsApp connection needs attention. Check the connection, then try again.',
     reply_not_allowed: 'A reply needs a message from this customer in the last 24 hours.',
+    ...CHAT_REASONS.en,
     window_closed: 'The 24-hour reply window has closed. WhatsApp only allows an approved template now.',
     contact_opted_out: 'This customer opted out, so they can’t be messaged from BznsFlow.',
     messaging_paused_by_operator:
@@ -1063,6 +1069,7 @@ const reasons = {
     setup_required: 'أكمل إعداد نشاطك أولاً.',
     connection_not_ready: 'اتصال واتساب يحتاج مراجعة. افحص الاتصال ثم حاول مجدداً.',
     reply_not_allowed: 'يتطلب الرد رسالة من هذا العميل خلال آخر ٢٤ ساعة.',
+    ...CHAT_REASONS.ar,
     window_closed: 'انتهت نافذة الرد (٢٤ ساعة). يسمح واتساب الآن بقالب معتمد فقط.',
     contact_opted_out: 'ألغى هذا العميل الاشتراك، ولا يمكن مراسلته من BznsFlow.',
     messaging_paused_by_operator: 'الإرسال متوقف مؤقتاً من BznsFlow للصيانة. لم يُرسل ردك؛ حاول بعد قليل.',

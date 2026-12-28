@@ -164,10 +164,10 @@ test('exports carry only readable retained data and no internal identifiers or c
   const chat = (await h.dashboard('export_chat', { sessionHash: a.sessionHash, conversationId: person._id })).value;
   const json =
     JSON.stringify(chat) + JSON.stringify((await h.dashboard('export_contacts', { sessionHash: a.sessionHash })).value);
-  // The 31-day-old exchange is gone; only retained text is exported.
-  assert.equal(chat.messages.length, 2);
-  assert.equal(chat.messages[0].text, 'Still interested');
-  assert.match(chat.messages[1].text, /^Thanks/);
+  // Chats are kept until the owner deletes them, so the 31-day-old exchange is still there.
+  assert.equal(chat.messages.length, 4);
+  assert.equal(chat.messages[0].text, 'Villa for rent please');
+  assert.equal(chat.messages[2].text, 'Still interested');
   // A filler reply to a month-old question is not captured as the area.
   assert.equal(
     h.m.table('blueContacts')[0].fields.some(f => f.value === 'Still interested'),
@@ -186,11 +186,12 @@ test('exports carry only readable retained data and no internal identifiers or c
   }
 });
 
-test('new message text is retained for 30 days and expired text cannot be restored', async () => {
+test('message text is kept until deleted, and removed text is never shown', async () => {
   const { h, a } = await twoTenants();
   await h.inbound(a, { text: 'Retention check' });
   const incoming = h.m.table('blueMessages').find(r => r.direction === 'in');
-  assert.equal(incoming.textExpiresAt - incoming.at, 30 * 86400000);
+  h.m.advance(400 * 86400000);
+  await h.maintain();
   const thread = (await h.dashboard('thread', { sessionHash: a.sessionHash, conversationId: incoming.conversationId }))
     .value;
   assert.equal(thread.messages[0].text, 'Retention check');
@@ -478,4 +479,47 @@ test('check again asks Meta for the payment method and clears the payment alert 
     ['campaign_billing_checked', { ...args, confirm: true }],
   ]);
   assert.equal(owner.res.body.funded, true);
+});
+
+test('the follow-up set-up is the manager’s, checks the plan before Meta, and a long delete runs until done', async () => {
+  const { sealToken, credentialContext } = await import('../api/_lib/layla/customer-meta.js');
+  const sessionHash = 'd'.repeat(64);
+  const integration = { id: 'i1', phone: '1', waba: '2', path: 'new_number' };
+  integration.credential = sealToken('synthetic-token-value', credentialContext(sessionHash, integration), apiEnv);
+  let passes = 0;
+  const run = async (body, account = {}) => {
+    const ops = [],
+      named = [];
+    const res = response();
+    await createDashboardApi({
+      env: apiEnv,
+      store: async operation => {
+        ops.push(operation);
+        if (operation === 'overview') return { business: { name: 'Muscat Homes' } };
+        if (operation === 'contact_delete') return { deleted: ++passes === 3 };
+        return { templates: [] };
+      },
+      accounts: async () => ({ id: 'acct', email: 'a@example.com', draftHash: sessionHash, ...account }),
+      reviews: async () => ({ status: 'connected', integration }),
+      templates: async () => [],
+      followup: async ({ businessName }) => {
+        named.push(businessName);
+        return [
+          { language: 'ar', status: 'PENDING' },
+          { language: 'en', status: 'REJECTED' },
+        ];
+      },
+    })(request('POST', body), res);
+    return { body: res.body, ops, named };
+  };
+  const employee = await run({ action: 'followup_template' }, { workspaceRole: 'employee' });
+  assert.equal(employee.body.reason, 'manager_required');
+  assert.deepEqual(employee.named, []);
+  const owner = await run({ action: 'followup_template' });
+  assert.deepEqual(owner.named, ['Muscat Homes']);
+  assert.deepEqual(owner.ops, ['templates', 'overview', 'replace_templates', 'templates']);
+  assert.equal(owner.body.review.rejected, false);
+  const removed = await run({ action: 'contact_delete', contactId: 'c1', confirm: true });
+  assert.equal(removed.body.deleted, true);
+  assert.equal(removed.ops.length, 3);
 });

@@ -7,7 +7,7 @@ import { resendCampaign, resendableRecipients } from './blueCampaignResend.js';
 // Separate tables, rate counters and failure state from Layla's conversational
 // replies, so a broadcast can never pause or duplicate a chat response.
 import { resolveTenant, owned, encodeCursor, decodeCursor, afterCursor } from './blueTenant.js';
-import { DAY, displayName } from './blueContacts.js';
+import { DAY, KEPT_MS, displayName } from './blueContacts.js';
 import { marketingEligibility, recordUndeliverable } from './blueAudienceState.js';
 import { messagingReady } from './blueMessagingState.js';
 import { formatPhone } from '../src/lib/dashboard/phone.js';
@@ -30,8 +30,6 @@ export const STALE_ATTEMPT_MS = 120000;
 export const MAX_SCHEDULE_AHEAD_MS = 30 * DAY;
 // A header file is registered within minutes of its upload, so no older file in storage can be adopted.
 export const MEDIA_UPLOAD_WINDOW_MS = 15 * 60000;
-export const SENT_MEDIA_RETENTION_MS = 30 * DAY;
-const ENDED = ['completed', 'cancelled', 'blocked'];
 const ACCEPTED = ['submitted', 'sent', 'delivered', 'read'];
 const STATUSES = [
   'pending',
@@ -132,6 +130,8 @@ async function sentInLastDay(ctx, integrationId, now) {
     const rows = await ctx.db
       .query('blueCampaignRecipients')
       .withIndex('by_integration_status', q => q.eq('integrationId', integrationId).eq('status', status))
+      // Newest first: records are kept, so the last day must not be hidden behind older sends.
+      .order('desc')
       .take(2000);
     total += rows.filter(r => r.attemptAt && now - r.attemptAt < DAY).length;
   }
@@ -343,7 +343,7 @@ export async function executeCampaigns(ctx, a, now = Date.now()) {
         nextAttemptAt: Math.max(now, scheduledAt),
         at: Math.max(now, scheduledAt),
         updatedAt: now,
-        expiresAt: Math.max(now, scheduledAt) + 30 * DAY,
+        expiresAt: Math.max(now, scheduledAt) + KEPT_MS,
       });
     }
     return ok({ campaign: await publicCampaign(ctx, await ctx.db.get(campaignId)), excluded });
@@ -674,16 +674,17 @@ export async function maintainCampaigns(ctx, a, now = Date.now()) {
     .query('blueCampaignRecipients')
     .withIndex('by_expiry', q => q.lt('expiresAt', now))
     .take(100);
-  for (const r of expired) if (!['attempting', 'queued', 'pending'].includes(r.status)) await ctx.db.delete(r._id);
-  // Header files: an unused one goes after a day. A used one stays as long as the chats show what was
-  // sent (the recipients' 30-day text retention), counted from the end of its campaign.
+  // Rows from the earlier 30-day rule are kept from now on, like the chats they belong to.
+  for (const r of expired) await ctx.db.patch(r._id, { expiresAt: now + KEPT_MS });
+  // Header files: an unused one goes after a day. A used one stays with the chats that show it, until its
+  // campaign is deleted. Newest first, so kept files never hide an abandoned one.
   const media = await ctx.db
     .query('blueCampaignMedia')
     .withIndex('by_created', q => q.lt('createdAt', now - DAY))
+    .order('desc')
     .take(200);
   for (const m of media) {
-    const campaign = m.campaignId ? await ctx.db.get(m.campaignId) : null;
-    if (campaign && !(ENDED.includes(campaign.status) && campaign.updatedAt < now - SENT_MEDIA_RETENTION_MS)) continue;
+    if (m.campaignId && (await ctx.db.get(m.campaignId))) continue;
     if (await ctx.db.system.get(m.storageId)) await ctx.storage.delete(m.storageId);
     await ctx.db.delete(m._id);
   }

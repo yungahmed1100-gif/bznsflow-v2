@@ -14,12 +14,13 @@ const today = () => new Date().toISOString().slice(0, 10);
 
 /**
  * Three steps: template → numbers (typed, uploaded or saved, each with its own variable
- * values) → send. `single` pre-fills one chat contact; `tab` opens step 2 on a given tab.
+ * values) → send. `single` pre-fills one chat contact; `tab` opens step 2 on a given tab;
+ * `preset` is a template without variables already chosen, which opens on the last step.
  */
-export function CampaignWizard({ s, overview, templates: given, single, tab = 'manual', onDone, onTimezone }) {
-  const [step, setStep] = useState(0);
-  const [templates, setTemplates] = useState(given || null);
-  const [templateId, setTemplateId] = useState('');
+export function CampaignWizard({ s, overview, templates: given, preset, single, tab = 'manual', onDone, onTimezone }) {
+  const [step, setStep] = useState(preset ? 2 : 0);
+  const [templates, setTemplates] = useState(given || (preset ? [preset] : null));
+  const [templateId, setTemplateId] = useState(preset?.id || '');
   const [rules, setRules] = useState([]);
   const [rows, setRows] = useState(() => (single ? [rowFromContact(single)] : []));
   const [headers, setHeaders] = useState([]);

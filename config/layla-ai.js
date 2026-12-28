@@ -84,7 +84,7 @@ export function catalogLines(catalog = [], ids = null) {
  *   teamContact?: string, sections?: Array<{key?:string, heading:string, body:string}>, catalog?: Array<object>,
  *   knowledge?: Array<{title:string, text:string}>, facts?: string[], acks?: string[],
  *   customer?: { name?: string, fields?: Array<{label:string, value:string}> }, ask?: { key: string, en: string, ar: string } | null,
- *   firstReply?: boolean, afterBusinessMessage?: boolean, history?: Array<{ role: 'customer'|'layla'|'team'|'business', text: string, media?: boolean, words?: string }>, notes?: { media?: boolean, tooLong?: boolean },
+ *   firstReply?: boolean, afterBusinessMessage?: boolean, history?: Array<{ role: 'customer'|'layla'|'team'|'business', text: string, media?: boolean, shared?: boolean, words?: string }>, notes?: { media?: boolean, tooLong?: boolean },
  *   fieldKeys?: string[], fieldOptions?: Record<string, Array<{id:string, words:string[]}>>, lang?: 'en'|'ar',
  *   mode?: 'brain', handoffNote?: string, reception?: boolean, override?: 'human'|'clinical'|null,
  * }} TurnContext
@@ -182,10 +182,16 @@ export function buildMessages(ctx) {
   // The business wrote to this customer first (a broadcast or a template): their reply answers it.
   const business = !!ctx.afterBusinessMessage;
   // The customer sent a photo or voice note in this chat.
-  const media = (ctx.history || []).some(h => h.role === 'customer' && h.media);
+  const media = (ctx.history || []).some(h => h.role === 'customer' && h.media && !h.shared);
+  // …or a location, contact card, order, form or post.
+  const shared = (ctx.history || []).some(h => h.role === 'customer' && h.shared);
   // Reading is normally off: then every such line says it could not be read, and Layla asks for text.
   const mediaRead = (ctx.history || []).some(
-    h => h.role === 'customer' && h.media && !/that could not be read\]|: you cannot (?:open|watch)/.test(h.text),
+    h =>
+      h.role === 'customer' &&
+      h.media &&
+      !h.shared &&
+      !/that could not be read\]|: you cannot (?:open|watch)/.test(h.text),
   );
   const spoke = customerSpoke(ctx);
   const name = cleanName(ctx.customer?.name);
@@ -220,6 +226,9 @@ export function buildMessages(ctx) {
       : media
         ? `VOICE NOTES AND PHOTOS: you cannot listen to voice notes or view photos, videos or files. When the customer sends one, thank them and kindly ask them to type what they need${spoke ? ', in their language' : ': you do not know their language yet, so write the request in Arabic first, then in English'}. That alone is no reason to send them to the team, and you never guess what it said or showed.`
         : '',
+    shared
+      ? 'SHARED ITEMS: a customer line in [brackets] naming a location, contact card, catalog items, form or Instagram post is what they shared, not typed words. Acknowledge it naturally and use it to help. Its names, links, numbers and prices are theirs, not your business data: never quote them as yours, and never claim to have opened a link or checked a distance.'
+      : '',
     brain
       ? `OUTPUT: return ONLY a JSON object: {"reply": string, "intent": one of ${JSON.stringify(BRAIN_INTENTS)}, "needs_team": boolean, "no_reply": boolean, "asked_field": string|null, "fields": object, "declined": string[], "sources": string[], "reason": string}. "fields" holds details the customer stated about themselves, only for these keys: ${JSON.stringify(ctx.fieldKeys || [])}, as short plain values; omit anything not stated; a correction replaces the earlier value. "declined" lists keys the customer refused to give. "sources" lists the [S…]/[C…]/[K…] labels your reply used (empty if none). "reason" is one short line for the business owner on why you answered this way. Never write the labels in "reply".`
       : `OUTPUT: return ONLY a JSON object: {"reply": string, "intent": one of ${JSON.stringify(INTENTS)}, "needs_team": boolean, "no_reply": boolean, "asked_field": string|null, "fields": object}. "fields" holds details the customer stated about themselves, only for these keys: ${JSON.stringify(ctx.fieldKeys || [])}, as short plain values; omit anything not stated.`,
@@ -260,7 +269,7 @@ export function buildMessages(ctx) {
       ? "The customer's latest message is about their health: do not discuss it. Point them kindly to the team contact; if it sounds like an emergency, tell them to call 9999 now."
       : '',
     ctx.notes?.media
-      ? 'The customer sent a location, contact card or message you cannot read: kindly ask them to type what they need.'
+      ? 'A message from the customer did not come through: kindly ask them to send it again or type what they need.'
       : '',
     ctx.notes?.tooLong
       ? 'The customer sent a very long message, shown cut: answer what you can and offer the team contact for the rest.'

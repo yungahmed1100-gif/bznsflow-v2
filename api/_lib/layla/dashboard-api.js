@@ -12,6 +12,7 @@ import { credentialContext, openToken } from './customer-meta.js';
 import { dashboardStore } from './dashboard-store.js';
 import {
   fetchApprovedTemplates,
+  ensureFollowupTemplate,
   fetchFundingSource,
   fetchMessagingAllowance,
   fetchTemplateSample,
@@ -44,6 +45,7 @@ const BROADCAST_ACTIONS = new Set(['campaign_create', 'campaign_cancel', 'campai
 // Per-recipient values ride on preview and create; Convex's dashboard route accepts up to 256 KiB.
 const LIMITS = { import_contacts: 60000, campaign_preview: 240000, campaign_create: 240000 };
 const DEFAULT_BODY_LIMIT = 6000;
+const DELETE_PASSES = 20;
 const id = value => (typeof value === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(value) ? value : undefined);
 const uuid = value => (typeof value === 'string' && /^[a-f0-9-]{36}$/.test(value) ? value : undefined);
 const optionalString = (value, n) => (typeof value === 'string' && value.length <= n ? value : undefined);
@@ -98,6 +100,7 @@ export function createDashboardApi({
   allowance = fetchMessagingAllowance,
   templateSample = fetchTemplateSample,
   fundingSource = fetchFundingSource,
+  followup = ensureFollowupTemplate,
 } = {}) {
   async function graphContext(sessionHash) {
     const row = await reviews('get', { sessionHash });
@@ -224,15 +227,19 @@ export function createDashboardApi({
           }),
         );
       }
-      if (action === 'contact_delete')
-        return reply(
-          await store('contact_delete', {
+      if (action === 'contact_delete') {
+        // A very long chat is deleted in several passes; the contact itself goes with the last one.
+        for (let pass = 0; pass < DELETE_PASSES; pass++) {
+          const result = await store('contact_delete', {
             sessionHash,
             actorAccountId: account.id,
             contactId: id(body.contactId) || '',
             confirm: body.confirm === true,
-          }),
-        );
+          });
+          if (result.deleted !== false) return reply(result);
+        }
+        throw new PilotError('delete_incomplete', 503);
+      }
       if (action === 'import_contacts') {
         const consent =
           body.consent && typeof body.consent === 'object'
@@ -265,6 +272,26 @@ export function createDashboardApi({
           templates: records,
         });
         return reply(await store('templates', { sessionHash, actorAccountId: account.id }));
+      }
+      // The manager's "continue our conversation" template: submitted to Meta once, then checked on.
+      if (action === 'followup_template') {
+        if (account.workspaceRole === 'employee') throw new PilotError('manager_required', 403);
+        // Convex settles sign-in, plan and role before Meta is asked for anything.
+        await store('templates', { sessionHash, actorAccountId: account.id });
+        const { business } = await store('overview', { sessionHash, actorAccountId: account.id });
+        const { integration, token, c } = await graphContext(sessionHash);
+        const states = await followup({ c, integration, token, fetcher, businessName: business.name });
+        const records = await templates({ c, integration, token, fetcher });
+        await store('replace_templates', {
+          sessionHash,
+          actorAccountId: account.id,
+          integrationId: integration.id,
+          templates: records,
+        });
+        return reply({
+          ...(await store('templates', { sessionHash, actorAccountId: account.id })),
+          review: { states, rejected: states.every(x => x.status === 'REJECTED') },
+        });
       }
       if (action === 'campaign_preview' || action === 'campaign_create') {
         const values = recipientValues(body.values);
