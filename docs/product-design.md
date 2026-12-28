@@ -8,6 +8,8 @@ Retain cream `#F6EFDF`, near-black `#1A1A1A`, Poppins and IBM Plex Sans Arabic, 
 
 The first viewport identifies the workspace and current task, then gives a primary action and work requiring attention. Desktop navigation has labels alongside icons. Mobile opens the same destinations in a native modal, with Escape, focus trapping and focus restoration. URL state remains the authority for sections and selected records. Real-estate deal/stage links and automotive work filters survive reload and browser back.
 
+The owner dashboard's menu, first screen and surfaces follow "Owner dashboard shell — dark menu, white work area (2026-12-28)" in `DESIGN.md`.
+
 ## Workspaces
 
 | Surface | Primary work |

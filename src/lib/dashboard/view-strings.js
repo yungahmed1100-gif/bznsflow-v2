@@ -6,6 +6,12 @@
 
 export const SECTION_VIEW_NAMES = {
   en: {
+    marketing: 'Marketing',
+    emailCampaigns: 'Email campaigns',
+    orders: 'Orders',
+    stock: 'Stock',
+    service: 'Service',
+    work: 'Work',
     view_settings_services: 'Services & prices',
     view_work_board: 'Board',
     view_work_viewings: 'Viewings',
@@ -39,6 +45,12 @@ export const SECTION_VIEW_NAMES = {
     view_insights_expenses: 'Expenses',
   },
   ar: {
+    marketing: 'التسويق',
+    emailCampaigns: 'حملات البريد',
+    orders: 'الطلبات',
+    stock: 'المخزون',
+    service: 'الصيانة',
+    work: 'العمل',
     view_settings_services: 'الخدمات والأسعار',
     view_work_board: 'اللوحة',
     view_work_viewings: 'المعاينات',
@@ -72,6 +84,14 @@ export const SECTION_VIEW_NAMES = {
     view_insights_expenses: 'المصروفات',
   },
 };
+
+/** A tab's name inside its menu item: the section's own name when it has no views. */
+export function pageTabLabel(s, { tab, view }) {
+  if (tab === 'broadcasts') return s.t('broadcasts');
+  // "Overview" and "Campaigns" only made sense while Insights and Email had a menu item of their own.
+  if (view === 'overview' || view === 'campaigns') return s.t(tab === 'email' ? 'emailCampaigns' : 'insights');
+  return view ? viewLabel(s, tab, view) : tab === 'team' ? s.t('view_settings_team') : s.t(tab);
+}
 
 /**
  * A dashboard view's name: worded for its section when it has its own, else the view's shared name.

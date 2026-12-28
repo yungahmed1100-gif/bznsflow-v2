@@ -90,6 +90,13 @@ export function RulesForm({
     if (await onSave({ [argKey]: values, ...(extra.outer ? extra.outer(form) : {}) })) setSaved(true);
   };
   const modes = { ...MODES, task: taskLabel };
+  // "1 day before the viewing"
+  const timing = ({ amount, unit, ...rule }) => {
+    const [, en, arabic] = UNITS.find(([n]) => n === unit),
+      when = pick(offsetLabel(rule));
+    if (ar) return `${when}: ${amount} ${arabic}`;
+    return `${amount} ${Number(amount) === 1 ? en.slice(0, -1) : en} ${when.toLowerCase()}`;
+  };
   return (
     <form className="hb-rules" onSubmit={submit}>
       <PageHeader icon="repeat" title={tr('Follow-up rules', 'قواعد المتابعة')} description={pick(description)} />
@@ -105,40 +112,50 @@ export function RulesForm({
             />{' '}
             {tr('Rule is on', 'القاعدة مفعّلة')}
           </label>
-          <div className="hb-rule-fields">
-            <label className="ld-field">
-              {pick(offsetLabel(rule))}
-              <input
-                type="number"
-                min="1"
-                step="1"
-                required
-                value={rule.amount}
-                onChange={e => setRule(rule.id, { amount: e.target.value })}
-              />
-            </label>
-            <label className="ld-field">
-              {tr('Unit', 'الوحدة')}
-              <select value={rule.unit} onChange={e => setRule(rule.id, { unit: Number(e.target.value) })}>
-                {UNITS.map(([n, en, arabic]) => (
-                  <option key={n} value={n}>
-                    {ar ? arabic : en}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="ld-field">
-              {tr('What it does', 'ماذا تفعل')}
-              <select value={rule.mode} onChange={e => setRule(rule.id, { mode: e.target.value })}>
-                {modeOrder.map(mode => (
-                  <option key={mode} value={mode}>
-                    {pick(modes[mode])}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
-          {ruleNote && <p className="ld-help">{pick(ruleNote)}</p>}
+          {/* What the rule does now, in one line; its fields open on request. A refused value opens them too, so the
+              browser can point at it. */}
+          <details className="hb-rule-more" onInvalidCapture={e => (e.currentTarget.open = true)}>
+            <summary>
+              <span>
+                {timing(rule)} · {pick(modes[rule.mode])}
+              </span>
+              <strong>{tr('Change', 'تغيير')}</strong>
+            </summary>
+            <div className="hb-rule-fields">
+              <label className="ld-field">
+                {pick(offsetLabel(rule))}
+                <input
+                  type="number"
+                  min="1"
+                  step="1"
+                  required
+                  value={rule.amount}
+                  onChange={e => setRule(rule.id, { amount: e.target.value })}
+                />
+              </label>
+              <label className="ld-field">
+                {tr('Unit', 'الوحدة')}
+                <select value={rule.unit} onChange={e => setRule(rule.id, { unit: Number(e.target.value) })}>
+                  {UNITS.map(([n, en, arabic]) => (
+                    <option key={n} value={n}>
+                      {ar ? arabic : en}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="ld-field">
+                {tr('What it does', 'ماذا تفعل')}
+                <select value={rule.mode} onChange={e => setRule(rule.id, { mode: e.target.value })}>
+                  {modeOrder.map(mode => (
+                    <option key={mode} value={mode}>
+                      {pick(modes[mode])}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+            {ruleNote && <p className="ld-help">{pick(ruleNote)}</p>}
+          </details>
         </fieldset>
       ))}
       <fieldset className="hb-panel">

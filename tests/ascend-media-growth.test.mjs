@@ -51,7 +51,7 @@ test('six tabs with Productions as Work; a producer sees no Insights or Settings
     ['money', null, ['insights', null]],
     ['team', null, ['settings', 'team']],
     ['contacts', null, ['customers', null]],
-    ['nothing', null, ['work', 'board']],
+    ['nothing', null, ['chats', null]],
   ])
     assert.deepEqual(Object.values(resolveTab(tab, view, map)), expected, `${tab} → ${expected}`);
 });

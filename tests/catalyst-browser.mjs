@@ -36,16 +36,16 @@ const open = async (width, lang, path) => {
 const current = page => page.locator('.ld-nav a[aria-current="page"]').innerText();
 
 try {
-  // 1. Catalyst is four tabs: Chats, Broadcasts, Customers, Settings. Deep and old links land on the right
+  // 1. Catalyst is four tabs: Chats, Customers, Broadcasts, Settings. Deep and old links land on the right
   //    tab; gated tabs fall back to Chats.
-  const TABS = ['chats', 'broadcasts', 'customers', 'settings'];
+  const TABS = ['chats', 'customers', 'broadcasts', 'settings'];
   for (const lang of ['en', 'ar']) {
     for (const width of [1440, 768, 320]) {
       for (const [tab, expected] of [
         ['chats', 0],
-        ['broadcasts', 1],
-        ['broadcast', 1],
-        ['customers', 2],
+        ['broadcasts', 2],
+        ['broadcast', 2],
+        ['customers', 1],
         ['settings', 3],
         ['money', 0],
         ['orders', 0],
@@ -184,10 +184,10 @@ try {
     await page.getByText('Salma Al Harthy').first().click();
     // One switch per chat: off means the team replies, on hands the chat back to Layla.
     const live = page.getByRole('switch', {
-      name: lang === 'ar' ? /ليلى تعمل في هذه المحادثة/ : /Layla is live in this chat/,
+      name: lang === 'ar' ? /ليلى ترد هنا/ : /Layla replies here/,
     });
     const stopped = page.getByRole('switch', {
-      name: lang === 'ar' ? /ليلى متوقفة في هذه المحادثة/ : /Layla is stopped in this chat/,
+      name: lang === 'ar' ? /أنت ترد هنا/ : /You reply here/,
     });
     await live.click();
     await stopped.waitFor();

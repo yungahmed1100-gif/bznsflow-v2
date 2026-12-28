@@ -125,9 +125,6 @@
     "no-unused-vars": 1,
     "react-hooks/exhaustive-deps": 2
   },
-  "src/components/dashboard/ChatsView.jsx": {
-    "no-unused-vars": 1
-  },
   "src/components/dashboard/ConsentForm.jsx": {
     "no-unused-vars": 1
   },

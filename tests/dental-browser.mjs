@@ -109,8 +109,8 @@ const value = r => {
 const chip = (page, text) => record(page).locator('header .ld-chip', { hasText: text }).first().waitFor();
 
 const TABS = {
-  en: ['Chats', 'Visits', 'Patients', 'Broadcasts', 'Insights', 'Settings'],
-  ar: ['المحادثات', 'الزيارات', 'المرضى', 'الرسائل الجماعية', 'المؤشرات', 'الإعدادات'],
+  en: ['Chats', 'Visits', 'Patients', 'Broadcasts', 'Settings'],
+  ar: ['المحادثات', 'الزيارات', 'المرضى', 'الرسائل الجماعية', 'الإعدادات'],
 };
 const READY = {
   schedule: '.hb-day-nav',
@@ -162,7 +162,7 @@ try {
               eq(
                 nav,
                 who === 'manager' ? TABS[lang] : TABS[lang].slice(0, 3),
-                `${who} sees ${who === 'manager' ? 'the six tabs' : 'Chats, Visits and Patients'} in order, ${lang}`,
+                `${who} sees ${who === 'manager' ? 'the five menu items' : 'Chats, Visits and Patients'} in order, ${lang}`,
               );
             }
             eq(await noOverflow(page), true, `${who} ${view} overflow ${lang} ${width}`);
@@ -390,7 +390,7 @@ try {
 
   // 7. Chat → visit → Back to chat; patient → visit card.
   {
-    const { page, context } = await open(manager.base, 1280, 'en', '/layla/dashboard?tab=chats');
+    const { page, context } = await open(manager.base, 1440, 'en', '/layla/dashboard?tab=chats');
     // A confirmed visit that is its patient's next one (the card shows the earliest booked, confirmed or arrived visit not yet over).
     const all = value(await api(page, manager.base, 'dental_visits', {})).items,
       now = Date.now();
@@ -438,6 +438,7 @@ try {
       await page.locator('fieldset', { hasText: 'Overdue balance' }).locator('input[type=checkbox]').isChecked(),
       'the rules start on, writing drafts',
     );
+    await page.locator('fieldset', { hasText: 'Overdue balance' }).locator('summary').click();
     await page.locator('fieldset', { hasText: 'Overdue balance' }).locator('select').nth(1).selectOption('task');
     await page.getByRole('button', { name: 'Save' }).click();
     await page.getByText('Saved. Rules apply from the next check.').waitFor();
@@ -487,7 +488,7 @@ try {
       'but records the clinician’s recall date',
     );
     await page.goto(`${desk.base}/en/layla/dashboard?tab=insights`);
-    await page.locator(READY.schedule).waitFor();
+    await page.locator('.ld-chats').waitFor();
     eq(await page.locator('.hb-kpis').count(), 0, 'Insights is not open to a receptionist');
     await context.close();
   }

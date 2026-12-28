@@ -3,6 +3,26 @@
 export const CHAT_STRINGS = {
   en: {
     earlierChat: 'Earlier connection',
+    filter_all: 'All',
+    filter_waiting: 'Unanswered',
+    filter_handling: 'You reply',
+    chatFilters: 'Show chats',
+    waitingMark: 'Waiting for a reply',
+    waitingFirst: 'Waiting for you',
+    otherChats: 'Other chats',
+    noWaiting: 'Nobody is waiting for a reply.',
+    noHandling: 'Layla is answering every chat. Chats you take over appear here.',
+    details: 'Details',
+    detailsTitle: 'Customer details',
+    detailsClose: 'Close details',
+    chatOptions: 'Chat options',
+    laylaHere: 'Layla replies here',
+    youHere: 'You reply here',
+    windowShort: '24-hour reply window closed {time}',
+    windowWhy: 'Why?',
+    windowHide: 'Hide',
+    windowReopen: 'Reply options',
+    followupPreview: 'See the message',
     earlierChatHelp: 'This chat belongs to a number or account that is no longer connected.',
     earlierChatComposer:
       'You can read this chat, but not reply from it. New messages arrive in the connected number’s chat.',
@@ -13,7 +33,7 @@ export const CHAT_STRINGS = {
     followupFee: 'Meta may charge your WhatsApp account for this message.',
     followupSetup: 'Set up follow-up message',
     followupSetupHelp:
-      'Set this up once: we submit a short “continue our conversation” message to Meta. After approval you can send it here in one tap.',
+      'One-time setup: Meta approves a short “continue our conversation” message, then you send it here in one tap.',
     followupPending: 'Meta is reviewing the follow-up message. This can take up to 24 hours.',
     followupRejected:
       'Meta did not approve the follow-up message. Open WhatsApp Manager to see why, or send another template.',
@@ -31,6 +51,26 @@ export const CHAT_STRINGS = {
   },
   ar: {
     earlierChat: 'اتصال سابق',
+    filter_all: 'الكل',
+    filter_waiting: 'بلا رد',
+    filter_handling: 'أنت ترد',
+    chatFilters: 'عرض المحادثات',
+    waitingMark: 'بانتظار الرد',
+    waitingFirst: 'بانتظارك',
+    otherChats: 'محادثات أخرى',
+    noWaiting: 'لا أحد ينتظر رداً.',
+    noHandling: 'ليلى ترد على كل المحادثات. تظهر هنا المحادثات التي تستلمها.',
+    details: 'التفاصيل',
+    detailsTitle: 'تفاصيل العميل',
+    detailsClose: 'إغلاق التفاصيل',
+    chatOptions: 'خيارات المحادثة',
+    laylaHere: 'ليلى ترد هنا',
+    youHere: 'أنت ترد هنا',
+    windowShort: 'انتهت مهلة الرد (24 ساعة) {time}',
+    windowWhy: 'لماذا؟',
+    windowHide: 'إخفاء',
+    windowReopen: 'خيارات الرد',
+    followupPreview: 'عرض الرسالة',
     earlierChatHelp: 'هذه المحادثة تخص رقماً أو حساباً لم يعد متصلاً.',
     earlierChatComposer: 'يمكنك قراءة هذه المحادثة لكن لا يمكنك الرد منها. تصل الرسائل الجديدة في محادثة الرقم المتصل.',
     emptyChat:
@@ -39,8 +79,7 @@ export const CHAT_STRINGS = {
     followupSent: 'قُبلت رسالة المتابعة للإرسال. عندما يرد العميل يمكنك الكتابة بحرية لمدة 24 ساعة.',
     followupFee: 'قد تحاسب Meta حساب واتساب الخاص بك على هذه الرسالة.',
     followupSetup: 'إعداد رسالة المتابعة',
-    followupSetupHelp:
-      'تُعدّ مرة واحدة: نرسل إلى Meta رسالة قصيرة لمتابعة المحادثة، وبعد اعتمادها ترسلها من هنا بضغطة واحدة.',
+    followupSetupHelp: 'إعداد لمرة واحدة: تعتمد Meta رسالة قصيرة لمتابعة المحادثة، ثم ترسلها من هنا بضغطة واحدة.',
     followupPending: 'تراجع Meta رسالة المتابعة. قد يستغرق ذلك حتى 24 ساعة.',
     followupRejected: 'لم تعتمد Meta رسالة المتابعة. افتح مدير واتساب لمعرفة السبب، أو أرسل قالباً آخر.',
     followupCheck: 'التحقق من الاعتماد',
@@ -58,10 +97,27 @@ export const CHAT_STRINGS = {
 };
 export const CHAT_REASONS = {
   en: {
+    followup_meta_slow:
+      'Meta took too long to answer. It may have received the message: press again in a minute to check. It won’t be created twice.',
+    followup_meta_reconnect:
+      'Meta no longer accepts this WhatsApp connection. Reconnect WhatsApp in Settings › Channels.',
+    followup_meta_permission:
+      'Meta says this connection may not create messages. Check your access to the WhatsApp account in Meta Business settings.',
+    followup_meta_limit: 'Meta has paused new messages from this account for now. Try again in an hour.',
+    followup_meta_refused:
+      'Meta refused the follow-up message. Open WhatsApp Manager to check the account, or send another template.',
+    followup_meta_unreachable: 'Couldn’t reach Meta, so nothing was set up. Try again in a minute.',
     business_name_required: 'Add your business name first, then set up the follow-up message.',
     delete_incomplete: 'This chat is very long and was only partly deleted. Press delete again to finish.',
   },
   ar: {
+    followup_meta_slow: 'تأخرت Meta في الرد وقد تكون استلمت الرسالة. اضغط مرة أخرى بعد دقيقة للتحقق، ولن تُنشأ مرتين.',
+    followup_meta_reconnect: 'لم تعد Meta تقبل اتصال واتساب هذا. أعد ربط واتساب من الإعدادات › القنوات.',
+    followup_meta_permission:
+      'تقول Meta إن هذا الاتصال لا يملك صلاحية إنشاء الرسائل. تحقق من صلاحيتك على حساب واتساب في إعدادات Meta للأعمال.',
+    followup_meta_limit: 'أوقفت Meta إنشاء الرسائل من هذا الحساب مؤقتاً. حاول بعد ساعة.',
+    followup_meta_refused: 'رفضت Meta رسالة المتابعة. افتح مدير واتساب للتحقق من الحساب، أو أرسل قالباً آخر.',
+    followup_meta_unreachable: 'تعذّر الوصول إلى Meta، ولم يُعدّ شيء. حاول بعد دقيقة.',
     business_name_required: 'أضف اسم نشاطك أولاً، ثم أعدّ رسالة المتابعة.',
     delete_incomplete: 'هذه المحادثة طويلة جداً وحُذف جزء منها فقط. اضغط حذف مرة أخرى لإكمال الحذف.',
   },

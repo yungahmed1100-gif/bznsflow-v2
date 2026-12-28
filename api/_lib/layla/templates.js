@@ -37,27 +37,70 @@ export async function fetchApprovedTemplates({ c, integration, token, fetcher })
   return templates;
 }
 
+// Meta checks a new template while the request is open, which takes longer than a read.
+const CREATE_TIMEOUT_MS = 25000,
+  LOOKUP_TIMEOUT_MS = 12000;
+const PERMISSION_CODES = new Set([3, 10, 200, 299]),
+  LIMIT_CODES = new Set([4, 80007, 80008]);
+
+/** Why Meta did not take the follow-up template, as a reason the owner can act on. */
+function followupFailure(error) {
+  const { providerCode: code, timedOut } = error;
+  if (error.code !== 'meta_connection_unavailable') return error;
+  if (timedOut) return new PilotError('followup_meta_slow', 504);
+  if (code === 190) return new PilotError('followup_meta_reconnect', 409);
+  if (PERMISSION_CODES.has(code)) return new PilotError('followup_meta_permission', 409);
+  if (LIMIT_CODES.has(code)) return new PilotError('followup_meta_limit', 429);
+  return new PilotError(code ? 'followup_meta_refused' : 'followup_meta_unreachable', 502);
+}
+async function followupRequest(step, request) {
+  try {
+    return await request;
+  } catch (error) {
+    // Codes only: never the token, an account id or Meta's text.
+    console.error(
+      '[followup-template] %s failed: code=%s subcode=%s timeout=%s',
+      step,
+      error.providerCode ?? 'none',
+      error.providerSubcode ?? 'none',
+      !!error.timedOut,
+    );
+    throw followupFailure(error);
+  }
+}
+
 /**
  * Submits the follow-up template to Meta for each language it does not have yet, and says where each stands.
- * Asking again never creates a second one, so the same call also checks on a review.
+ * Asking again never creates a second one, so the same call also checks on a review. One language is enough to
+ * go on with: it fails only when Meta took neither.
  * @returns {Promise<Array<{ language: string, status: string }>>}
  */
 export async function ensureFollowupTemplate({ c, integration, token, fetcher, businessName }) {
   const wanted = FOLLOWUP_LANGUAGES.map(language => followupTemplate(language, businessName));
   if (wanted.some(t => !t)) throw new PilotError('business_name_required', 409);
   const query = new URLSearchParams({ name: FOLLOWUP_TEMPLATE, fields: 'name,language,status', limit: '25' });
-  const found = await metaRequest(c, `${integration.waba}/message_templates?${query}`, token, fetcher);
-  if (!Array.isArray(found.data)) throw new PilotError('meta_connection_unavailable', 502);
+  const path = `${integration.waba}/message_templates`;
+  const found = await followupRequest(
+    'lookup',
+    metaRequest(c, `${path}?${query}`, token, fetcher, undefined, { timeout: LOOKUP_TIMEOUT_MS }),
+  );
+  if (!Array.isArray(found.data)) throw new PilotError('followup_meta_unreachable', 502);
   // Meta's name filter also matches longer names.
   const existing = found.data.filter(t => t?.name === FOLLOWUP_TEMPLATE);
-  const states = [];
-  for (const template of wanted) {
-    const known = existing.find(t => String(t.language).startsWith(template.language));
-    const status = known
-      ? known.status
-      : (await metaRequest(c, `${integration.waba}/message_templates`, token, fetcher, template)).status;
-    states.push({ language: template.language, status: String(status || 'PENDING').toUpperCase() });
-  }
+  const results = await Promise.allSettled(
+    wanted.map(async template => {
+      const known = existing.find(t => String(t.language).startsWith(template.language));
+      const { status } =
+        known ||
+        (await followupRequest(
+          `create ${template.language}`,
+          metaRequest(c, path, token, fetcher, template, { timeout: CREATE_TIMEOUT_MS }),
+        ));
+      return { language: template.language, status: String(status || 'PENDING').toUpperCase() };
+    }),
+  );
+  const states = results.filter(r => r.status === 'fulfilled').map(r => r.value);
+  if (!states.length) throw results[0].reason;
   return states;
 }
 

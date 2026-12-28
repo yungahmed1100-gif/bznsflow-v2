@@ -147,6 +147,13 @@ export default function OwnerHome({ lang = 'ar' }) {
             </Link>
           </section>
           <section>
+            <h2>{ar ? 'التدقيقات المجانية' : 'Free audits'}</h2>
+            <p>{ar ? 'مواعيد المكالمات المحجوزة أسبوعاً بأسبوع.' : 'Booked audit calls, a week at a time.'}</p>
+            <Link className="owner-secondary" to={`${dashboardPath(lang)}?tab=audits`}>
+              {ar ? 'تقويم التدقيقات' : 'Audit calendar'}
+            </Link>
+          </section>
+          <section>
             <h2>{ar ? 'المواقع المجانية' : 'Free websites'}</h2>
             <p>
               {ar

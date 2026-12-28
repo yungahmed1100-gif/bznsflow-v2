@@ -159,7 +159,6 @@ export function RealEstateDashboard({
   onChanged,
   onGo,
   initialAction = '',
-  tabs = null,
 }) {
   const ar = s.ar,
     tr = (en, arabic) => (ar ? arabic : en);
@@ -589,7 +588,6 @@ export function RealEstateDashboard({
     <div className="hb-workspace hb-real-estate">
       {header}
       {strip}
-      {tabs}
       {notices}
       {formPanel}
       {body}

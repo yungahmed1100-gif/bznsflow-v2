@@ -54,7 +54,7 @@ test('six tabs with Visits as Work; a receptionist sees Chats, Visits and Custom
     ['stock', ['work', 'services']],
     ['money', ['insights', null]],
     ['team', ['settings', 'team']],
-    ['nothing', ['work', 'schedule']],
+    ['nothing', ['chats', null]],
   ])
     assert.deepEqual(Object.values(resolveTab(tab, null, map)), expected, `${tab} → ${expected}`);
 });

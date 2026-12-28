@@ -1,11 +1,13 @@
 // Chats stay until the business deletes them (Ahmed, 2026-12-28), including those of an earlier connection,
 // and a closed 24-hour window can be reopened with one approved follow-up template.
 import test from 'node:test';
+import { format } from 'node:util';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { blueHarness, seedTenant } from './helpers/blue-tenant.mjs';
 import { DELETE_BATCH, expiredText, settleExpiredMessage } from '../convex/blueContacts.js';
 import { FOLLOWUP_TEMPLATE, followupTemplate, pickFollowup } from '../config/layla-followup.js';
+import { CHAT_REASONS } from '../src/lib/dashboard/chat-strings.js';
 import { STOP_BUTTON } from '../config/layla-optout.js';
 import { sanitizeTemplate } from '../config/layla-templates.js';
 import { ensureFollowupTemplate } from '../api/_lib/layla/templates.js';
@@ -128,4 +130,72 @@ test('setting up the follow-up submits only the languages Meta does not have', a
   assert.equal(posts[0].get('category'), 'MARKETING');
   await assert.rejects(ensureFollowupTemplate({ ...args, businessName: '' }), { code: 'business_name_required' });
   assert.equal(posts.length, 1);
+});
+
+test('a failed follow-up set-up says why, and one language Meta took is enough', async () => {
+  const run = async answer => {
+    const logged = [];
+    const { error } = console;
+    console.error = (...line) => logged.push(format(...line));
+    const fetcher = async (url, init) => answer(init.method, new URLSearchParams(init.body || '').get('language'));
+    try {
+      const args = { c: { version: 'v25.0' }, integration: { waba: '77' }, token: 'secret-token', fetcher };
+      return { states: await ensureFollowupTemplate({ ...args, businessName: 'Muscat Homes' }), logged };
+    } catch (e) {
+      return { reason: e.code, logged };
+    } finally {
+      console.error = error;
+    }
+  };
+  const json = (value, status = 200) => new Response(JSON.stringify(value), { status });
+  const refuse = (code, error_subcode) => json({ error: { code, error_subcode, message: 'private words' } }, 400);
+  const creating = answer => method => (method === 'POST' ? answer() : json({ data: [] }));
+  const slow = () => {
+    throw new DOMException('timed out', 'TimeoutError');
+  };
+  for (const [answer, reason] of [
+    [slow, 'followup_meta_slow'],
+    [() => refuse(190), 'followup_meta_reconnect'],
+    [() => refuse(200), 'followup_meta_permission'],
+    [() => refuse(80008), 'followup_meta_limit'],
+    [() => refuse(100, 2388024), 'followup_meta_refused'],
+    [
+      () => {
+        throw new TypeError('fetch failed');
+      },
+      'followup_meta_unreachable',
+    ],
+  ]) {
+    const result = await run(creating(answer));
+    assert.equal(result.reason, reason);
+    assert.doesNotMatch(result.logged.join('\n'), /secret-token|private words|\b77\b/);
+    assert.ok(CHAT_REASONS.en[reason] && CHAT_REASONS.ar[reason], reason);
+  }
+  assert.match((await run(creating(() => refuse(100, 2388024)))).logged[0], /code=100 subcode=2388024/);
+  const partly = await run((method, language) =>
+    method === 'POST' ? (language === 'ar' ? slow() : json({ status: 'PENDING' })) : json({ data: [] }),
+  );
+  assert.deepEqual(partly.states, [{ language: 'en', status: 'PENDING' }]);
+});
+
+test('the chat list filters by who is waiting and who the team answers, and counts the waiting', async () => {
+  const { h, a, sessionHash } = await tenant();
+  await h.inbound(a, { text: 'Anyone there?' });
+  const [person] = h.m.table('blueConversations');
+  const [message] = h.m.table('blueMessages').filter(m => m.direction === 'in');
+  const { _id, _creationTime, ...row } = message;
+  const list = async status => (await h.dashboard('conversations', { sessionHash, status })).value;
+  const replies = h.m.table('blueMessages').filter(m => m.direction !== 'in');
+  for (const reply of replies) await h.m.db.delete(reply._id);
+  assert.equal((await list('waiting')).items.length, 1);
+  assert.deepEqual((await list('all')).waiting, { count: 1, more: false });
+  assert.equal('waiting' in (await list(undefined)), false, 'other callers see the same answer as before');
+  assert.equal((await list('handling')).items.length, 0);
+  await h.m.db.patch(person._id, { takeover: true });
+  assert.equal((await list('handling')).items.length, 1);
+  await h.m.db.insert('blueMessages', { ...row, key: 'answer', direction: 'out', at: row.at + 1, status: 'sent' });
+  assert.equal((await list('waiting')).items.length, 0);
+  assert.equal((await list('all')).waiting.count, 0);
+  await h.m.db.patch(person._id, { integrationId: 'earlier-connection' });
+  assert.equal((await list('handling')).items.length, 0, 'nothing can be sent from an earlier connection');
 });

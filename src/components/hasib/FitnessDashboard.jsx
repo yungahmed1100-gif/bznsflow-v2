@@ -169,7 +169,6 @@ export function FitnessDashboard({
   onChanged,
   onGo,
   initialAction = '',
-  tabs = null,
 }) {
   const ar = s.ar,
     tr = (en, arabic) => (ar ? arabic : en);
@@ -439,7 +438,6 @@ export function FitnessDashboard({
     <div className="hb-workspace hb-fitness">
       {header}
       {strip}
-      {tabs}
       {notices}
       {formPanel}
       {body}

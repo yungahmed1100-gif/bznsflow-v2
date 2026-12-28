@@ -50,7 +50,7 @@ test('six tabs with Memberships as Work; a coach sees Chats, Memberships and Cus
     ['stock', ['work', 'plans']],
     ['money', ['insights', null]],
     ['team', ['settings', 'team']],
-    ['nothing', ['work', 'members']],
+    ['nothing', ['chats', null]],
   ])
     assert.deepEqual(Object.values(resolveTab(tab, null, map)), expected, `${tab} → ${expected}`);
 });

@@ -14,12 +14,34 @@ import { exportChat } from '../../lib/dashboard/exports';
 import { LinkedText, SharedMessage, sharedKind } from './SharedMessage';
 import { StatusTicks, QualificationChip } from './Badges';
 import { CampaignWizard } from './CampaignWizard';
-import { FollowUp } from './FollowUp';
+import { WindowClosed } from './WindowClosed';
 import { Dialog } from './Dialog';
 import { dashboardPermissions } from '../../lib/dashboard/permissions';
 import { handoffReason } from '../../lib/dashboard/handoff';
 
 const newRequestId = () => crypto.randomUUID();
+// The details panel opens by itself where it fits beside the messages, until the owner closes it. This window width
+// leaves the chat the 780px at which dashboard-shell.css puts the panel beside the messages instead of over them.
+const DETAILS = 'ld-chat-details',
+  DETAILS_FIT = 1340;
+const detailsOpenByDefault = () => {
+  if (window.innerWidth < DETAILS_FIT) return false;
+  try {
+    return localStorage.getItem(DETAILS) !== 'closed';
+  } catch {
+    return true;
+  }
+};
+
+// Who wrote an outgoing message shows in its colour as well as its label: Layla green, you and your team blue.
+const bubbleKind = m =>
+  m.direction === 'in'
+    ? ''
+    : m.direction === 'template'
+      ? 'is-template'
+      : m.direction === 'human' || m.manual
+        ? 'is-you'
+        : 'is-layla';
 
 export function ThreadView({ s, overview, conversationId, onBack, onChanged }) {
   const hb = useHasib();
@@ -30,6 +52,16 @@ export function ThreadView({ s, overview, conversationId, onBack, onChanged }) {
     // true opens the template picker; a template opens straight on its last step.
     [templateOpen, setTemplateOpen] = useState(false);
   const [earlier, setEarlier] = useState({ messages: [], before: undefined });
+  const [details, setDetails] = useState(detailsOpenByDefault);
+  const showDetails = next => {
+    setDetails(next);
+    if (window.innerWidth < DETAILS_FIT) return;
+    try {
+      localStorage.setItem(DETAILS, next ? 'open' : 'closed');
+    } catch {
+      // Private browsing without storage: the choice lasts for this chat only.
+    }
+  };
   const scroller = useRef(null),
     stick = useRef(true);
   const data = thread.data;
@@ -126,33 +158,13 @@ export function ThreadView({ s, overview, conversationId, onBack, onChanged }) {
           </p>
         </div>
         <div className="ld-thread-actions">
-          {canExport && (
-            <details className="ld-menu">
-              <summary className="ld-button ld-quiet">{s.t('export')}</summary>
-              <div className="ld-menu-list">
-                <button type="button" onClick={() => exportAs('csv')} disabled={!!busy}>
-                  {s.t('exportCsv')}
-                </button>
-                <button type="button" onClick={() => exportAs('pdf')} disabled={!!busy}>
-                  {s.t('exportPdf')}
-                </button>
-              </div>
-            </details>
-          )}
-        </div>
-        <section className="ld-handoff" aria-label={s.ar ? 'متابعة الفريق' : 'Team handling'}>
-          {/* While Layla replies the switch says it all; once stopped, say why (the owner, a reply from the WhatsApp app, a flood). */}
-          {takeover && <p role="status">{handoffReason(handoff.reason, s.ar)}</p>}
           {/* One switch per chat: on, Layla replies here; off, the team does. A refusal moves it back and says why. */}
-          {disconnected ? (
-            <p className="ld-help">{s.t('earlierChatHelp')}</p>
-          ) : (
+          {!disconnected && (
             <LaylaSwitch
               s={s}
               on={!takeover}
               channel={conversation.channel}
-              label={!takeover ? s.t('chatLaylaOn') : s.t('chatLaylaOff')}
-              detail={!takeover ? s.t('chatLaylaOnHelp') : contact.optout ? s.t('optedOut') : s.t('chatLaylaOffHelp')}
+              label={!takeover ? s.t('laylaHere') : s.t('youHere')}
               disabled={!!busy || (takeover && contact.optout)}
               onToggle={async next => {
                 await dashboard(next ? 'return_handoff' : 'takeover_handoff', {
@@ -164,19 +176,37 @@ export function ThreadView({ s, overview, conversationId, onBack, onChanged }) {
               }}
             />
           )}
-        </section>
-        <CapturedDetails
-          s={s}
-          contact={contact}
-          qualification={data.qualification}
-          conversationId={conversationId}
-          channel={conversation.channel}
-        />
-        {hb?.overview && !hb.overview.readOnly && hb.overview.workspaceRole !== 'employee' && (
-          <OffersPanel s={s} conversationId={conversationId} compact />
+          <button
+            type="button"
+            className="ld-button ld-quiet ld-details-toggle"
+            aria-expanded={details}
+            aria-controls="ld-details"
+            onClick={() => showDetails(!details)}
+          >
+            {s.t('details')}
+          </button>
+          {canExport && (
+            <details className="ld-menu">
+              <summary className="ld-icon-button" aria-label={s.t('chatOptions')}>
+                <span aria-hidden="true">⋯</span>
+              </summary>
+              <div className="ld-menu-list">
+                <button type="button" onClick={() => exportAs('csv')} disabled={!!busy}>
+                  {s.t('exportCsv')}
+                </button>
+                <button type="button" onClick={() => exportAs('pdf')} disabled={!!busy}>
+                  {s.t('exportPdf')}
+                </button>
+              </div>
+            </details>
+          )}
+        </div>
+        {/* While Layla replies the switch says it all; once stopped, say why (the owner, a reply from the WhatsApp app, a flood). */}
+        {(takeover || disconnected) && (
+          <p className="ld-handoff" role="status">
+            {disconnected ? s.t('earlierChatHelp') : handoffReason(handoff.reason, s.ar)}
+          </p>
         )}
-        <ChatOrders s={s} conversationId={conversationId} />
-        <WorkContext s={s} conversationId={conversationId} />
       </header>
       <ol
         className="ld-messages"
@@ -208,9 +238,7 @@ export function ThreadView({ s, overview, conversationId, onBack, onChanged }) {
                 <span aria-hidden="true">{formatDay(m.at, s.lang, overview.timezone)}</span>
               </li>
             )}
-            <li
-              className={`ld-bubble is-${m.direction === 'in' ? 'in' : 'out'} ${m.direction === 'template' ? 'is-template' : ''}`}
-            >
+            <li className={`ld-bubble is-${m.direction === 'in' ? 'in' : 'out'} ${bubbleKind(m)}`}>
               <span className="ld-bubble-author">
                 {m.direction === 'in'
                   ? s.t('customer')
@@ -296,39 +324,51 @@ export function ThreadView({ s, overview, conversationId, onBack, onChanged }) {
             </p>
           </form>
         ) : (
-          <div className="ld-window-closed">
-            <p>
-              {s.t(canBroadcast && conversation.channel !== 'instagram' ? 'windowClosed' : 'windowClosedWait', {
-                time: formatDateTime(conversation.windowOpenUntil, s.lang, overview.timezone),
-              })}
-            </p>
-            {conversation.channel !== 'instagram' && canBroadcast && overview.broadcastEnabled && (
-              <FollowUp
-                key={conversationId}
-                s={s}
-                overview={overview}
-                contact={contact}
-                language={lastWords ? (/[\u0600-\u06ff]/.test(lastWords) ? 'ar' : 'en') : s.lang}
-                onNeedsConsent={setTemplateOpen}
-                onSent={() => thread.refresh({ quiet: true })}
-              />
-            )}
-            {conversation.channel !== 'instagram' && canBroadcast && (
-              <button
-                type="button"
-                className="ld-button"
-                onClick={() => setTemplateOpen(true)}
-                disabled={!overview.broadcastEnabled}
-              >
-                {s.t('sendTemplate')}
-              </button>
-            )}
-            {conversation.channel !== 'instagram' && canBroadcast && !overview.broadcastEnabled && (
-              <p className="ld-help">{s.t('broadcastUnavailable')}</p>
-            )}
-          </div>
+          <WindowClosed
+            key={conversationId}
+            s={s}
+            overview={overview}
+            conversation={conversation}
+            contact={contact}
+            canBroadcast={canBroadcast}
+            language={lastWords ? (/[\u0600-\u06ff]/.test(lastWords) ? 'ar' : 'en') : s.lang}
+            onTemplate={setTemplateOpen}
+            onSent={() => thread.refresh({ quiet: true })}
+          />
         )}
       </footer>
+      {details && (
+        <aside
+          id="ld-details"
+          className="ld-details"
+          aria-label={s.t('detailsTitle')}
+          onKeyDown={e => e.key === 'Escape' && !e.defaultPrevented && showDetails(false)}
+        >
+          <div className="ld-details-head">
+            <h3>{s.t('detailsTitle')}</h3>
+            <button
+              type="button"
+              className="ld-close"
+              onClick={() => showDetails(false)}
+              aria-label={s.t('detailsClose')}
+            >
+              <span aria-hidden="true">✕</span>
+            </button>
+          </div>
+          <CapturedDetails
+            s={s}
+            contact={contact}
+            qualification={data.qualification}
+            conversationId={conversationId}
+            channel={conversation.channel}
+          />
+          {hb?.overview && !hb.overview.readOnly && hb.overview.workspaceRole !== 'employee' && (
+            <OffersPanel s={s} conversationId={conversationId} compact />
+          )}
+          <ChatOrders s={s} conversationId={conversationId} />
+          <WorkContext s={s} conversationId={conversationId} />
+        </aside>
+      )}
       {templateOpen && canBroadcast && conversation.channel !== 'instagram' && (
         <Dialog s={s} title={s.t('sendTemplate')} onClose={() => setTemplateOpen(false)} wide>
           <CampaignWizard

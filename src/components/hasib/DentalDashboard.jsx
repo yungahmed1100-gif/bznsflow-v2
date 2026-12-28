@@ -170,7 +170,6 @@ export function DentalDashboard({
   onChanged,
   onGo,
   initialAction = '',
-  tabs = null,
 }) {
   const ar = s.ar,
     tr = (en, arabic) => (ar ? arabic : en);
@@ -460,7 +459,6 @@ export function DentalDashboard({
     <div className="hb-workspace hb-dental">
       {header}
       {strip}
-      {tabs}
       {notices}
       {formPanel}
       {body}

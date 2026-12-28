@@ -281,13 +281,15 @@ export function createDashboardApi({
         const { business } = await store('overview', { sessionHash, actorAccountId: account.id });
         const { integration, token, c } = await graphContext(sessionHash);
         const states = await followup({ c, integration, token, fetcher, businessName: business.name });
-        const records = await templates({ c, integration, token, fetcher });
-        await store('replace_templates', {
-          sessionHash,
-          actorAccountId: account.id,
-          integrationId: integration.id,
-          templates: records,
-        });
+        // Meta has the message by now. A slow list refresh must not report that as a failure: "Check approval" asks again.
+        const records = await templates({ c, integration, token, fetcher }).catch(() => null);
+        if (records)
+          await store('replace_templates', {
+            sessionHash,
+            actorAccountId: account.id,
+            integrationId: integration.id,
+            templates: records,
+          });
         return reply({
           ...(await store('templates', { sessionHash, actorAccountId: account.id })),
           review: { states, rejected: states.every(x => x.status === 'REJECTED') },

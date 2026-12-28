@@ -276,6 +276,16 @@ Rules: one Primary per screen state; every Primary has a verb label; buttons are
 
 The dashboard's **section colours** follow the Meaning Rule: Chats and Team blue; Customers, Orders, Stock, Service, Money and Insights green; Work, Today, Website and Audits orange; Broadcasts and Email yellow; Settings ink. The open section is a **tint of its colour** with a `4px` mark on the start edge and bold text (replacing the solid Ink fill). On phones (`≤768px`) sections are a **bottom tab bar** of up to four labelled sections plus More, and the header is one row.
 
+#### Owner dashboard shell — dark menu, white work area (2026-12-28)
+Ahmed found the dashboard "pale", with "too many tabs", and "not practical", and chose this direction. It lives in `src/styles/dashboard-shell.css`, which loads last, and applies **inside the owner dashboard only**:
+
+- **Dark menu, white work.** The side menu is near-black (`#1a1a1a`) with a paper-coloured current item. Lists, tables, forms and messages sit on Card white; cream is only the background around them. This lifts "Card must stay rare" for the dashboard. Tints here are mixed with white, because on white the cream-mixed ones read as grey.
+- **Five menu items at most:** Chats, the sector's work (Orders, Deals, Visits…), Customers, Marketing (shown as Broadcasts until email campaigns are open), Settings. Everything else is a tab of one of them: Insights beside the work, Email beside Broadcasts, Website in Settings. Audits opens from the admin dashboard. URLs, views and permissions did not change (`menuFor` and `pageTabs` in `src/lib/dashboard/navigation.js`; `tests/dashboard-menu.test.mjs` holds the limit).
+- **Chats is the first screen.** Chats waiting for an answer come first, with the filters All, Unanswered and You reply. Nothing above the conversation may take its height: notices are one line with an X, and explanations sit behind "Why?".
+- **Bubbles are coloured by who wrote them:** customer neutral, Layla green, you and your team solid Action Blue, broadcast templates orange. The author's name stays on every bubble, so colour is never the only sign.
+- **Customer details are a side panel** with an X. It opens by itself only where it fits beside the messages, and remembers being closed.
+- **Long forms open on request.** A follow-up rule is its switch, one line saying what it does, and Change.
+
 ### Chips
 - **Style:** Paper Ruled fill, Ink Secondary text, Label typography, fully rounded, no border, no shadow.
 - **State:** A selected chip inverts to Ink fill with Paper text.

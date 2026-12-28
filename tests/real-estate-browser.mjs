@@ -88,8 +88,8 @@ const yes = page =>
 const param = (page, key) => new URL(page.url()).searchParams.get(key);
 
 const TABS = {
-  en: ['Chats', 'Deals', 'Customers', 'Broadcasts', 'Insights', 'Settings'],
-  ar: ['المحادثات', 'الصفقات', 'العملاء', 'الرسائل الجماعية', 'المؤشرات', 'الإعدادات'],
+  en: ['Chats', 'Deals', 'Customers', 'Broadcasts', 'Settings'],
+  ar: ['المحادثات', 'الصفقات', 'العملاء', 'الرسائل الجماعية', 'الإعدادات'],
 };
 const READY = {
   board: '.hb-board',
@@ -127,7 +127,7 @@ try {
           await page.locator(READY[view]).first().waitFor();
           if (view === 'board' && width === 1440) {
             const nav = await sections(page);
-            if (who === 'manager') eq(nav, TABS[lang], `manager sees the six tabs in order, ${lang}`);
+            if (who === 'manager') eq(nav, TABS[lang], `manager sees the five menu items in order, ${lang}`);
             else
               eq(
                 nav,
@@ -160,11 +160,11 @@ try {
       await page.locator(ready).first().waitFor();
       eq(
         [
-          await page.locator('.ld-desktop-nav a[aria-current="page"]').getAttribute('data-section'),
+          await page.locator('main').getAttribute('data-tab'),
           (await page.locator('.ld-section-tabs a[aria-current="page"]').count())
             ? (await page.locator('.ld-section-tabs a[aria-current="page"]').getAttribute('href')).match(
                 /view=([a-z]+)/,
-              )?.[1]
+              )?.[1] || null
             : null,
         ],
         [tab, view],
@@ -424,7 +424,7 @@ try {
 
   // 8. A chat shows its deal; Open deal → the record → Back to chat. A customer record shows the same deal.
   {
-    const { page, context, problems } = await open(manager.base, 1280, 'en', '/layla/dashboard?tab=chats');
+    const { page, context, problems } = await open(manager.base, 1440, 'en', '/layla/dashboard?tab=chats');
     await page.locator('.ld-conversation', { hasText: 'Huda Al Maskari' }).click();
     const card = page.locator('.hb-deal-context-card');
     await card.waitFor();
@@ -455,6 +455,7 @@ try {
     );
     await page.locator('.hb-rules').waitFor();
     await page.getByLabel('Qualified-to-viewing window (days)').fill('21');
+    await page.locator('.hb-rule', { hasText: 'Viewing confirmation' }).locator('summary').click();
     await page
       .locator('.hb-rule', { hasText: 'Viewing confirmation' })
       .getByRole('combobox', { name: 'What it does' })
@@ -464,6 +465,7 @@ try {
     count++;
     await page.reload();
     await page.locator('.hb-rules').waitFor();
+    await page.locator('.hb-rule', { hasText: 'Viewing confirmation' }).locator('summary').click();
     eq(
       [
         await page.getByLabel('Qualified-to-viewing window (days)').inputValue(),
@@ -503,12 +505,12 @@ try {
     );
     eq((await api(page, agent.base, 'commissions')).reason, 'manager_required', 'no commissions for agents');
     await page.goto(`${agent.base}/en/layla/dashboard?tab=insights`);
-    await page.locator(READY.board).waitFor();
+    await page.locator('.ld-chats').waitFor();
     eq(param(page, 'tab'), 'insights', 'the URL stays as typed');
     eq(
       await page.locator('.ld-desktop-nav a[aria-current="page"]').getAttribute('data-section'),
-      'work',
-      'an agent asking for Insights lands on Deals',
+      'chats',
+      'an agent asking for Insights lands on Chats',
     );
     eq(
       problems.filter(p => !/manager_required|409|403/.test(p)),

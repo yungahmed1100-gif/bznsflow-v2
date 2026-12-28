@@ -1,29 +1,32 @@
 import React from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { dashboardSearch } from '../../lib/dashboard/navigation';
-import { viewLabel } from '../../lib/dashboard/strings';
+import { pageTabLabel } from '../../lib/dashboard/view-strings';
 import { inPlace } from '../../lib/plain-click';
 
 /**
- * The few views inside one dashboard section, as links so each has its own URL.
+ * The pages behind one menu item, as links so each has its own URL (`tabs` from navigation.js pageTabs).
  * Each link keeps the page's own parameters (dashboardSearch) and opens in a new
  * tab on Cmd/Ctrl-click like any link; a plain click switches the view in place.
  */
-export function SectionTabs({ s, tab, views, view, onSelect }) {
+export function SectionTabs({ s, tabs, tab, view, onSelect }) {
   const [params] = useSearchParams();
-  if (!views || views.length < 2) return null;
+  if (!tabs || tabs.length < 2) return null;
   return (
     <nav className="ld-section-tabs" aria-label={s.t('sectionViews')}>
-      {views.map(v => (
-        <a
-          key={v}
-          href={`?${dashboardSearch(params, tab, { view: v })}`}
-          aria-current={v === view ? 'page' : undefined}
-          onClick={inPlace(() => onSelect(tab, { view: v }))}
-        >
-          {viewLabel(s, tab, v)}
-        </a>
-      ))}
+      {tabs.map(page => {
+        const extra = page.view ? { view: page.view } : {};
+        return (
+          <a
+            key={`${page.tab}-${page.view}`}
+            href={`?${dashboardSearch(params, page.tab, extra)}`}
+            aria-current={page.tab === tab && (!page.view || page.view === view) ? 'page' : undefined}
+            onClick={inPlace(() => onSelect(page.tab, extra))}
+          >
+            {pageTabLabel(s, page)}
+          </a>
+        );
+      })}
     </nav>
   );
 }

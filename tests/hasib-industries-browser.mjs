@@ -146,7 +146,7 @@ try {
           const errors = [];
           page.on('pageerror', e => errors.push(e.message));
           try {
-            await owner.open();
+            await owner.open('work');
             if (packId === 'automotive') {
               const en = lang === 'en';
               // Six Ascend tabs: Workshop is Work, and it opens on the board.
@@ -154,8 +154,8 @@ try {
               await page.getByRole('heading', { name: en ? 'Workshop' : 'الورشة', exact: true }).waitFor();
               assert.equal(
                 await page.locator('.ld-section-tabs a').count(),
-                4,
-                'Board · Schedule · Parts · Follow-ups',
+                5,
+                'Board · Schedule · Parts · Follow-ups · Insights',
               );
               assert.ok((await page.locator('.hb-action-card').count()) >= 3);
               assert.equal(
@@ -229,7 +229,11 @@ try {
               // Six Ascend tabs: Projects is Work, and it opens on the projects with the attention strip.
               await page.locator('.hb-construction-six').waitFor();
               await page.getByRole('heading', { name: lang === 'en' ? 'Projects' : 'المشاريع', exact: true }).waitFor();
-              assert.equal(await page.locator('.ld-section-tabs a').count(), 3, 'Projects · Procurement · Follow-ups');
+              assert.equal(
+                await page.locator('.ld-section-tabs a').count(),
+                4,
+                'Projects · Procurement · Follow-ups · Insights',
+              );
               assert.equal(
                 await page.locator('.ld').evaluate(el => getComputedStyle(el).direction),
                 lang === 'ar' ? 'rtl' : 'ltr',

@@ -113,7 +113,7 @@ try {
           `/layla/dashboard?tab=${tab}${view ? `&view=${view}` : ''}`,
         );
         await page.locator('main h1, main h2').first().waitFor();
-        eq((await sections(page)).length, 6, `${lang} ${width}: six tabs`);
+        eq((await sections(page)).length, 5, `${lang} ${width}: five menu items`);
         eq(await page.locator('main').getAttribute('data-tab'), tab, `${lang} ${width} ${tab}: deep link`);
         if (view && (tab === 'work' || tab === 'insights'))
           eq(

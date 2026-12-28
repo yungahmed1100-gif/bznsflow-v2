@@ -71,7 +71,6 @@ export function AutomotiveWorkspace({
   onChanged,
   onGo,
   initialAction = '',
-  tabs = null,
 }) {
   const ar = s.ar,
     tr = (en, arabic) => (ar ? arabic : en);
@@ -170,7 +169,6 @@ export function AutomotiveWorkspace({
       <div className="hb-workspace hb-automotive-six">
         {header}
         {strip}
-        {tabs}
         {notices}
         {body}
       </div>
@@ -179,14 +177,12 @@ export function AutomotiveWorkspace({
   if (view === 'parts')
     return (
       <div className="hb-workspace hb-automotive-six">
-        {tabs}
         {strip}
         <AutomotiveDashboard mode="parts" {...shared} />
       </div>
     );
   return (
     <div className="hb-workspace hb-automotive-six">
-      {tabs}
       <AutomotiveDashboard
         mode="workshop"
         focus={view === 'schedule' ? 'schedule' : 'work'}

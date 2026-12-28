@@ -218,6 +218,7 @@ function api(
     optout: c.optout,
     windowOpenUntil: c.windowOpenUntil,
   });
+  const waits = c => c.lastMessage?.direction === 'in' && !c.optout && !c.earlier;
   return async (surface, method, body) => {
     state.calls.push({ surface, method, action: body?.action });
     if (body?.action) state.bodies.push(body);
@@ -246,8 +247,11 @@ function api(
         return ok({
           items: state.contacts
             .filter(c => !body.search || c.name.includes(body.search) || c.number.includes(body.search))
-            .map(item),
+            .map(item)
+            .filter(c => body.status !== 'handling' || c.takeover)
+            .filter(c => body.status !== 'waiting' || waits(c)),
           cursor: null,
+          ...(body.status ? { waiting: { count: state.contacts.map(item).filter(waits).length, more: false } } : {}),
         });
       case 'thread': {
         const c = state.contacts.find(x => x.conversationId === body.conversationId);
@@ -718,7 +722,7 @@ try {
     await context.close();
   }
 
-  // Notices above Chats (founder bar, website reminder) shrink the chat panes instead of pushing them past the
+  // Chats keeps its height: the website reminder stays off it and the founder bar never pushes the chat panes past the
   // bottom: the reply box stays on screen, and focusing it never scrolls the app shell (2026-10-24 report).
   for (const [lang, width, height, fitsWithoutScroll] of [
     ['en', 1440, 800, true],
@@ -749,7 +753,6 @@ try {
             : null,
     });
     await page.setViewportSize({ width, height });
-    await page.locator('.ld-website-reminder').waitFor({ state: 'attached' });
     await page.locator('.hb-founder-preview').waitFor({ state: 'attached' });
     const reply = page.locator('#ld-reply');
     await reply.waitFor();
@@ -776,14 +779,8 @@ try {
       `${tag}: the reply box is reachable and the app frame never scrolls away`,
     );
     count++;
-    if (width <= 768) {
-      assert.equal(
-        await page.locator('.ld-website-reminder').isVisible(),
-        false,
-        `${tag}: an open chat gets the whole phone screen`,
-      );
-      count++;
-    }
+    assert.equal(await page.locator('.ld-website-reminder').count(), 0, `${tag}: no website reminder on Chats`);
+    count++;
     assert.equal(await noOverflow(page), true);
     count++;
     await context.close();
@@ -857,10 +854,9 @@ try {
     });
     const ar = lang === 'ar';
     await page.locator('#ld-audits-title').waitFor();
-    assert.ok(
-      (await page.locator('[data-section="audits"][aria-current="page"]').count()) >= 1,
-      'the Audits tab is current',
-    );
+    assert.equal(await page.locator('main').getAttribute('data-tab'), 'audits', 'the Audits page opens from its link');
+    count++;
+    assert.equal(await page.locator('[data-section="audits"]').count(), 0, 'Audits opens from Admin, not the menu');
     count++;
     assert.equal(audits.gets[0].get('op'), 'audits');
     count++;
@@ -912,8 +908,8 @@ try {
       handler,
       extra: surface => (surface === 'hasib' ? { status: 200, json: hasibOverview('retail') } : null),
     });
-    await page.locator('[data-section="work"][aria-current="page"]').waitFor();
-    assert.equal(await page.locator('[data-section="audits"]').count(), 0);
+    await page.locator('main[data-tab="chats"]').waitFor();
+    assert.equal(await page.locator('#ld-audits-title').count(), 0);
     count++;
     await context.close();
   }
@@ -987,7 +983,7 @@ try {
           await page.locator('.hb-attention').waitFor();
           assert.equal(
             await page.locator('.ld-section-tabs a').count(),
-            4,
+            5,
             `real-estate ${lang} Deals views at ${width}`,
           );
           count++;
@@ -1019,7 +1015,7 @@ try {
           await page.locator(container).first().waitFor();
           assert.equal(
             await page.locator('.ld-section-tabs a').count(),
-            packId === 'construction' ? 3 : 4,
+            { construction: 4, automotive: 5 }[packId] || 6,
             `${packId} ${lang} Work views at ${width}`,
           );
           count++;
@@ -1037,7 +1033,7 @@ try {
         if (packId === 'dental') {
           // Dental is six tabs too: an old Today link opens the Visits day schedule.
           await page.locator('.hb-day-nav').waitFor();
-          assert.equal(await page.locator('.ld-section-tabs a').count(), 4, `dental ${lang} Visits views at ${width}`);
+          assert.equal(await page.locator('.ld-section-tabs a').count(), 5, `dental ${lang} Visits views at ${width}`);
           count++;
           assert.equal(await page.locator('.ld').getAttribute('dir'), lang === 'ar' ? 'rtl' : 'ltr');
           count++;
@@ -1099,8 +1095,8 @@ try {
       `the page itself never scrolls at ${width}`,
     );
     count++;
-    await page.getByRole('switch', { name: /Layla is live in this chat/ }).click();
-    await page.getByRole('switch', { name: /Layla is stopped in this chat/ }).waitFor();
+    await page.getByRole('switch', { name: /Layla replies here/ }).click();
+    await page.getByRole('switch', { name: /You reply here/ }).waitFor();
     assert.ok(state.calls.some(c => c.action === 'takeover_handoff'));
     count++;
     assert.equal(await noOverflow(page), true, `no horizontal overflow at ${width}`);
@@ -1144,11 +1140,78 @@ try {
     assert.equal(await noOverflow(page), true);
     count++;
     await page.screenshot({ path: `${OUT}/chats-ar-${width}.png` });
+    // The X folds the reply options to one line, the messages take the space, and the choice survives a reload.
+    const messagesHeight = async () => (await page.locator('.ld-messages').boundingBox()).height;
+    const before = await messagesHeight();
+    await page.locator('.ld-window-closed .ld-close').click();
+    await page.locator('.ld-window-reopen').waitFor();
+    assert.ok((await messagesHeight()) > before + 40, `the messages gain the space at ${width}`);
+    count++;
+    await page.reload();
+    await page.locator('.ld-window-reopen').click();
+    await page.locator('.ld-window-closed').waitFor();
+    count++;
     await page.getByRole('button', { name: 'إرسال قالب' }).click();
     await page
       .getByRole('dialog')
       .getByRole('radio', { name: /autumn_offer/ })
       .check();
+    count++;
+    await context.close();
+  }
+
+  // The details panel never opens by itself over the chat, closes with its X and stays closed.
+  for (const [width, opens] of [
+    [1280, false],
+    [1340, true],
+    [1440, true],
+  ]) {
+    const path = '/layla/dashboard?tab=chats&chat=c-k1';
+    const { page, context } = await openPage(browser, { width, path, handler: api(fixture()) });
+    await page.locator('#ld-reply').waitFor();
+    const panel = page.locator('#ld-details');
+    assert.equal(await panel.count(), opens ? 1 : 0, `details open by themselves at ${width}`);
+    count++;
+    if (opens) {
+      const [side, messages, composer] = await Promise.all(
+        ['#ld-details', '.ld-messages', '.ld-composer'].map(css => page.locator(css).boundingBox()),
+      );
+      assert.ok(
+        [messages, composer].every(box => box.x + box.width <= side.x + 1),
+        `details sit beside the chat at ${width}`,
+      );
+      count++;
+      await panel.getByRole('button', { name: 'Close details' }).click();
+      await page.reload();
+      await page.locator('#ld-reply').waitFor();
+      assert.equal(await panel.count(), 0, 'closed stays closed');
+      count++;
+    }
+    await context.close();
+  }
+
+  // Quick filters: how many wait for an answer, and only those chats.
+  {
+    const path = '/layla/dashboard?tab=chats';
+    const state = fixture();
+    state.messages['c-k1'].push({ id: 'q1', direction: 'in', text: 'Any news?', status: 'received', at: now });
+    const { page, context } = await openPage(browser, { width: 1440, path, handler: api(state) });
+    const rows = page.locator('.ld-conversation');
+    await rows.first().waitFor();
+    const all = await rows.count();
+    await page.getByRole('button', { name: /^Unanswered/ }).click();
+    await page.waitForFunction(n => document.querySelectorAll('.ld-conversation').length !== n, all);
+    assert.equal(
+      await page.locator('.ld-conversation:not(.is-waiting)').count(),
+      0,
+      'only chats waiting for an answer',
+    );
+    count++;
+    assert.equal(
+      Number((await page.getByRole('button', { name: /^Unanswered/ }).innerText()).match(/\d+/)[0]),
+      await rows.count(),
+      'the count matches the list',
+    );
     count++;
     await context.close();
   }
@@ -2186,6 +2249,7 @@ try {
       t = (en, arabic) => (ar ? arabic : en);
     await page.getByRole('heading', { name: t('Your business', 'نشاطك التجاري'), exact: true }).waitFor();
     count++;
+    await page.getByText(t('Add questions and answers', 'أضف أسئلة وأجوبة'), { exact: true }).click();
     await page.getByRole('heading', { name: t('Add information', 'إضافة معلومات') }).waitFor();
     count++; // older accounts keep their Q&A until bzns.md is published
     await page.getByRole('button', { name: t('Start from my saved details', 'ابدأ من معلوماتي المحفوظة') }).click();
@@ -2282,7 +2346,7 @@ try {
     const { page, context } = await openPage(browser, {
       width,
       lang,
-      path: '/layla/dashboard?tab=chats',
+      path: '/layla/dashboard?tab=customers',
       handler: api(fixture()),
       // The Arabic pass is an Apex holder: Apex has everything Ascend has, the free website included (2026-10-27).
       authAccount: {
@@ -2384,8 +2448,8 @@ try {
     if (width > 768) {
       assert.equal(
         await page.locator('.ld-nav a[data-section="website"]').count(),
-        1,
-        `${lang}: Website is a tab for the Ascend owner`,
+        0,
+        `${lang}: Website is a page of Settings, not a menu item`,
       );
       count++;
     }
@@ -2776,7 +2840,7 @@ try {
     count++;
     assert.deepEqual(
       await drawer.locator('.ld-drawer-extras a').evaluateAll(a => a.map(x => x.textContent.trim())),
-      [t('العربية', 'English'), t('AI Connections', 'اتصالات الذكاء الاصطناعي')],
+      [t('AI Connections', 'اتصالات الذكاء الاصطناعي'), t('العربية', 'English')],
       `${tag}: language and AI Connections live in More`,
     );
     count++;

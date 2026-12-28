@@ -131,8 +131,8 @@ const status = (page, text) =>
 const click = (page, name) => record(page).locator('header').getByRole('button', { name, exact: true }).click();
 
 const TABS = {
-  en: ['Chats', 'Jobs', 'Customers', 'Broadcasts', 'Insights', 'Settings'],
-  ar: ['المحادثات', 'الأعمال', 'العملاء', 'الرسائل الجماعية', 'المؤشرات', 'الإعدادات'],
+  en: ['Chats', 'Jobs', 'Customers', 'Broadcasts', 'Settings'],
+  ar: ['المحادثات', 'الأعمال', 'العملاء', 'الرسائل الجماعية', 'الإعدادات'],
 };
 const READY = {
   schedule: '.hb-day-nav',
@@ -184,7 +184,7 @@ try {
               eq(
                 await sections(page),
                 who === 'manager' ? TABS[lang] : TABS[lang].slice(0, 3),
-                `${who} sees ${who === 'manager' ? 'the six tabs' : 'Chats, Jobs and Customers'} in order, ${lang}`,
+                `${who} sees ${who === 'manager' ? 'the five menu items' : 'Chats, Jobs and Customers'} in order, ${lang}`,
               );
               eq(
                 (await page.locator('.hb-schedule-col h3').count()) >= (who === 'manager' ? 5 : 1),
@@ -448,7 +448,7 @@ try {
 
   // 7. Chat → job → Back to chat.
   {
-    const { page, context } = await open(manager.base, 1280, 'en', '/layla/dashboard?tab=chats');
+    const { page, context } = await open(manager.base, 1440, 'en', '/layla/dashboard?tab=chats');
     const open_ = value(await api(page, manager.base, 'hvac_jobs', { status: 'open' })).items.find(j => j.visit);
     const full = value(await api(page, manager.base, 'hvac_job', { jobId: open_.id }));
     await page.goto(`${manager.base}/en/layla/dashboard?tab=chats&chat=${full.conversationId}`);
@@ -478,6 +478,7 @@ try {
       'a renewal waits for the owner by default',
     );
     ok((await page.locator('[name=areas]').inputValue()).includes('Seeb'), 'the service areas are listed one per line');
+    await page.locator('fieldset', { hasText: 'Outstanding balance' }).locator('summary').click();
     await page.locator('fieldset', { hasText: 'Outstanding balance' }).locator('select').nth(1).selectOption('task');
     await page.getByRole('button', { name: 'Save' }).click();
     await page.getByText('Saved. Rules apply from the next check.').waitFor();
@@ -531,7 +532,7 @@ try {
     );
     eq(await record(page).getByRole('button', { name: 'Cancel job' }).count(), 0, 'and cannot cancel the job');
     await page.goto(`${tech.base}/en/layla/dashboard?tab=insights`);
-    await page.locator(READY.schedule).waitFor();
+    await page.locator('.ld-chats').waitFor();
     eq(await page.locator('.hb-kpis').count(), 0, 'Insights is not open to a technician');
     await context.close();
   }

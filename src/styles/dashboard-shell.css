@@ -1,0 +1,626 @@
+/* Dashboard shell (Ahmed, 2026-12-28: "pale… not efficient… too many tabs"; DESIGN.md "Dark menu, white work area").
+   Loaded last by LaylaDashboard; `.ld[dir]` outranks the older sheets whatever order the bundle puts them in.
+   1. Grounds: a near-black menu, white lists, messages and header, a light cream behind pages.
+   2. Chats: messages get the height; who wrote a message shows in its colour; details sit in a side panel.
+   3. Tabs: one row per menu item; Settings lists its pages down the side on desktop. */
+
+.ld[dir],
+.ld[dir] .ld-dialog {
+  --rule: rgba(0, 0, 0, 0.11);
+  --rule-strong: rgba(0, 0, 0, 0.22);
+  --control: #767268;
+}
+.ld[dir],
+.ld[dir] .ld-dialog {
+  /* Tints mix with white now that they sit on white; on cream paper they turned grey. */
+  --blue-tint: #dceaf6;
+  --green-tint: #d9ecdf;
+  --yellow-tint: #fbebcd;
+  --orange-tint: #fbe1d3;
+  --coral-tint: #f8dcdd;
+}
+.ld[dir] {
+  --shell: #1a1a1a;
+  --shell-raised: #2e2d2a;
+  --on-shell: #fbf8f1;
+  --on-shell-2: #c9c4b6;
+  --page: #faf6ec;
+  background: var(--page);
+  grid-template-rows: var(--top) minmax(0, 1fr) auto;
+}
+
+/* ── 1. Grounds ─────────────────────────────────────────────────────────── */
+.ld[dir] .ld-top {
+  background: var(--card);
+  padding-inline-start: 0;
+}
+.ld[dir] .ld-brand {
+  align-self: stretch;
+  box-sizing: border-box;
+  inline-size: var(--rail);
+  min-inline-size: var(--rail);
+  padding-inline: 20px;
+  background: var(--shell);
+  color: var(--on-shell);
+}
+.ld[dir] .ld-brand img {
+  padding: 1px;
+  border-radius: var(--radius);
+  background: var(--on-shell);
+}
+.ld[dir] .ld-nav {
+  background: var(--shell);
+  border-inline-end: 0;
+  color: var(--on-shell);
+}
+.ld[dir] .ld-workspace small,
+.ld[dir] .ld-workspace > span {
+  color: var(--on-shell-2);
+}
+.ld[dir] .ld-nav a {
+  color: var(--on-shell);
+  font-size: 14px;
+  padding-block: 7px;
+}
+.ld[dir] .ld-nav .ld-nav-badge {
+  position: static;
+  margin-inline-start: auto;
+}
+.ld[dir] .ld-health {
+  margin-inline-start: auto;
+}
+.ld[dir] .ld-nav a svg,
+.ld[dir] .ld-nav a:hover svg {
+  background: transparent;
+  color: var(--nav-mark);
+}
+.ld[dir] .ld-nav a[data-section='settings'] svg {
+  color: var(--on-shell-2);
+}
+.ld[dir] .ld-nav a:hover {
+  background: var(--shell-raised);
+}
+.ld[dir] .ld-nav a[aria-current='page'] {
+  background: var(--on-shell);
+  color: var(--ink);
+}
+.ld[dir] .ld-nav a[aria-current='page'] svg {
+  background: var(--nav-tint);
+  color: var(--nav-tone);
+}
+.ld[dir] .ld-nav :focus-visible,
+.ld[dir] .ld-side-foot :focus-visible {
+  outline-color: #9cc6ea;
+}
+.ld[dir] .ld-main {
+  grid-row: 2 / span 2;
+  background: var(--page);
+}
+/* Account links close the menu: reachable, and out of the header. */
+.ld[dir] .ld-side-foot {
+  grid-row: 3;
+  grid-column: 1;
+  list-style: none;
+  margin: 0;
+  padding: 8px 12px 12px;
+  background: var(--shell);
+  border-block-start: 1px solid #45433d;
+}
+.ld[dir] .ld-side-foot a {
+  display: flex;
+  align-items: center;
+  min-block-size: 40px;
+  padding-inline: 12px;
+  border-radius: var(--radius);
+  color: var(--on-shell-2);
+  font-size: 13px;
+  text-decoration: none;
+}
+.ld[dir] .ld-side-foot a:hover {
+  background: var(--shell-raised);
+  color: var(--on-shell);
+}
+/* The founder's sector choice sits under the workspace name it changes. */
+.ld[dir] .ld-workspace .hb-founder-preview {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.ld[dir] .ld-workspace .hb-founder-preview label {
+  display: grid;
+  gap: 4px;
+  color: var(--on-shell-2);
+  font-size: 11px;
+}
+.ld[dir] .ld-workspace .hb-founder-preview select {
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+.ld[dir] .ld-workspace .hb-founder-preview > p[role='status'] {
+  color: var(--on-shell-2);
+  font-size: 11px;
+}
+
+/* Fields read as fields: a visible edge on white. */
+.ld[dir][lang] :is(input, select, textarea):not([type='checkbox']):not([type='radio']):not([type='file']) {
+  border-color: var(--control);
+}
+
+/* A name keeps its own direction but stays on the reading side of the list. */
+.ld[dir] .ld-conversation-top {
+  justify-content: space-between;
+}
+.ld[dir] .ld-conversation-top .ld-name {
+  flex: 0 1 auto;
+}
+.ld[dir] .ld-row-open {
+  justify-items: start;
+}
+
+/* Records on white, like every other work surface. */
+.ld[dir] .ld-table {
+  background: var(--card);
+}
+/* An input hidden behind its own button stays hidden, whatever a form's sheet says about inputs. */
+.ld[dir] [hidden] {
+  display: none !important;
+}
+.ld[dir] .bzns-start {
+  display: block;
+}
+.ld[dir] .bzns-start > * + * {
+  margin-block-start: 16px;
+}
+.ld[dir] .layla-embedded h2 {
+  font-size: 1.25rem;
+}
+/* A follow-up rule: its switch, what it does now, and Change. */
+.ld[dir] .hb-rule-more > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  min-block-size: 44px;
+  list-style: none;
+  cursor: pointer;
+}
+.ld[dir] .hb-rule-more > summary::-webkit-details-marker {
+  display: none;
+}
+.ld[dir] .hb-rule-more > summary strong {
+  color: var(--blue-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ld[dir] .hb-rule-more[open] > summary strong {
+  color: var(--ink-2);
+}
+
+/* One X, everywhere something can be put away. */
+.ld[dir] .ld-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+.ld[dir] .ld-close:hover {
+  background: var(--paper-ruled);
+}
+
+/* The website reminder: one line. */
+.ld[dir] .ld-website-reminder {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  margin: 0 0 16px;
+  padding: 0;
+  padding-inline-start: 14px;
+}
+.ld[dir] .ld-website-reminder .ld-close {
+  margin-inline-start: auto;
+}
+
+/* ── 2. Chats ───────────────────────────────────────────────────────────── */
+.ld[dir] .ld-chats {
+  grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+}
+.ld[dir] :is(.ld-list, .ld-thread, .ld-thread-head) {
+  background: var(--card);
+}
+.ld[dir] .ld-list-head {
+  padding: 12px 14px;
+  gap: 8px;
+}
+.ld[dir] .ld-filters {
+  display: flex;
+  gap: 6px;
+}
+.ld[dir] .ld-filters button {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-block-size: 40px;
+  padding: 4px 8px;
+  border: 1.5px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ld[dir] .ld-filters button:hover {
+  background: var(--paper);
+}
+.ld[dir] .ld-filters button[aria-pressed='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+.ld[dir] .ld-filter-count {
+  min-inline-size: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--orange);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 20px;
+}
+.ld[dir] .ld-conversations ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ld[dir] .ld-group {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  margin: 0;
+  padding: 6px 16px;
+  border-block-end: 1px solid var(--rule);
+  background: var(--page);
+  color: var(--ink-2);
+  font-size: 12px;
+}
+.ld[dir] .ld-avatar {
+  background: var(--blue-tint);
+  border-color: transparent;
+  color: var(--blue-ink);
+}
+.ld[dir] .ld-conversation:hover {
+  background: var(--page);
+}
+.ld[dir] .ld-conversation[aria-current='true'] {
+  background: var(--blue-tint);
+  box-shadow: inset calc(4px * var(--x-sign)) 0 0 var(--blue-ink);
+}
+.ld[dir] .ld-conversation.is-waiting .ld-preview {
+  color: var(--ink);
+  font-weight: 600;
+}
+.ld[dir] .ld-chip.is-orange {
+  background: var(--orange-tint);
+  color: #7d3a13;
+}
+
+.ld[dir] .ld-thread-pane {
+  container: thread / inline-size;
+  position: relative;
+}
+.ld[dir] .ld-thread > * {
+  grid-column: 1;
+  min-inline-size: 0;
+}
+.ld[dir] .ld-thread-head {
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 8px 16px;
+  gap: 6px 12px;
+}
+.ld[dir] .ld-thread-head .ld-layla-switch {
+  margin: 0;
+}
+.ld[dir] .ld-thread-head .ld-switch-text strong {
+  white-space: nowrap;
+}
+.ld[dir] .ld-thread-head .ld-handoff {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--yellow-tint);
+  color: #5f4000;
+  font-size: 13px;
+  font-weight: 600;
+}
+.ld[dir] summary.ld-icon-button {
+  display: grid;
+  place-items: center;
+}
+.ld[dir] .ld-messages {
+  background: var(--card);
+}
+.ld[dir] .ld-bubble {
+  border-radius: 8px;
+  background: #f1ede3;
+  border-color: transparent;
+}
+.ld[dir] .ld-bubble.is-layla {
+  background: #d9ecdf;
+}
+.ld[dir] .ld-bubble.is-template {
+  background: #fbe3d6;
+}
+.ld[dir] .ld-bubble.is-you {
+  background: var(--blue-ink);
+  color: #fff;
+}
+.ld[dir]
+  .ld-bubble.is-you
+  :is(.ld-bubble-author, .ld-bubble-meta, .ld-ticks, .ld-bubble-issue, .ld-expired, .ld-help, .ld-media-text-label, a) {
+  color: #fff;
+}
+.ld[dir] .ld-bubble.is-you .ld-bubble-media.is-missing {
+  color: var(--ink);
+}
+
+/* The details panel: beside the messages where both fit, over them where they don't. */
+.ld[dir] .ld-thread > .ld-details {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  z-index: 4;
+  box-sizing: border-box;
+  inline-size: min(360px, 100%);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 16px 24px;
+  border-inline-start: 1px solid var(--rule-strong);
+  background: var(--page);
+}
+@container thread (max-width: 560px) {
+  /* Name on the first row, controls on the second: neither is squeezed. */
+  .ld[dir] .ld-thread-head .ld-thread-actions {
+    grid-column: 1 / -1;
+  }
+  .ld[dir] .ld-thread-head .ld-layla-switch {
+    flex: 1;
+  }
+}
+@container thread (min-width: 780px) {
+  .ld[dir] .ld-thread:has(> .ld-details) {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+  .ld[dir] .ld-thread > .ld-details {
+    position: static;
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    inline-size: auto;
+  }
+}
+.ld[dir] .ld-details-head {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: 56px;
+  margin-inline-end: -10px;
+  background: var(--page);
+}
+.ld[dir] .ld-details-head h3 {
+  margin: 0;
+  font-size: 15px;
+}
+.ld[dir] .ld-details .ld-captured {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+.ld[dir] .ld-details .ld-captured-list {
+  display: grid;
+  inline-size: 100%;
+  gap: 0;
+  margin: 0;
+}
+.ld[dir] .ld-details .ld-captured-list div {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 12px;
+  padding-block: 8px;
+  border-block-end: 1px solid var(--rule);
+}
+.ld[dir] .ld-details > section + section {
+  margin-block-start: 16px;
+}
+
+/* After the 24 hours: one line and the next step. */
+.ld[dir] .ld-composer:has(.ld-window-closed, .ld-window-reopen) {
+  padding: 4px 16px 10px;
+}
+.ld[dir] .ld-window-closed {
+  display: grid;
+  gap: 4px;
+}
+.ld[dir] .ld-window-line {
+  display: flex;
+  align-items: center;
+  gap: 4px 12px;
+  margin-inline-end: -10px;
+}
+.ld[dir] .ld-window-line > p {
+  flex: 0 1 auto;
+  font-size: 13px;
+  font-weight: 600;
+}
+.ld[dir] .ld-window-line > .ld-close {
+  margin-inline-start: auto;
+}
+.ld[dir] .ld-window-actions,
+.ld[dir] .ld-window-actions .ld-followup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.ld[dir] .ld-window-actions .ld-followup {
+  flex: 1 1 320px;
+}
+.ld[dir] .ld-window-actions .ld-followup > .ld-help {
+  flex: 1 1 220px;
+}
+.ld[dir] .ld-window-actions .ld-inline-error {
+  flex: 1 0 100%;
+  margin: 0;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+.ld[dir] .ld-window-reopen {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13px;
+  text-align: start;
+  cursor: pointer;
+}
+.ld[dir] .ld-window-reopen strong {
+  flex: none;
+  color: var(--blue-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ld[dir] .ld-more-info {
+  position: relative;
+  font-size: 13px;
+}
+.ld[dir] .ld-more-info > summary {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  color: var(--blue-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+/* Opens over the messages, so asking why never pushes them away. */
+.ld[dir] .ld-more-info[open] > :not(summary) {
+  position: absolute;
+  inset-block-end: 100%;
+  inset-inline-start: 0;
+  z-index: 5;
+  box-sizing: border-box;
+  inline-size: min(340px, 72vw);
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--ink);
+  background: var(--card);
+}
+
+/* ── 3. Tabs and pages ──────────────────────────────────────────────────── */
+.ld[dir] .ld-section-tabs {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.ld[dir] .ld-section-tabs a {
+  flex: none;
+  margin-block-end: 0;
+  color: var(--ink-2);
+}
+.ld[dir] .ld-section-tabs a[aria-current='page'] {
+  border-block-end-color: var(--blue-ink);
+  color: var(--ink);
+}
+@media (min-width: 1025px) {
+  .ld[dir] .ld-main[data-menu='settings'] {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    align-content: start;
+    column-gap: 32px;
+  }
+  .ld[dir] .ld-main[data-menu='settings'] > * {
+    grid-column: 1 / -1;
+    min-inline-size: 0;
+  }
+  .ld[dir] .ld-main[data-menu='settings'] > .ld-section-tabs ~ * {
+    grid-column: 2;
+  }
+  .ld[dir] .ld-main[data-menu='settings'] > .ld-section-tabs {
+    grid-column: 1;
+    grid-row-end: span 12;
+    position: sticky;
+    inset-block-start: 0;
+    align-self: start;
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    border: 0;
+  }
+  .ld[dir] .ld-main[data-menu='settings'] > .ld-section-tabs a {
+    padding: 8px 12px;
+    border: 0;
+    border-radius: var(--radius);
+  }
+  .ld[dir] .ld-main[data-menu='settings'] > .ld-section-tabs a[aria-current='page'] {
+    background: var(--blue-tint);
+    color: var(--blue-ink);
+    box-shadow: inset calc(4px * var(--x-sign)) 0 0 var(--blue-ink);
+  }
+}
+
+/* ── Phones ─────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .ld[dir] .ld-top {
+    padding-inline-start: 12px;
+  }
+  .ld[dir] .ld-side-foot {
+    display: none;
+  }
+  .ld[dir] .ld-main {
+    grid-row: 2;
+  }
+  .ld[dir] .ld-chats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ld[dir] .ld-thread-head {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    padding: 6px 8px;
+    gap: 6px 8px;
+  }
+  .ld[dir] .ld-thread-actions {
+    gap: 4px;
+  }
+  .ld[dir] .ld-thread-actions .ld-details-toggle {
+    min-inline-size: 0;
+    padding-inline: 10px;
+  }
+}

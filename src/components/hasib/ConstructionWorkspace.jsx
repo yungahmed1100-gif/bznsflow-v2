@@ -76,7 +76,6 @@ export function ConstructionWorkspace({
   onChanged,
   onGo,
   initialAction = '',
-  tabs = null,
 }) {
   const ar = s.ar,
     tr = (en, arabic) => (ar ? arabic : en);
@@ -159,7 +158,6 @@ export function ConstructionWorkspace({
       <div className="hb-workspace hb-construction-six">
         {header}
         {strip}
-        {tabs}
         {notices}
         {body}
       </div>
@@ -167,7 +165,6 @@ export function ConstructionWorkspace({
   }
   return (
     <div className="hb-workspace hb-construction-six">
-      {tabs}
       <ConstructionDashboard mode={view === 'procurement' ? 'procurement' : 'projects'} strip={strip} {...shared} />
     </div>
   );

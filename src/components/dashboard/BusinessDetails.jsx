@@ -110,7 +110,10 @@ export function BusinessDetails({ s, section = 'all', onSaved, next, catalyst = 
         )}
         {/* Older accounts keep their published Q&A until bzns.md replaces it. */}
         {setup.profile && section !== 'services' && !setup.bzns?.publishedRevision && (
-          <AddInformation lang={lang} request={request} />
+          <details>
+            <summary>{tr('Add questions and answers', 'أضف أسئلة وأجوبة')}</summary>
+            <AddInformation lang={lang} request={request} />
+          </details>
         )}
         {setup.profile && section !== 'details' && (
           <section

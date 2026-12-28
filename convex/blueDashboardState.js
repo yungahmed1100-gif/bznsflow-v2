@@ -185,6 +185,29 @@ async function conversationItem(ctx, person, tenant, now) {
   };
 }
 
+// The chat list's filters. `waiting`: the customer wrote last and nobody has answered; `handling`: the team replies.
+const CHAT_FILTERS = new Set(['all', 'waiting', 'handling']);
+const WAITING_SCAN = 100;
+async function isWaiting(ctx, tenant, person, now) {
+  if (!person.contactId || !person.lastInbound || person.optout) return false;
+  if (!ownsIntegration(tenant, person.integrationId)) return false;
+  return (await lastMessage(ctx, person._id, person.contactId, now))?.direction === 'in';
+}
+async function matchesFilter(ctx, tenant, person, filter, now) {
+  if (filter === 'handling') return !!person.takeover && !!ownsIntegration(tenant, person.integrationId);
+  return filter !== 'waiting' || isWaiting(ctx, tenant, person, now);
+}
+/** How many of the newest chats wait for an answer; `more` when older chats were not counted. */
+async function waitingCount(ctx, tenant, now) {
+  const rows = await ctx.db
+    .query('blueConversations')
+    .withIndex('by_account_updated', q => q.eq('accountId', tenant.accountId))
+    .order('desc')
+    .take(WAITING_SCAN + 1);
+  const waiting = await Promise.all(rows.slice(0, WAITING_SCAN).map(p => isWaiting(ctx, tenant, p, now)));
+  return { count: waiting.filter(Boolean).length, more: rows.length > WAITING_SCAN };
+}
+
 /** Link a bounded number of pre-dashboard conversations for this account. */
 export async function migrateAccount(ctx, tenant, now, limit = 25) {
   const rows = await ctx.db
@@ -448,18 +471,32 @@ export async function executeDashboard(ctx, a, now = Date.now()) {
       return ok({ items, cursor: null });
     }
     const cursor = decodeCursor(a.cursor);
+    const filter = CHAT_FILTERS.has(a.status) ? a.status : null;
     const query = ctx.db
       .query('blueConversations')
       .withIndex('by_account_updated', q =>
         cursor ? q.eq('accountId', accountId).lte('updatedAt', cursor.at) : q.eq('accountId', accountId),
       );
     // An earlier number's chats are listed too, marked `earlier`: readable, but nothing can be sent from them.
-    const rows = afterCursor(await query.order('desc').take(limit + 50), cursor, 'updatedAt').slice(0, limit);
+    // A filter reads further per page than it shows, so a page of answered chats doesn't look like the end.
+    const span = filter && filter !== 'all' ? WAITING_SCAN : limit;
+    const rows = afterCursor(await query.order('desc').take(span + 50), cursor, 'updatedAt').slice(0, span);
     const items = [];
-    for (const person of rows)
-      if (!a.channel || (person.channel || 'whatsapp') === a.channel)
-        items.push(await conversationItem(ctx, person, tenant, now));
-    return ok({ items, cursor: rows.length === limit ? encodeCursor(rows.at(-1).updatedAt, rows.at(-1)._id) : null });
+    let last = null;
+    for (const person of rows) {
+      last = person;
+      if (a.channel && (person.channel || 'whatsapp') !== a.channel) continue;
+      if (!(await matchesFilter(ctx, tenant, person, filter, now))) continue;
+      items.push(await conversationItem(ctx, person, tenant, now));
+      if (items.length === limit) break;
+    }
+    const more = last && (rows.length === span || last !== rows.at(-1));
+    return ok({
+      items,
+      cursor: more ? encodeCursor(last.updatedAt, last._id) : null,
+      // Only the dashboard's list asks with a filter, and only its first page shows the count.
+      ...(filter && !cursor ? { waiting: await waitingCount(ctx, tenant, now) } : {}),
+    });
   }
   if (a.operation === 'thread') {
     const person = await owned(ctx, a.conversationId, accountId, 'blueConversations');

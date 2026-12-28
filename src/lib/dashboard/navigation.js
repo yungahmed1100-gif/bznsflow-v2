@@ -193,6 +193,37 @@ export const SECTION_ORDER = [
   'settings',
 ];
 
+// The menu shows at most five items (Ahmed, 2026-12-28): sections that belong together share one, and their pages
+// become its tabs. Section ids, addresses and permissions do not change, so every old link still opens its page.
+// The founder's Audits calendar keeps its address too, and is opened from the admin dashboard.
+const MENU = [
+  ['chats'],
+  ['today', 'orders', 'work', 'stock', 'service', 'money', 'insights'],
+  ['customers'],
+  ['broadcasts', 'email'],
+  ['settings', 'team', 'website'],
+];
+/**
+ * The menu for a dashboard map. An item is named after its first section, which is also what it opens.
+ * @param {{ sections: string[], views: Record<string, string[]> }} map
+ * @returns {{ id: string, sections: string[] }[]}
+ */
+export function menuFor(map) {
+  return MENU.map(ids => ids.filter(id => map.sections.includes(id)))
+    .filter(sections => sections.length)
+    .map(sections => ({ id: sections[0], sections }));
+}
+/** The menu item a section lives under, or null for one outside the menu. */
+export const menuItemFor = (map, tab) => menuFor(map).find(item => item.sections.includes(tab)) || null;
+/** The tabs of the menu item holding `tab`: each section's views, or the section itself. */
+export function pageTabs(map, tab) {
+  const item = menuItemFor(map, tab);
+  return (item?.sections || []).flatMap(section => {
+    const views = map.views[section] || [];
+    return views.length > 1 ? views.map(view => ({ tab: section, view })) : [{ tab: section, view: null }];
+  });
+}
+
 /** Preserve caller-owned URL parameters while clearing record state when changing sections. */
 export function dashboardSearch(current, tab, extra = {}) {
   const params = new URLSearchParams(current);
@@ -344,7 +375,8 @@ export function resolveTab(requestedTab, requestedView, map) {
       ? ['broadcasts']
       : aliases[requestedTab] || [];
   const tab = aliasTab || requestedTab;
-  const home = map.sixTab ? 'work' : map.sections[0] === 'today' ? 'today' : 'chats';
+  // Chats first (Ahmed, 2026-12-28); an account still choosing its sector starts on Today, which holds the setup.
+  const home = !map.sixTab && map.sections[0] === 'today' ? 'today' : 'chats';
   if (!map.sections.includes(tab)) return { tab: home, view: map.views[home]?.[0] ?? null };
   const views = map.views[tab];
   if (!views) return { tab, view: null };

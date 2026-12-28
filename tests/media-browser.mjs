@@ -103,8 +103,8 @@ const value = r => {
 };
 
 const TABS = {
-  en: ['Chats', 'Productions', 'Customers', 'Broadcasts', 'Insights', 'Settings'],
-  ar: ['المحادثات', 'الإنتاج', 'العملاء', 'الرسائل الجماعية', 'المؤشرات', 'الإعدادات'],
+  en: ['Chats', 'Productions', 'Customers', 'Broadcasts', 'Settings'],
+  ar: ['المحادثات', 'الإنتاج', 'العملاء', 'الرسائل الجماعية', 'الإعدادات'],
 };
 const READY = {
   board: '.hb-media-board',
@@ -147,7 +147,7 @@ try {
               eq(
                 nav,
                 who === 'manager' ? TABS[lang] : TABS[lang].slice(0, 3),
-                `${who} sees ${who === 'manager' ? 'the six tabs' : 'Chats, Productions and Customers'} in order, ${lang}`,
+                `${who} sees ${who === 'manager' ? 'the five menu items' : 'Chats, Productions and Customers'} in order, ${lang}`,
               );
             }
             eq(await noOverflow(page), true, `${who} ${view} overflow ${lang} ${width}`);
@@ -431,7 +431,7 @@ try {
 
   // 8. Chat → production → Back to chat; customer → production.
   {
-    const { page, context } = await open(manager.base, 1280, 'en', '/layla/dashboard?tab=chats');
+    const { page, context } = await open(manager.base, 1440, 'en', '/layla/dashboard?tab=chats');
     const convo = value(await api(page, manager.base, 'media_productions')).items.find(
       p => p.title === 'Ceramics product shoot',
     ).conversationId;
@@ -461,6 +461,7 @@ try {
     const { page, context } = await open(manager.base, 1280, 'en', '/layla/dashboard?tab=settings&view=rules');
     await page.locator('.hb-rules').waitFor();
     const prep = page.locator('fieldset', { hasText: 'Prep and brief inputs' });
+    await prep.locator('summary').click();
     await prep.locator('select').nth(1).selectOption('task');
     await page.getByRole('button', { name: 'Save' }).click();
     await page.getByText('Saved. Rules apply from the next check.').waitFor();
@@ -497,7 +498,7 @@ try {
     ok(!(await record(page).getByRole('button', { name: 'Issue the quote' }).count()), 'a producer cannot quote');
     ok(!(await record(page).getByText('Direct costs').count()), 'a producer sees no costs');
     await page.goto(`${producer.base}/en/layla/dashboard?tab=insights`);
-    await page.locator(READY.board).waitFor();
+    await page.locator('.ld-chats').waitFor();
     eq(
       param(page, 'tab') === 'insights' ? await page.locator('.hb-kpis').count() : 0,
       0,

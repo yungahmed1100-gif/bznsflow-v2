@@ -120,6 +120,7 @@ async function rulesRoundTrip(s, settingsKey, ruleId, ruleLegend, mode) {
   await s.go('?tab=settings&view=rules');
   const rule = s.page.locator('fieldset.hb-rule', { hasText: ruleLegend }).first();
   await rule.waitFor();
+  await rule.locator('summary').click();
   const select = rule.getByLabel('What it does');
   const before = await select.inputValue();
   await select.selectOption(mode);
@@ -132,7 +133,8 @@ async function rulesRoundTrip(s, settingsKey, ruleId, ruleLegend, mode) {
     `${settingsKey}: ${ruleId} saved as ${mode}`,
   );
   await s.page.reload();
-  await s.page.locator('fieldset.hb-rule', { hasText: ruleLegend }).first().getByLabel('What it does').waitFor();
+  await rule.locator('summary').click();
+  await select.waitFor();
   eq(
     await s.page.locator('fieldset.hb-rule', { hasText: ruleLegend }).first().getByLabel('What it does').inputValue(),
     mode,

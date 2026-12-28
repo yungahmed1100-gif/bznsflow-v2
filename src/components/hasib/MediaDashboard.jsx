@@ -158,7 +158,6 @@ export function MediaDashboard({
   onChanged,
   onGo,
   initialAction = '',
-  tabs = null,
 }) {
   const ar = s.ar,
     tr = (en, arabic) => (ar ? arabic : en);
@@ -497,7 +496,6 @@ export function MediaDashboard({
     <div className="hb-workspace hb-media">
       {header}
       {strip}
-      {tabs}
       {notices}
       {formPanel}
       {body}

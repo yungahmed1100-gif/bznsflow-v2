@@ -102,8 +102,8 @@ const memberNamed = async (page, base, name) =>
   value(await api(page, base, 'fitness_members')).items.find(r => r.contactName === name);
 
 const TABS = {
-  en: ['Chats', 'Memberships', 'Customers', 'Broadcasts', 'Insights', 'Settings'],
-  ar: ['المحادثات', 'العضويات', 'العملاء', 'الرسائل الجماعية', 'المؤشرات', 'الإعدادات'],
+  en: ['Chats', 'Memberships', 'Customers', 'Broadcasts', 'Settings'],
+  ar: ['المحادثات', 'العضويات', 'العملاء', 'الرسائل الجماعية', 'الإعدادات'],
 };
 const READY = {
   members: '.hb-members',
@@ -146,7 +146,7 @@ try {
               eq(
                 nav,
                 who === 'manager' ? TABS[lang] : TABS[lang].slice(0, 3),
-                `${who} sees ${who === 'manager' ? 'the six tabs' : 'Chats, Memberships and Customers'} in order, ${lang}`,
+                `${who} sees ${who === 'manager' ? 'the five menu items' : 'Chats, Memberships and Customers'} in order, ${lang}`,
               );
             }
             eq(await noOverflow(page), true, `${who} ${view} overflow ${lang} ${width}`);
@@ -364,7 +364,7 @@ try {
 
   // 7. Chat → membership → Back to chat; customer → membership.
   {
-    const { page, context } = await open(manager.base, 1280, 'en', '/layla/dashboard?tab=chats');
+    const { page, context } = await open(manager.base, 1440, 'en', '/layla/dashboard?tab=chats');
     const lina = value(
       await api(page, manager.base, 'fitness_member', {
         contactId: (await memberNamed(page, manager.base, 'Lina Haddad')).contactId,
@@ -399,6 +399,7 @@ try {
       await page.locator('fieldset', { hasText: 'Renewal' }).locator('input[type=checkbox]').isChecked(),
       'the rules start on, writing drafts',
     );
+    await page.locator('fieldset', { hasText: 'Renewal' }).locator('summary').click();
     await page.locator('fieldset', { hasText: 'Renewal' }).locator('select').nth(1).selectOption('task');
     await page.getByRole('button', { name: 'Save' }).click();
     await page.getByText('Saved. Rules apply from the next check.').waitFor();
@@ -437,7 +438,7 @@ try {
     eq(await record(page).locator('#ft-payments').count(), 0, 'a coach sees no payments');
     eq(await record(page).getByRole('button', { name: 'Freeze' }).count(), 0, 'a coach cannot freeze');
     await page.goto(`${coach.base}/en/layla/dashboard?tab=insights`);
-    await page.locator(READY.members).waitFor();
+    await page.locator('.ld-chats').waitFor();
     eq(await page.locator('.hb-kpis').count(), 0, 'Insights is not open to a coach');
     await context.close();
   }

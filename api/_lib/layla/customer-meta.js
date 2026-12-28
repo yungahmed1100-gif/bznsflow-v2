@@ -34,13 +34,18 @@ export const credentialContext = (account, i) =>
     ? ['layla-instagram-v1', account, i.id, i.app, i.igAccount]
     : ['layla-credential-v1', account, i.id, i.app, i.waba, i.phone]
   ).join(':');
-export async function metaRequest(c, path, token, fetcher, body) {
+const META_TIMEOUT_MS = 6000;
+/**
+ * One Graph call. A failure is always `meta_connection_unavailable`; the caller can tell why from `timedOut`,
+ * or from Meta's numeric `providerCode`/`providerSubcode`. Meta's own words never leave this function.
+ */
+export async function metaRequest(c, path, token, fetcher, body, { timeout = META_TIMEOUT_MS } = {}) {
   try {
     const url = new URL(`https://graph.facebook.com/${c.version}/${path}`);
     const response = await fetcher(url, {
       method: body ? 'POST' : 'GET',
       redirect: 'error',
-      signal: AbortSignal.timeout(6000),
+      signal: AbortSignal.timeout(timeout),
       headers: {
         Authorization: `Bearer ${token}`,
         ...(body ? { 'Content-Type': 'application/x-www-form-urlencoded' } : {}),
@@ -53,12 +58,15 @@ export async function metaRequest(c, path, token, fetcher, body) {
     if (!response.ok || !value || value.error) {
       const error = new PilotError('meta_connection_unavailable', 502);
       if (Number.isSafeInteger(value?.error?.code)) error.providerCode = value.error.code;
+      if (Number.isSafeInteger(value?.error?.error_subcode)) error.providerSubcode = value.error.error_subcode;
       throw error;
     }
     return value;
   } catch (error) {
     if (error instanceof PilotError) throw error;
-    throw new PilotError('meta_connection_unavailable', 502);
+    const failure = new PilotError('meta_connection_unavailable', 502);
+    if (error?.name === 'TimeoutError' || error?.name === 'AbortError') failure.timedOut = true;
+    throw failure;
   }
 }
 // Meta can mark a number as on the WhatsApp Business app a little after its window closes; the app

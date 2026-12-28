@@ -206,7 +206,10 @@ async function crawlDashboard(browser, name, flags, port) {
       const queries = [];
       for (const tab of tabs) {
         const page = await open(desktop, `${root}?tab=${tab}`);
-        const current = await page.getAttribute('[data-section][aria-current="page"]', 'data-section');
+        const current = await page.getAttribute('main', 'data-tab');
+        const marked = await page.getAttribute('[data-section][aria-current="page"]', 'data-section');
+        checks++;
+        if (marked !== tab) report(`${name}${prefix}`, `?tab=${tab} marks ${marked} in the menu`);
         checks++;
         if (current !== tab) report(`${name}${prefix}`, `?tab=${tab} opens ${current} instead`);
         queries.push(...(await checkLinks(desktop, page, `${name}${prefix} ?tab=${tab}`)));
@@ -217,15 +220,18 @@ async function crawlDashboard(browser, name, flags, port) {
         const views = await page.$$eval('.ld-section-tabs a[href]', as => as.map(a => a.getAttribute('href')));
         await page.close();
         for (const href of views) {
-          const view = new URLSearchParams(href.slice(1)).get('view');
+          // A menu item's pages: views of its own section, and the sections grouped under it.
+          const named = search => ['tab', 'view'].map(k => new URLSearchParams(search).get(k)).join(' › ');
+          const view = named(href.slice(1));
           const viewPage = await open(desktop, `${root}${href}`);
           const shown = await viewPage
             .locator('.ld-section-tabs a[aria-current="page"]')
             .getAttribute('href')
             .catch(() => null);
           checks++;
-          if (!shown || new URLSearchParams(shown.slice(1)).get('view') !== view)
+          if (!shown || named(shown.slice(1)) !== view)
             report(`${name}${prefix}`, `${href} does not open the ${view} view`);
+          queries.push(...(await checkLinks(desktop, viewPage, `${name}${prefix} ${href}`)));
           for (const key of await rawKeys(viewPage))
             report(`${name}${prefix} ${href}`, `shows the string key ${key} instead of words`);
           await viewPage.close();
@@ -236,7 +242,7 @@ async function crawlDashboard(browser, name, flags, port) {
         const wanted = new URL(link.href).searchParams;
         if (!wanted.get('tab')) continue;
         const page = await open(desktop, link.href);
-        const current = await page.getAttribute('[data-section][aria-current="page"]', 'data-section');
+        const current = await page.getAttribute('main', 'data-tab');
         checks++;
         if (current !== wanted.get('tab'))
           report(`${name}${prefix}`, `"${link.text}" → ${link.raw}: opens ${current} instead of ${wanted.get('tab')}`);

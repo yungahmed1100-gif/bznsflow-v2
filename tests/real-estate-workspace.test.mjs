@@ -123,7 +123,7 @@ test('the six tabs: chats, deals, customers, broadcasts, insights, settings; an 
     ['team', null, ['settings', 'team']],
     ['customers', 'broadcast', ['broadcasts', null]],
     ['contacts', null, ['customers', null]],
-    ['nothing', null, ['work', 'board']],
+    ['nothing', null, ['chats', null]],
   ])
     assert.deepEqual(Object.values(resolveTab(tab, view, map)), expected, `${tab} → ${expected}`);
 });

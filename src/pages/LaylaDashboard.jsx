@@ -16,6 +16,7 @@ import { BroadcastView } from '../components/dashboard/BroadcastView';
 import { EmailView } from '../components/dashboard/rasil/EmailView';
 import { AuditsView } from '../components/dashboard/audits/AuditsView';
 import { usePolling } from '../hooks/usePolling';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import {
   dashboard,
   hasib,
@@ -39,7 +40,15 @@ import { ExpensesView } from '../components/hasib/ExpensesView';
 import { TodayView } from '../components/hasib/TodayView';
 import { TeamView } from '../components/hasib/TeamView';
 import { SectionTabs } from '../components/dashboard/SectionTabs';
-import { brainPart, dashboardMap, dashboardSearch, resolveTab } from '../lib/dashboard/navigation';
+import {
+  brainPart,
+  dashboardMap,
+  dashboardSearch,
+  menuFor,
+  menuItemFor,
+  pageTabs,
+  resolveTab,
+} from '../lib/dashboard/navigation';
 import { BrainPage } from '../components/brain/BrainPage';
 import { ServiceView } from '../components/hasib/ServiceView';
 import { AccountsSettings } from '../components/hasib/AccountsSettings';
@@ -78,6 +87,7 @@ import '../styles/hvac.css';
 import '../styles/sector-records.css';
 import '../styles/product.css';
 import '../styles/dashboard-polish.css';
+import '../styles/dashboard-shell.css';
 import { localePath, otherLanguagePath, plansPath, setupPath } from '../lib/paths';
 import { LoadingDots } from '../components/ui/LoadingDots';
 
@@ -176,6 +186,20 @@ export default function LaylaDashboard({ lang = 'ar', previewPack = '' }) {
     go('work');
   };
   const data = overview.data;
+  const phone = useMediaQuery('(max-width: 768px)');
+  const menu = menuFor(map);
+  const founderBar =
+    !previewPack && data?.founderPreview && hasibOverview ? (
+      <FounderIndustryPreview
+        s={s}
+        h={h}
+        industries={hasibOverview.industries}
+        livePack={livePack}
+        current={previewIndustry}
+        onLive={changeLive}
+        onPreview={changePreview}
+      />
+    ) : null;
   const workflow = hasibOverview?.pack ? hasibPack(hasibOverview.pack.id).ownerUi.workflow : 'orders';
   const unavailable = overview.error?.reason === 'dashboard_unavailable';
   const founder = account?.email?.trim().toLowerCase() === 'ahmed@bznsflowai.com';
@@ -190,11 +214,6 @@ export default function LaylaDashboard({ lang = 'ar', previewPack = '' }) {
         {s.ar ? 'تخطَّ إلى المحتوى' : 'Skip to content'}
       </a>
       <header className="ld-top">
-        {!previewIndustry && (
-          <a className="ld-mcp-link" href={localePath(lang, '/mcp')}>
-            {s.ar ? 'اتصالات الذكاء الاصطناعي' : 'AI Connections'}
-          </a>
-        )}
         <a className="ld-brand" href={localePath(lang, homePage)} aria-label="BznsFlow">
           <img src={logoImg} alt="" width="32" height="32" />
           <span>BznsFlow</span>
@@ -207,14 +226,6 @@ export default function LaylaDashboard({ lang = 'ar', previewPack = '' }) {
             onOpenChannels={() => go('settings', { view: 'channels' })}
           />
         )}
-        {founder && (
-          <a className="ld-button ld-owner-access" href={localePath(lang, '/owner')}>
-            {s.ar ? 'لوحة الإدارة' : 'Admin dashboard'}
-          </a>
-        )}
-        <a className="ld-lang" href={langHref} lang={s.ar ? 'en' : 'ar'}>
-          {s.t('language')}
-        </a>
       </header>
       <HasibProvider
         lang={lang}
@@ -227,7 +238,8 @@ export default function LaylaDashboard({ lang = 'ar', previewPack = '' }) {
           packId={hasibOverview?.pack?.id}
           s={s}
           h={h}
-          sections={map.sections}
+          items={menu}
+          switcher={phone ? null : founderBar}
           tab={tab}
           onSelect={go}
           search={params}
@@ -238,18 +250,25 @@ export default function LaylaDashboard({ lang = 'ar', previewPack = '' }) {
             work: hasibOverview?.counts?.followupsActionable || 0,
           }}
           extras={[
-            { href: langHref, label: s.t('language'), lang: s.ar ? 'en' : 'ar' },
             ...(!previewIndustry
               ? [
                   {
                     href: localePath(lang, '/mcp'),
+                    className: 'ld-mcp-link',
                     label: s.ar ? 'اتصالات الذكاء الاصطناعي' : 'AI Connections',
                   },
                 ]
               : []),
             ...(founder
-              ? [{ href: localePath(lang, '/owner'), label: s.ar ? 'لوحة الإدارة' : 'Admin dashboard' }]
+              ? [
+                  {
+                    href: localePath(lang, '/owner'),
+                    className: 'ld-owner-access',
+                    label: s.ar ? 'لوحة الإدارة' : 'Admin dashboard',
+                  },
+                ]
               : []),
+            { href: langHref, className: 'ld-lang', label: s.t('language'), lang: s.ar ? 'en' : 'ar' },
           ]}
         />
         <main
@@ -257,9 +276,10 @@ export default function LaylaDashboard({ lang = 'ar', previewPack = '' }) {
           className={`ld-main ${hasibOverview?.readOnly ? 'hb-preview-mode' : ''}`}
           tabIndex={-1}
           data-tab={tab}
+          data-menu={menuItemFor(map, tab)?.id}
         >
           {!previewPack && <AccessNotice s={s} account={account} />}
-          {!previewPack && tab !== 'website' && map.sections.includes('website') && (
+          {!previewPack && !['website', 'chats'].includes(tab) && map.sections.includes('website') && (
             <WebsiteReminder s={s} account={account} onGo={go} />
           )}
           {!ready || (overview.loading && !data) || hasibPending ? (
@@ -286,17 +306,7 @@ export default function LaylaDashboard({ lang = 'ar', previewPack = '' }) {
             </div>
           ) : data && (data.connected || data.capabilities?.operations || data.founderPreview) ? (
             <>
-              {!previewPack && data.founderPreview && hasibOverview && (
-                <FounderIndustryPreview
-                  s={s}
-                  h={h}
-                  industries={hasibOverview.industries}
-                  livePack={livePack}
-                  current={previewIndustry}
-                  onLive={changeLive}
-                  onPreview={changePreview}
-                />
-              )}
+              {phone && founderBar}
               {hasibOverview?.readOnly && (
                 <p className="hb-preview-banner" role="status">
                   {s.ar
@@ -304,9 +314,7 @@ export default function LaylaDashboard({ lang = 'ar', previewPack = '' }) {
                     : 'Read-only preview — all save actions are blocked.'}
                 </p>
               )}
-              {!(map.sixTab && tab === 'work') && (
-                <SectionTabs s={s} tab={tab} views={map.views[tab]} view={view} onSelect={go} />
-              )}
+              <SectionTabs s={s} tabs={pageTabs(map, tab)} tab={tab} view={view} onSelect={go} />
               {hasibOverview?.readOnly && (tab === 'settings' || (tab === 'stock' && view === 'services')) ? (
                 <p className="ld-state">
                   {s.ar
@@ -339,11 +347,6 @@ export default function LaylaDashboard({ lang = 'ar', previewPack = '' }) {
                   onChanged={refreshHasib}
                   onGo={go}
                   initialAction={params.get('action') || ''}
-                  tabs={
-                    tab === 'work' ? (
-                      <SectionTabs s={s} tab={tab} views={map.views[tab]} view={view} onSelect={go} />
-                    ) : null
-                  }
                 />
               ) : tab === 'today' ? (
                 <TodayView s={s} h={h} hasibOverview={hasibOverview} connected={!!data.connected} onGo={go} />

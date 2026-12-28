@@ -65,20 +65,23 @@ export function FollowUp({ s, overview, contact, language, onNeedsConsent, onSen
     <div className="ld-followup">
       {template ? (
         <>
-          <TemplateBody template={template} />
           <button type="button" className="ld-button ld-primary" onClick={send} disabled={busy}>
             {busy ? s.t('sending') : s.t('followupSend')}
           </button>
-          <p className="ld-help">{s.t('followupFee')}</p>
+          <details className="ld-more-info">
+            <summary>{s.t('followupPreview')}</summary>
+            <TemplateBody template={template} />
+            <p className="ld-help">{s.t('followupFee')}</p>
+          </details>
         </>
       ) : templates && manager ? (
         <>
+          <button type="button" className="ld-button ld-primary" onClick={setUp} disabled={busy}>
+            {busy ? s.t('loading') : s.t(review ? 'followupCheck' : 'followupSetup')}
+          </button>
           <p className="ld-help" role={review ? 'status' : undefined}>
             {s.t(review ? (review.rejected ? 'followupRejected' : 'followupPending') : 'followupSetupHelp')}
           </p>
-          <button type="button" className="ld-button" onClick={setUp} disabled={busy}>
-            {busy ? s.t('loading') : s.t(review ? 'followupCheck' : 'followupSetup')}
-          </button>
         </>
       ) : null}
       {error && (

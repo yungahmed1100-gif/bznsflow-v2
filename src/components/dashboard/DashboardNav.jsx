@@ -44,12 +44,13 @@ const MORE_ICON =
 
 /**
  * Labelled desktop sidebar. On phones the same destinations become a bottom tab bar, and More opens a native
- * dialog with every section plus the language and account links (`extras`, each { href, label, lang? }).
+ * dialog with every section plus the language and account links (`extras`, each { href, label, lang? }), which
+ * close the sidebar on desktop. `items` is the menu (navigation.js menuFor); `switcher` is the founder's sector choice.
  */
 export function DashboardNav({
   s,
   h,
-  sections,
+  items,
   tab,
   onSelect,
   badges = {},
@@ -58,6 +59,7 @@ export function DashboardNav({
   preview,
   search = '',
   extras = [],
+  switcher = null,
 }) {
   const [open, setOpen] = useState(false);
   const pack = hasibPack(packId);
@@ -65,16 +67,21 @@ export function DashboardNav({
   const sector =
     livePackSummaries().find(item => item.id === packId) ||
     industryCatalog().find(item => item.id === packId && item.built);
+  const sections = items.map(item => item.id);
+  const current = items.find(item => item.sections.includes(tab))?.id;
   const label = id =>
-    id === 'team'
-      ? s.ar
-        ? 'الفريق'
-        : 'Team'
-      : packId && ['orders', 'stock', 'work'].includes(id)
-        ? pack.ownerUi[id === 'stock' ? 'stock' : 'work'][s.ar ? 'ar' : 'en']
-        : HASIB_LABELS.has(id)
-          ? h.t(id)
-          : s.t(id);
+    // Broadcasts and Rasil's email share one item.
+    id === 'broadcasts' && items.some(item => item.sections.includes('email'))
+      ? s.t('marketing')
+      : id === 'team'
+        ? s.ar
+          ? 'الفريق'
+          : 'Team'
+        : packId && ['orders', 'stock', 'work'].includes(id)
+          ? pack.ownerUi[id === 'stock' ? 'stock' : 'work'][s.ar ? 'ar' : 'en']
+          : HASIB_LABELS.has(id)
+            ? h.t(id)
+            : s.t(id);
   // Deals counts follow-ups that need someone now; Orders counts what Layla is waiting on.
   const badgeLabel = id =>
     id === 'work' ? (s.ar ? 'متابعات تحتاج إجراء' : 'Follow-ups needing action') : h.t('laylaWaitingTile');
@@ -84,7 +91,7 @@ export function DashboardNav({
     <a
       href={`?${dashboardSearch(search, id)}`}
       {...{ [attr]: id }}
-      aria-current={tab === id ? 'page' : undefined}
+      aria-current={current === id ? 'page' : undefined}
       onClick={inPlace(() => {
         onSelect(id);
         setOpen(false);
@@ -109,17 +116,29 @@ export function DashboardNav({
     </ul>
   );
   const tabs = phoneTabs(sections);
-  const inMore = tab && !tabs.includes(tab);
+  const inMore = current && !tabs.includes(current);
   return (
     <>
-      <nav className={`ld-nav ${sections.length > 4 ? 'has-hasib' : ''}`} aria-label={s.t('nav')}>
+      <nav className="ld-nav" aria-label={s.t('nav')}>
         <div className="ld-workspace">
           <small>{preview ? (s.ar ? 'معاينة القطاع' : 'Sector preview') : s.ar ? 'مساحة العمل' : 'Workspace'}</small>
           <strong>{sector ? (s.ar ? sector.ar : sector.en) : 'Catalyst'}</strong>
           {business && <span>{business}</span>}
+          {switcher}
         </div>
         <div className="ld-desktop-nav">{links}</div>
       </nav>
+      {extras.length > 0 && (
+        <ul className="ld-side-foot">
+          {extras.map(x => (
+            <li key={x.href}>
+              <a className={x.className} href={x.href} lang={x.lang}>
+                {x.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
       {/* Phones only: its own landmark, so the sidebar's links are never counted twice. */}
       <nav className="ld-tabbar-nav" aria-label={s.t('nav')}>
         <ul className="ld-tabbar">
@@ -132,16 +151,16 @@ export function DashboardNav({
             <button
               type="button"
               className="ld-nav-trigger ld-tabbar-more"
-              data-tab={inMore ? tab : undefined}
+              data-tab={inMore ? current : undefined}
               aria-current={inMore ? 'page' : undefined}
               aria-expanded={open}
               aria-haspopup="dialog"
               onClick={() => setOpen(true)}
             >
               <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
-                <path d={inMore ? ICONS[tab] : MORE_ICON} fill="currentColor" />
+                <path d={inMore ? ICONS[current] : MORE_ICON} fill="currentColor" />
               </svg>
-              <span>{inMore ? label(tab) : s.ar ? 'المزيد' : 'More'}</span>
+              <span>{inMore ? label(current) : s.ar ? 'المزيد' : 'More'}</span>
             </button>
           </li>
         </ul>

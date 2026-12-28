@@ -113,7 +113,6 @@ export function StoreWorkspace({
   onChanged,
   onGo,
   initialAction = '',
-  tabs = null,
 }) {
   const ar = s.ar,
     tr = (en, arabic) => (ar ? arabic : en),
@@ -211,18 +210,12 @@ export function StoreWorkspace({
       <div className="hb-workspace hb-store-six">
         {header}
         {strip}
-        {tabs}
         {notices}
         {body}
       </div>
     );
   }
-  const withTabs = body => (
-    <div className="hb-workspace hb-store-six">
-      {tabs}
-      {body}
-    </div>
-  );
+  const withTabs = body => <div className="hb-workspace hb-store-six">{body}</div>;
   if (view === 'repairs')
     return withTabs(
       <>
