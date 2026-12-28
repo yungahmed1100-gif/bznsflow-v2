@@ -27,6 +27,17 @@ Messages and broadcast recipients were deleted after 30 days. A read-only check 
 - **Public data-deletion page:** updated in both languages.
 - **Dependencies:** hono, axios and koa updated for new advisories; `npm audit` reports 0.
 
+## Checks
+
+- 1,297 unit tests, format, lint, Convex typecheck, build, `npm audit` (0) and every browser suite passed.
+- Convex dry run against `rare-fish-465`: schema valid, no index deleted.
+- Lineage: the source contains the live commit and every `green*` tag.
+- Alibaba probe with synthetic samples: both the voice and photo models answer 403 `insufficient_quota`. Until paid usage is on, Layla asks the customer to type, as before.
+
+## Release status
+
+Not deployed when this was written. Order: Convex, then `LAYLA_MEDIA_READING=on`, then the website.
+
 ## Rollback
 
 The new Convex fields are optional, so the previous website runs on the new functions. Do **not** roll Convex back to the earlier code: its maintenance deletes messages after 30 days.
