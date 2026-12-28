@@ -18,3 +18,21 @@ Settings overlap fix had been published, so this is its own release.
 `tests/helpers/spacing-probe.mjs` fails when a box touches its neighbour or words touch their box. The navigation crawl runs
 it, with the overlap check, on every public page and dashboard view, on desktop and phone. On the previous version it
 reported 43 kinds of fault (some were sideways-scrolling tables, now excluded); on this one, none.
+
+## Checks
+
+1,302 unit tests, format, lint, Convex types, build and `npm audit` passed. All 16 browser groups passed on the final or
+next-to-final code: after the last one-line style change (serial scanner) only the crawl, electronics and real estate,
+dashboard and business-details suites were run again. The crawl made 17,048 checks on 96 public pages and 11 dashboards.
+The home headline contrast in light mode still fails now and then (once in this round, passed on the rerun).
+
+## Release
+
+- **Website only:** `dpl_HhmXt7sZj2s2qZotMgahjj6McUju` from a clean archive of `1304166`. Convex unchanged.
+- **After:** 11 pages return 200, unsigned dashboard requests get 401, all styles and the dashboard script are identical to
+  the tested build, MCP health 17 of 17, no error logs.
+- **Not proven live:** the signed-in dashboard in Ahmed's own account or on a real phone.
+
+## Rollback
+
+`npx vercel promote dpl_7gdtS7q2KFaATymPShj3UPbBnsDH --yes`.
