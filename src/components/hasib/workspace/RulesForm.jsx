@@ -54,6 +54,9 @@ export function RulesForm({
   const extraInit = extra.init ? extra.init(settings, initial) : {};
   const [form, setForm] = useState(null),
     [saved, setSaved] = useState(false);
+  // The dashboard re-reads settings every minute as new objects; only changed values refill the form, so a rule being
+  // edited is never reset by a refresh.
+  const values = JSON.stringify([initial, extraInit]);
   useEffect(() => {
     if (initial)
       setForm({
@@ -65,7 +68,7 @@ export function RulesForm({
           amount: r.offsetMinutes / unitFor(r.offsetMinutes),
         })),
       });
-  }, [initial, ...Object.values(extraInit)]);
+  }, [values]);
   if (!form)
     return (
       <p className="ld-state" role="status">

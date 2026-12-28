@@ -529,7 +529,7 @@
   },
   "src/components/hasib/workspace/RulesForm.jsx": {
     "no-unused-vars": 1,
-    "react-hooks/exhaustive-deps": 2
+    "react-hooks/exhaustive-deps": 1
   },
   "src/components/hasib/workspace/TeamView.jsx": {
     "no-unused-vars": 1

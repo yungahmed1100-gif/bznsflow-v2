@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import {
   BZNS_MAX_CHARS,
   applySections,
@@ -14,6 +14,7 @@ import { BUSINESS_INDUSTRIES } from '../../lib/industries.js';
 import { GuidedSetup } from '../onboarding/GuidedSetup.jsx';
 import { BznsPreview } from './BznsPreview.jsx';
 import { Icon } from '../ui/Icon.jsx';
+import { useUnsavedText } from '../../hooks/useUnsavedText.js';
 
 const TEXT_FILE = /\.(md|markdown|txt)$/i;
 
@@ -39,7 +40,7 @@ export function BznsEditor({ lang = 'en', data, request, onState, next, disabled
   const ar = lang === 'ar',
     tr = (en, arabic) => (ar ? arabic : en);
   const saved = data?.bzns?.markdown ?? '';
-  const [text, setText] = useState(saved);
+  const [text, setText, dirty] = useUnsavedText(saved, data?.account?.email);
   const signup = BUSINESS_INDUSTRIES.find(row => row.id === data?.account?.industry) || null;
   // The owner's pick, else the sign-up sector (which can arrive after the first render).
   const [picked, setSector] = useState('');
@@ -55,15 +56,8 @@ export function BznsEditor({ lang = 'en', data, request, onState, next, disabled
   const [notice, setNotice] = useState(''),
     [continued, setContinued] = useState(false);
   const fileRef = useRef(null);
-  // Adopt the server's text when it changes (first load, another save) unless the owner has unsaved edits.
-  const lastSaved = useRef(saved);
-  useEffect(() => {
-    setText(current => (current === lastSaved.current ? saved : current));
-    lastSaved.current = saved;
-  }, [saved]);
   // Publish leaves out unreplaced template hints (see prepareForPublish), so they are not shown as errors.
   const check = useMemo(() => validateBzns(prepareForPublish(text).markdown), [text]);
-  const dirty = text !== saved;
   const version = data?.bzns?.version || 0;
   const published = data?.bzns?.publishedRevision > 0;
 
@@ -201,11 +195,13 @@ export function BznsEditor({ lang = 'en', data, request, onState, next, disabled
           }
           role="status"
         >
-          {!published
-            ? tr('Not published yet', 'لم يُنشر بعد')
-            : dirty || data?.bzns?.unpublishedChanges
-              ? tr('Changes not published yet', 'تعديلات لم تُنشر بعد')
-              : tr('Layla is answering from this version', 'تجيب ليلى من هذه النسخة')}
+          {dirty
+            ? tr('Changes not saved yet', 'تعديلات لم تُحفظ بعد')
+            : !published
+              ? tr('Not published yet', 'لم يُنشر بعد')
+              : data?.bzns?.unpublishedChanges
+                ? tr('Changes not published yet', 'تعديلات لم تُنشر بعد')
+                : tr('Layla is answering from this version', 'تجيب ليلى من هذه النسخة')}
         </p>
       </div>
       {sectorControl && (
@@ -238,8 +234,8 @@ export function BznsEditor({ lang = 'en', data, request, onState, next, disabled
         </li>
         <li>
           {tr(
-            'No prices, rents or stock here. Layla reads them live from Services & Prices or Hasib.',
-            'لا تكتب أسعاراً أو إيجارات أو مخزوناً هنا. تقرأها ليلى مباشرة من الخدمات والأسعار أو حاسب.',
+            'No prices, rents or stock here. Layla reads them live from your products and price list.',
+            'لا تكتب أسعاراً أو إيجارات أو مخزوناً هنا. تقرأها ليلى مباشرة من منتجاتك وقائمة أسعارك.',
           )}
         </li>
         <li>
@@ -321,7 +317,8 @@ export function BznsEditor({ lang = 'en', data, request, onState, next, disabled
         <ul className="bzns-checklist">
           {check.checklist.map(item => (
             <li key={item.key} data-done={item.present}>
-              <span aria-hidden="true">{item.present ? '✓' : '○'}</span> {sectionLabel(item.key, lang)}
+              {item.present ? <Icon name="check" size={14} /> : <span className="bzns-ring" aria-hidden="true" />}
+              {sectionLabel(item.key, lang)}
               <span className="ld-visually-hidden">
                 {item.present ? tr(' — added', ' — مضاف') : tr(' — missing', ' — غير مضاف')}
               </span>

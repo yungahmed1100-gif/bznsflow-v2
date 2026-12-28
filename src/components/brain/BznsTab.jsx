@@ -1,7 +1,8 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { BRAIN_SECTIONS, BZNS_MAX_CHARS, prepareForPublish, validateBzns } from '../../lib/bzns-doc.js';
 import { bznsMessages } from '../../lib/bzns-messages.js';
 import { brainTemplate } from '../../../config/bzns-templates.js';
+import { useUnsavedText } from '../../hooks/useUnsavedText.js';
 import { BUSINESS_INDUSTRIES } from '../../lib/industries.js';
 
 // What every bzns.md needs. Tone and handoff rules are behaviour settings now, and FAQs are gone.
@@ -23,17 +24,10 @@ export function bznsProgress(markdown) {
  */
 export function BznsTab({ b, lang, setup, request, take, act, busy, industry, onEdit }) {
   const saved = setup?.bzns?.markdown ?? '';
-  const [text, setText] = useState(saved),
-    [notice, setNotice] = useState('');
-  const lastSaved = useRef(saved);
-  // Adopt the server's text when it changes (a load, an accepted suggestion) unless the owner has unsaved edits.
-  useEffect(() => {
-    setText(current => (current === lastSaved.current ? saved : current));
-    lastSaved.current = saved;
-  }, [saved]);
+  const [text, setText, dirty] = useUnsavedText(saved, setup?.account?.email);
+  const [notice, setNotice] = useState('');
   // The checks shown are the ones Publish applies: unreplaced template hints are left out, not errors.
   const check = useMemo(() => validateBzns(prepareForPublish(text).markdown), [text]);
-  const dirty = text !== saved;
   useEffect(() => {
     onEdit?.(dirty ? text : null);
   }, [onEdit, dirty, text]);

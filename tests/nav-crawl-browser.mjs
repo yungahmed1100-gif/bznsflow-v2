@@ -25,6 +25,7 @@ import { intentProblems } from './helpers/nav-crawl/intents.mjs';
 import { clickEffect } from './helpers/nav-crawl/buttons.mjs';
 import { signedOut } from './helpers/browser-mocks.mjs';
 import { settle } from './helpers/settle.mjs';
+import { overlaps } from './helpers/overlap-probe.mjs';
 
 const BASE = process.argv[2] || 'http://127.0.0.1:5199';
 const { default: config } = await import('../react-router.config.ts');
@@ -192,6 +193,12 @@ const tabsIn = (page, attribute) =>
     attribute,
   );
 
+/** Nothing on a dashboard page is drawn over anything else. */
+async function checkOverlaps(page, where) {
+  checks++;
+  for (const pair of await page.evaluate(overlaps)) report(where, `draws ${pair}`);
+}
+
 async function crawlDashboard(browser, name, flags, port) {
   const server = demo(port, flags);
   await server.ready;
@@ -217,6 +224,7 @@ async function crawlDashboard(browser, name, flags, port) {
           checks++;
           report(`${name}${prefix} ?tab=${tab}`, `shows the string key ${key} instead of words`);
         }
+        await checkOverlaps(page, `${name}${prefix} ?tab=${tab}`);
         const views = await page.$$eval('.ld-section-tabs a[href]', as => as.map(a => a.getAttribute('href')));
         await page.close();
         for (const href of views) {
@@ -234,6 +242,7 @@ async function crawlDashboard(browser, name, flags, port) {
           queries.push(...(await checkLinks(desktop, viewPage, `${name}${prefix} ${href}`)));
           for (const key of await rawKeys(viewPage))
             report(`${name}${prefix} ${href}`, `shows the string key ${key} instead of words`);
+          await checkOverlaps(viewPage, `${name}${prefix} ${href}`);
           await viewPage.close();
         }
       }

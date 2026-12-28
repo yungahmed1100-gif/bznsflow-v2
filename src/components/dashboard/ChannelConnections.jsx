@@ -54,7 +54,7 @@ export function ChannelConnections({ s, data, onChange }) {
         </h3>
         {whatsapp && (
           <p className="ld-channel-identity">
-            <bdi dir="ltr">{formatPhone(whatsapp.identity)}</bdi> ·{' '}
+            <bdi dir="ltr">{formatPhone(whatsapp.identity)}</bdi>{' '}
             <span className={`ld-health ${whatsapp.healthy ? 'is-ok' : 'is-warn'}`}>
               <span aria-hidden="true" className="ld-dot" />
               {whatsapp.healthy ? s.t('connectionOk') : s.t('connectionAttention')}

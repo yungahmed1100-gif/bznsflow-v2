@@ -15,6 +15,8 @@ const checks = [
   ['node', ['scripts/run-browser-tests.mjs']],
   ['node', ['scripts/test-demo-browser.mjs', 'catalyst']],
   ['node', ['tests/retail-browser.mjs']],
+  // Settings › Business details with a full document: no block over another, nothing typed is lost.
+  ['node', ['tests/business-details-browser.mjs']],
   ['node', ['tests/retail-tech-browser.mjs']],
   ['node', ['tests/real-estate-browser.mjs']],
   // Media & production is a preview pack (not live): its suite proves the workspace before any release decision.

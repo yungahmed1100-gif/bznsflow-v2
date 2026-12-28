@@ -26,6 +26,10 @@ export function IndustrySetup({
     [saved, setSaved] = useState(false);
   const showStockDays = ['retail', 'retail-tech'].includes(current),
     showAbsenceDays = current === 'fitness';
+  // The dashboard re-reads its overview every minute. Only a changed value refills the field, so a number being typed
+  // is never wiped by a refresh that brings the same settings back.
+  const loaded = !!settings,
+    { unsoldDays, absenceDays } = settings || {};
   useEffect(() => {
     let active = true;
     if (!showStockDays && !showAbsenceDays) return;
@@ -35,7 +39,7 @@ export function IndustrySetup({
         setSettingsReady(true);
       }
     };
-    if (settings) apply(settings);
+    if (loaded) apply({ unsoldDays, absenceDays });
     else {
       setSettingsReady(false);
       hasib('overview')
@@ -47,7 +51,7 @@ export function IndustrySetup({
     return () => {
       active = false;
     };
-  }, [current, settings, showStockDays, showAbsenceDays, h, s]);
+  }, [current, loaded, unsoldDays, absenceDays, showStockDays, showAbsenceDays, h, s]);
   const thresholdValid = value => /^\d{1,4}$/.test(value) && Number(value) >= 1 && Number(value) <= 3650;
   const saveThresholds = async event => {
     event.preventDefault();
@@ -85,7 +89,7 @@ export function IndustrySetup({
   if (!selection && !showStockDays && !showAbsenceDays) return null;
   return (
     <section
-      className="hb-setup"
+      className={selection ? 'hb-setup' : 'hb-setup hb-alert-days'}
       aria-labelledby={heading ? 'hb-setup-title' : undefined}
       aria-label={
         heading ? undefined : selection ? h.t('changeIndustry') : s.ar ? 'إعدادات التشغيل' : 'Operations settings'

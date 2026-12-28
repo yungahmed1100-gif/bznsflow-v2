@@ -43,7 +43,9 @@ export function BrainPage({ lang, part = 'bzns', onPart, channel = false, active
   const [testing, setTesting] = useState(false),
     [tested, setTested] = useState(false),
     [published, setPublished] = useState(''),
-    [problems, setProblems] = useState([]);
+    [problems, setProblems] = useState([]),
+    // What the owner typed and has not saved; null when the document is as saved.
+    [edited, setEdited] = useState(null);
   const tabRefs = useRef({});
   if (loadError)
     return (
@@ -62,7 +64,8 @@ export function BrainPage({ lang, part = 'bzns', onPart, channel = false, active
   const catalogChanges = (catalog?.entries || []).some(
     e => e.state && e.state !== 'published' && e.source !== 'hasib_stock',
   );
-  const bznsChanges = !!setup.bzns?.unpublishedChanges || (!setup.bzns?.publishedRevision && !!markdown.trim());
+  const bznsChanges =
+    edited !== null || !!setup.bzns?.unpublishedChanges || (!setup.bzns?.publishedRevision && !!markdown.trim());
   const status = !setup.bzns?.publishedRevision
     ? 'statusNew'
     : bznsChanges || catalogChanges
@@ -89,12 +92,23 @@ export function BrainPage({ lang, part = 'bzns', onPart, channel = false, active
       select(TABS[e.key === 'Home' ? 0 : TABS.length - 1]);
     }
   };
+  // Unsaved words are saved before anything that reads or changes the document on the server: Publish never ships an
+  // older text than the one on screen, and an accepted suggestion is added to it rather than lost at the next save.
+  const saveEdited = async () => {
+    if (edited === null) return;
+    take(await request({ action: 'bzns_save', markdown: edited, version: setup.bzns?.version || 0 }));
+    setEdited(null);
+  };
+  const requestSaved = async body => {
+    if (body.action === 'brain_accept') await saveEdited();
+    return request(body);
+  };
   const publish = () =>
     act('publish', async () => {
       setPublished('');
       setProblems([]);
       if (bznsChanges) {
-        const check = validateBzns(prepareForPublish(markdown).markdown);
+        const check = validateBzns(prepareForPublish(edited ?? markdown).markdown);
         if (!check.ok) {
           setProblems(bznsMessages(check.errors, lang));
           select('bzns');
@@ -103,6 +117,7 @@ export function BrainPage({ lang, part = 'bzns', onPart, channel = false, active
       }
       let result;
       try {
+        await saveEdited();
         result = await request({ action: 'brain_publish' });
       } catch (e) {
         const server = serverBznsProblems(e);
@@ -209,7 +224,7 @@ export function BrainPage({ lang, part = 'bzns', onPart, channel = false, active
           b={b}
           lang={lang}
           brain={brain}
-          request={request}
+          request={requestSaved}
           take={take}
           act={act}
           busy={busy}
@@ -269,6 +284,7 @@ export function BrainPage({ lang, part = 'bzns', onPart, channel = false, active
               act={act}
               busy={busy}
               industry={industry}
+              onEdit={setEdited}
             />
           )}
         </div>

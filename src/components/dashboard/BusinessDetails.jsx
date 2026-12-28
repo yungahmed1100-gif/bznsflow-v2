@@ -5,6 +5,7 @@ import { BznsEditor } from '../business/BznsEditor.jsx';
 import { AddInformation } from '../business/AddInformation.jsx';
 import { CatalogManager } from '../business/CatalogManager.jsx';
 import '../../styles/layla-onboarding.css';
+import '../../styles/business-editor.css';
 
 // The same customer surface onboarding saves through, so both edit one record.
 const endpoint = '/api/layla-meta?surface=customer';
@@ -83,8 +84,8 @@ export function BusinessDetails({ s, section = 'all', onSaved, next, catalyst = 
             <h1>{tr('Your business', 'نشاطك التجاري')}</h1>
             <p className="layla-stage-intro">
               {tr(
-                'What Layla tells your customers. Change anything here and she answers with it from the next message.',
-                'ما تخبر به ليلى عملاءك. غيّر أي شيء هنا وستجيب به من الرسالة التالية.',
+                'What Layla tells your customers. Publish a change and she answers with it from the next message.',
+                'ما تخبر به ليلى عملاءك. انشر أي تعديل وستجيب به من الرسالة التالية.',
               )}
             </p>
           </>

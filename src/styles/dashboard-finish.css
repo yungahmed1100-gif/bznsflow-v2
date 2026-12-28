@@ -167,3 +167,69 @@
     transition: transform var(--press);
   }
 }
+
+/* ── Settings › Business details ────────────────────────────────────────── */
+.ld[dir] .layla-embedded .layla-workspace {
+  max-inline-size: 960px;
+}
+/* The document's state is a dot and words, like every chip. */
+.ld[dir] .layla-embedded .layla-saved::before {
+  content: '';
+  inline-size: 8px;
+  block-size: 8px;
+}
+.ld[dir] .hb-alert-days {
+  max-inline-size: 960px;
+  margin-block-start: 32px;
+  padding-block-start: 24px;
+  border-block-start: 1px solid var(--rule-strong);
+}
+.ld[dir] .hb-alert-days .hb-panel-title {
+  margin: 0;
+}
+.ld[dir] .hb-alert-days .ld-field {
+  max-inline-size: 320px;
+}
+.ld[dir] .hb-alert-days button {
+  justify-self: start;
+}
+.ld[dir] .layla-embedded .bzns-head {
+  align-items: center;
+}
+.ld[dir] .layla-embedded .bzns-head .layla-saved {
+  margin: 0 !important;
+}
+.ld[dir] .layla-embedded .bzns-checklist li {
+  align-items: start;
+}
+.ld[dir] .layla-embedded .bzns-checklist :is(svg, .bzns-ring) {
+  flex: none;
+  margin-block-start: 0.35em;
+}
+.ld[dir] .layla-embedded .bzns-actions {
+  gap: 12px 16px;
+}
+.ld[dir] .layla-embedded .bzns-actions button {
+  margin-block: 0;
+}
+.ld[dir] .layla-embedded .layla-primary:not(:disabled) {
+  border-color: var(--blue-ink);
+  background: var(--blue-ink);
+  color: var(--card);
+  box-shadow: none;
+  transform: none;
+}
+.ld[dir] .hb-alert-days .ld-field input {
+  font-weight: 400;
+}
+
+/* ── Forms ──────────────────────────────────────────────────────────────── */
+/* Labels are strong; what is typed, and help under a field, is not. */
+.ld[dir] :is(.ld-field, .brain-bzns-field) :is(input, select, textarea),
+.ld[dir] .ld-field :is(.ld-help, small) {
+  font-weight: 400;
+}
+/* Room between a page's actions and the line that closes its header. */
+.ld[dir] .hb-page-header {
+  padding-block-end: 14px;
+}

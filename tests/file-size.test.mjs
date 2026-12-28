@@ -30,7 +30,7 @@ const CAPPED = {
   'src/styles/brain.css': 1213,
   'src/styles/hasib.css': 1908,
   'src/styles/layla-dashboard.css': 3232,
-  'src/styles/layla-onboarding.css': 1325,
+  'src/styles/layla-onboarding.css': 1038,
 };
 const GENERATED = [/(^|\/)_generated\//, /\.generated\./, /^config\/mcp\/hasib-contracts\.js$/];
 

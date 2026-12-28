@@ -253,6 +253,9 @@
     grid-template-columns: 200px minmax(0, 1fr);
     align-content: start;
     column-gap: 32px;
+    /* Every block keeps its full height. The default lets a row shrink to the window, and a long block (the
+       business document has min-height 0) then spills over the one below it. */
+    grid-auto-rows: max-content;
   }
   .ld[dir] .ld-main[data-menu='settings'] > * {
     grid-column: 1 / -1;

@@ -124,9 +124,6 @@
   }
 
   /* Pages start with their title and what to do, not with a decorative tile. */
-  .ld[dir] .hb-page-header {
-    padding-block-end: 14px;
-  }
   .ld[dir] :is(.hb-page-actions, .ld-toolbar) > :is(select, label:has(> :is(select, [type='search']))) {
     flex: 1 1 100%;
   }
