@@ -30,3 +30,20 @@
 - **Server:** `conversations` accepts the chat filters in its existing `status` argument. Other callers get the same answer as before. No schema change.
 
 The design rules are in `DESIGN.md`, "Owner dashboard shell".
+
+## Checks
+
+- 1,302 unit tests, format, lint, Convex typecheck, build, `npm audit` (0) and every browser suite passed on `277dde3`, with one exception.
+- **Exception:** the home suite reports the orange words in the light-mode headline at 2.1:1 contrast (large text needs 3:1). The live site had the same result before this release, and nothing here touches that page. The checker misses it when the 3D scene is painted behind the text. With only that finding set aside, all 372 home checks pass. Left for Ahmed, since the headline is an approved design.
+- Convex dry run against `rare-fish-465`: schema valid. The source contains the live commit and every `green*` tag.
+
+## Release
+
+- Ahmed said "deploy fixes" on 28 December 2026.
+- **Convex** `rare-fish-465` first, then the **website** `dpl_C4WA2zxMLzTAVQgoFyWU7hU9dBVV`, both from a clean archive of `277dde3`; staged, then promoted.
+- **After:** 11 pages return 200, the dashboard actions refuse unsigned requests with 401, no error logs.
+- **Not proven live:** the signed-in dashboard on Ahmed's account, and a real "Set up follow-up message" submission to Meta, which stays the owner's click.
+
+## Rollback
+
+`npx vercel promote dpl_TVcQd3JjoRx8Cho4H46fiuuYkMhB --yes`. The previous website runs on the new functions. Never roll Convex back past `a72b7a8`.
