@@ -292,7 +292,7 @@ Ahmed asked for the dashboard to be "more premium" and checked on phones. **Insi
 - **No hard shadows.** Buttons, cards, menus and dialogs are flat with a thin edge; a press darkens the fill and nothing moves. Still no gradients and no blur. Marketing pages keep the hard shadow.
 - **One radius, 6px;** bubbles 12px with a square corner at the writer's side.
 - **Chips carry a dot** in the state's colour instead of a coloured rim. An icon alone has no box, but keeps its 44px target. Icons come from `Icon.jsx`, never from text characters.
-- **Labels are strong, typed values are not.** A page's grid rows are as tall as their content: no block may be drawn over another (`tests/helpers/overlap-probe.mjs` checks every dashboard page).
+- **Labels are strong, typed values are not.** A page's grid rows are as tall as their content: no block may be drawn over another (`tests/helpers/overlap-probe.mjs` checks every dashboard page). Blocks sit 16px apart, a title 4px from its line, and a gap comes from the parent or a margin, never both (`tests/helpers/spacing-probe.mjs`).
 - **A list marks only what asks for something:** New and In progress are shown in the chat, not on every row.
 - **Phones:** fields are at least 16px (iPhones zoom below that); text at least 12px (11px tab labels at 360px and under); an open chat hides the business header; records are cards with labelled facts two by two; dialogs rise from the bottom; the open tab scrolls into view. A phone on its side shows the list or the chat, never both.
 

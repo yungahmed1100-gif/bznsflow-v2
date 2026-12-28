@@ -26,6 +26,7 @@ import { clickEffect } from './helpers/nav-crawl/buttons.mjs';
 import { signedOut } from './helpers/browser-mocks.mjs';
 import { settle } from './helpers/settle.mjs';
 import { overlaps } from './helpers/overlap-probe.mjs';
+import { crampedSpacing } from './helpers/spacing-probe.mjs';
 
 const BASE = process.argv[2] || 'http://127.0.0.1:5199';
 const { default: config } = await import('../react-router.config.ts');
@@ -156,6 +157,7 @@ async function crawlPublic(browser) {
     await pool(PUBLIC, async path => {
       const page = await open(context, `${BASE}${path}`);
       await checkLinks(context, page, `${path} (${viewport})`);
+      await checkLayout(page, `${path} (${viewport})`);
       await page.close();
       if (viewport === 'desktop') await checkButtons(context, `${BASE}${path}`, path);
     });
@@ -193,10 +195,12 @@ const tabsIn = (page, attribute) =>
     attribute,
   );
 
-/** Nothing on a dashboard page is drawn over anything else. */
-async function checkOverlaps(page, where) {
+/** Nothing is drawn over anything else, every block has room around it, and no words sit on a border. */
+async function checkLayout(page, where) {
   checks++;
   for (const pair of await page.evaluate(overlaps)) report(where, `draws ${pair}`);
+  checks++;
+  for (const fault of await page.evaluate(crampedSpacing)) report(where, `spacing: ${fault}`);
 }
 
 async function crawlDashboard(browser, name, flags, port) {
@@ -224,7 +228,7 @@ async function crawlDashboard(browser, name, flags, port) {
           checks++;
           report(`${name}${prefix} ?tab=${tab}`, `shows the string key ${key} instead of words`);
         }
-        await checkOverlaps(page, `${name}${prefix} ?tab=${tab}`);
+        await checkLayout(page, `${name}${prefix} ?tab=${tab}`);
         const views = await page.$$eval('.ld-section-tabs a[href]', as => as.map(a => a.getAttribute('href')));
         await page.close();
         for (const href of views) {
@@ -242,7 +246,10 @@ async function crawlDashboard(browser, name, flags, port) {
           queries.push(...(await checkLinks(desktop, viewPage, `${name}${prefix} ${href}`)));
           for (const key of await rawKeys(viewPage))
             report(`${name}${prefix} ${href}`, `shows the string key ${key} instead of words`);
-          await checkOverlaps(viewPage, `${name}${prefix} ${href}`);
+          await checkLayout(viewPage, `${name}${prefix} ${href}`);
+          await viewPage.setViewportSize(VIEWPORTS.phone);
+          await viewPage.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+          await checkLayout(viewPage, `${name}${prefix} ${href} (phone)`);
           await viewPage.close();
         }
       }

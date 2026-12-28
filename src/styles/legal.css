@@ -199,6 +199,11 @@
   border-block-start: 1px solid var(--border);
 }
 
+.legal-doc p.legal-back,
+.legal-back + .legal-back {
+  margin-block-start: var(--space-5);
+}
+
 .legal-back a {
   color: #2f6ea3;
   font-weight: 600;

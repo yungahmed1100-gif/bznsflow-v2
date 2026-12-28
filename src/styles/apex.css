@@ -10,8 +10,11 @@
   border: 0;
   min-inline-size: 0;
 }
+.apex-functions {
+  margin-block-start: var(--space-2);
+}
 .apex-functions > legend {
-  padding: 0;
+  padding: 0 0 var(--space-3);
 }
 .audit-form .apex-function {
   display: flex;

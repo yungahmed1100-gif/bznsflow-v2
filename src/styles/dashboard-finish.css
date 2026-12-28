@@ -153,9 +153,57 @@
 .ld[dir] .ld-skip {
   padding-block: 12px;
 }
-/* What needs someone, then a clear gap before the records. */
-.ld[dir] .hb-attention {
+
+/* ── Rhythm: 16px between the blocks of a page, 4px from a title to its line ─ */
+.ld[dir] :is(.hb-page-header, .hb-attention, .ld-fees) {
   margin-block-end: 16px;
+}
+/* These parents already space their children, so a margin on top would double it. */
+.ld[dir] :is(.hb-workspace, .hb-construction, .hb-automotive, .hb-rules) {
+  gap: 16px;
+}
+.ld[dir] :is(.hb-workspace, .hb-construction, .hb-automotive) > :not(.hb-offers, .hb-services-block),
+.ld[dir] .hb-rules > .hb-page-header {
+  margin-block: 0;
+}
+.ld[dir] :is(h1, .hb-section-header h2) + :is(p, .ld-lede, .ld-help) {
+  margin-block-start: 4px;
+}
+.ld[dir] .hb-accounts > h1 + .ld-help {
+  margin-block-start: -16px;
+}
+.ld[dir] .ld-broadcast > .ld-help:has(+ .ld-fees) {
+  margin-block-end: 12px;
+}
+.ld[dir] * + .ld-contacts {
+  margin-block-start: 24px;
+}
+/* The setup reminder on the smaller plan, above the chat list's own header. */
+.ld[dir] .ld-reminder {
+  margin-block-end: 4px;
+}
+/* The same room inside panels, where nothing else spaces a table or a row of figures. */
+.ld[dir]
+  :not(.hb-workspace)
+  > :is(.hb-board-filters + .ld-table-wrap, * + .hb-clinic-governance, * + .hb-kpi-row, * + .hb-serial-scan) {
+  margin-block-start: 12px;
+}
+.ld[dir] :is(.hb-services-block > *, :not(.hb-workspace) > .hb-status-line) + .hb-re-list {
+  margin-block-start: 12px;
+}
+.ld[dir] :not(.hb-workspace) > p + .ld-table-wrap,
+.ld[dir] :not(.hb-workspace) > :is(.ld-table-wrap, .hb-clinic-governance) + .ld-help {
+  margin-block-start: 8px;
+}
+.ld[dir] :is(strong, b) + .ld-chip {
+  margin-inline-start: 6px;
+}
+/* An empty list's words line up with the heading above them. */
+.ld[dir] .ld-section > .ld-state {
+  padding: 16px 0;
+}
+.ld[dir] .ld-broadcast-empty > .ld-state {
+  padding: 0;
 }
 
 @media (prefers-reduced-motion: no-preference) {

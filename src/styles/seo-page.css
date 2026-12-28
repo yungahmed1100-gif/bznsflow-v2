@@ -128,9 +128,10 @@
   max-inline-size: 76ch;
   margin-inline: auto;
   margin-block-end: var(--space-4);
-  font-size: 0.85rem;
 }
+/* The smaller type sits on the list: on the nav it shrank the nav's own 76ch, so it missed the sheet's edge. */
 .sp-crumbs ol {
+  font-size: 0.85rem;
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -365,6 +366,10 @@
 .sp-table th {
   min-inline-size: 110px;
 }
+.sp-table thead th {
+  white-space: normal;
+  vertical-align: bottom;
+}
 
 /* ── Quotes ───────────────────────────────────────────────────────────────── */
 
@@ -377,6 +382,9 @@
 }
 .sp-quote blockquote {
   margin: 0 0 var(--space-4);
+}
+.sp-quote blockquote + figcaption {
+  margin-block-start: var(--space-3);
 }
 .sp-quote blockquote p {
   margin: 0;
@@ -526,7 +534,7 @@
 
 .sp-footer {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(max(160px, 20%), 1fr));
   gap: var(--space-6);
   max-inline-size: 1080px;
   margin-inline: auto;
@@ -554,6 +562,8 @@
   display: inline-flex;
   align-items: center;
   min-block-size: 36px;
+  padding-block: 6px;
+  line-height: 1.5;
   font-size: 0.92rem;
   color: var(--text-primary);
   text-decoration: none;

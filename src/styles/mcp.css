@@ -219,6 +219,13 @@
   border-radius: var(--radius-sm);
   line-height: 1.8;
 }
+.mcp-notice > :is(button, a):not(:only-child) {
+  margin-block: 8px;
+  margin-inline-start: 8px;
+}
+.mcp-panel > p + .mcp-button {
+  margin-block-start: 16px;
+}
 .mcp-notice a {
   color: var(--green-ink);
   font-weight: 700;

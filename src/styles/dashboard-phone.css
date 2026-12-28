@@ -130,14 +130,18 @@
   .ld[dir] :is(.hb-page-actions, .ld-toolbar) :is(select, [type='search']) {
     inline-size: 100%;
   }
+  /* One full-width button per row; a lone narrow one beside a wide one looked like a mistake. */
+  .ld[dir] .hb-page-actions > * {
+    flex: 1 1 100%;
+  }
+  .ld[dir] .hb-page-actions .ld-field {
+    max-inline-size: none;
+  }
   .ld[dir] :is(.hb-attention-item, .brain-next, .brain-variant-option) {
     min-block-size: 44px;
   }
   .ld[dir] .hb-page-heading > .hb-page-icon {
     display: none;
-  }
-  .ld[dir] * + .ld-contacts {
-    margin-block-start: 24px;
   }
   .ld[dir] .ld-contacts .ld-toolbar {
     display: grid;
@@ -155,6 +159,19 @@
   }
   .ld[dir] .ld-contacts .ld-toolbar :is(input, select) {
     inline-size: 100%;
+  }
+  /* Filters stay on one line and slide sideways; a wrapped word made every one of them taller. */
+  .ld[dir] .ld-segmented:not(.hb-periods) {
+    max-inline-size: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    white-space: nowrap;
+  }
+  .ld[dir] .ld-segmented:not(.hb-periods) > * {
+    flex: none;
+  }
+  .ld[dir] .ld-segmented:not(.hb-periods) :is(label span, button) {
+    padding-inline: 9px;
   }
   .ld[dir] .hb-periods {
     display: grid;
@@ -220,6 +237,21 @@
   .ld[dir] .ld-table:not(.hb-lines, .hb-variants, .hb-bars) > tbody > tr > td[data-label]::before {
     font-size: 12px;
     font-weight: 500;
+  }
+  /* A table without labels keeps its lines, with room at both sides. */
+  .ld[dir] .ld-table-wrap > .ld-table:has(> thead):not(:has(td[data-label])) > :is(tbody, tfoot) > tr {
+    padding: 10px 14px;
+  }
+  .ld[dir] .ld-table:has(td[data-label]) > tfoot > tr {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 14px;
+    border: 0;
+  }
+  .ld[dir] .ld-table:has(td[data-label]) > tfoot > tr > * {
+    inline-size: auto;
+    padding: 0;
   }
   .ld[dir] .ld-table :is(.ld-row-open, td > .ld-link) {
     display: inline-grid;

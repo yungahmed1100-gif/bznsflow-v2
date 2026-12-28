@@ -281,7 +281,7 @@
 .audit-info-faq {
   display: grid;
   gap: var(--space-4);
-  margin: 0;
+  margin: 0 0 var(--space-4);
 }
 .audit-info-faq dt {
   font-weight: 700;

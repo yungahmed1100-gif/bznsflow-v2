@@ -69,6 +69,10 @@
   color: var(--layla-muted);
   font-variant-numeric: tabular-nums;
 }
+.bzns-editor .bzns-field .bzns-count {
+  display: block;
+  margin-block-start: 6px;
+}
 .bzns-count--over {
   color: var(--layla-red-ink);
   font-weight: 600;

@@ -260,11 +260,11 @@ export function ExpensesView({ s, h, overview, timezone, initialCreate = false }
               {items.map(e => (
                 <tr key={e.id} className={e.voided ? 'is-voided' : ''}>
                   <td className="ld-num">{e.paidOn}</td>
-                  <td>
+                  <td data-label={h.t('category')}>
                     {label(e.category)}
                     {e.voided && <span className="ld-chip">{h.t('voided')}</span>}
                   </td>
-                  <td>
+                  <td data-label={h.t('paidTo')}>
                     <bdi>{e.vendor}</bdi>
                     {e.note && (
                       <span className="ld-help">
@@ -273,8 +273,8 @@ export function ExpensesView({ s, h, overview, timezone, initialCreate = false }
                       </span>
                     )}
                   </td>
-                  <td>{h.t(`pm_${e.method}`)}</td>
-                  <td className="hb-num-col">
+                  <td data-label={h.t('method')}>{h.t(`pm_${e.method}`)}</td>
+                  <td className="hb-num-col" data-label={h.t('amountCol')}>
                     <Money h={h} minor={e.amountMinor} />
                   </td>
                   <td>
