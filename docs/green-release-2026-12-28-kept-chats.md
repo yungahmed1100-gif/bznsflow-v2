@@ -34,10 +34,16 @@ Messages and broadcast recipients were deleted after 30 days. A read-only check 
 - Lineage: the source contains the live commit and every `green*` tag.
 - Alibaba probe with synthetic samples: both the voice and photo models answer 403 `insufficient_quota`. Until paid usage is on, Layla asks the customer to type, as before.
 
-## Release status
+## Release
 
-Not deployed when this was written. Order: Convex, then `LAYLA_MEDIA_READING=on`, then the website.
+- Ahmed said "deploy" and "commit to production" on 28 December 2026.
+- **Convex** `rare-fish-465` first, from a clean archive of `7ee5400`; no index deleted.
+- **Setting:** `LAYLA_MEDIA_READING=on` added to Vercel production.
+- **Website:** `dpl_TVcQd3JjoRx8Cho4H46fiuuYkMhB` from a clean archive of `a72b7a8`, staged, checked, then promoted.
+- **Git:** `origin/master` fast-forwarded to the release.
+- **After:** 11 public and dashboard pages return 200, the new action refuses an unsigned request with 401, no error logs. All 38 remaining messages are present; they still carry their old date and are extended, not deleted, when it comes.
+- **Not proven live:** a real follow-up template submission or send, and a real location or contact card from a customer.
 
 ## Rollback
 
-The new Convex fields are optional, so the previous website runs on the new functions. Do **not** roll Convex back to the earlier code: its maintenance deletes messages after 30 days.
+The new Convex fields are optional, so the previous website runs on the new functions: `npx vercel promote dpl_W4v7bSen8n8XJLtq1WULwgRveyBT --yes`. Do **not** roll Convex back to the earlier code: its maintenance deletes messages after 30 days.
