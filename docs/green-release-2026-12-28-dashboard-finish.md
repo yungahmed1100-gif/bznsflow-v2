@@ -23,3 +23,17 @@ Flat buttons and cards, one 6px radius, chips with a dot, real icons instead of 
 ## Refactor
 
 `MessageBubble.jsx` and `ConversationRow.jsx` split out of `ThreadView.jsx` and `ChatsView.jsx`; `dashboard-shell.css` split into shell, chats, finish and phone sheets. No backend, URL, permission or data change.
+
+## Checks
+
+1,302 unit tests, format, lint, Convex typecheck, build, `npm audit` (0) and all 15 browser groups passed. The dashboard suite gained 29 checks that hold the phone fixes. The home suite passed this time; its light-mode headline contrast (2.1:1) is unchanged and is only reported when the 3D scene is not behind the text.
+
+## Release
+
+- **Website only:** `dpl_5hAwY6CiN9GNDiXSDQ5SzQGSbrJ2` from a clean archive of `7bbfce9`, staged, then promoted. Convex unchanged.
+- **After:** 11 pages return 200, unsigned dashboard requests get 401, no error logs, live dashboard styles identical to the tested build. The release Mac's own DNS cache failed to find the site for a while; public resolvers found it, and the checks used a direct address.
+- **Not proven live:** the signed-in dashboard on a real phone.
+
+## Rollback
+
+`npx vercel promote dpl_C4WA2zxMLzTAVQgoFyWU7hU9dBVV --yes`.
