@@ -88,6 +88,9 @@ import '../styles/sector-records.css';
 import '../styles/product.css';
 import '../styles/dashboard-polish.css';
 import '../styles/dashboard-shell.css';
+import '../styles/dashboard-chats.css';
+import '../styles/dashboard-finish.css';
+import '../styles/dashboard-phone.css';
 import { localePath, otherLanguagePath, plansPath, setupPath } from '../lib/paths';
 import { LoadingDots } from '../components/ui/LoadingDots';
 

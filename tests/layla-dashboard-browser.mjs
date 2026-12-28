@@ -2747,6 +2747,64 @@ try {
     count++;
     await context.close();
   }
+  // The phone audit of 28 December 2026: typing never zooms an iPhone, an open chat has the whole screen (also with the
+  // phone on its side), the open page's tab is in view, and the back arrow belongs to phones only.
+  for (const [lang, width, height, minMessages] of [
+    ['en', 375, 740, 480],
+    ['ar', 390, 844, 560],
+    ['en', 812, 375, 170],
+    ['ar', 812, 375, 160],
+    ['en', 1440, 820, 520],
+  ]) {
+    const tag = `${lang} ${width}×${height} phone audit`,
+      phone = width <= 768;
+    const { page, context } = await openPage(browser, {
+      width,
+      lang,
+      path: '/layla/dashboard?tab=chats',
+      handler: api(fixture()),
+    });
+    await page.setViewportSize({ width, height });
+    await page.locator('.ld-conversation').first().click();
+    await page.locator('.ld-messages').waitFor();
+    const chat = await page.evaluate(() => {
+      const shown = q => !!document.querySelector(q)?.getClientRects().length;
+      const box = q => document.querySelector(q).getBoundingClientRect();
+      const [text, details] = [box('.ld-thread-head .ld-switch-text'), box('.ld-details-toggle')];
+      return {
+        messages: document.querySelector('.ld-messages').clientHeight,
+        back: shown('.ld-back'),
+        header: shown('.ld-top'),
+        overlap:
+          text.left < details.right &&
+          details.left < text.right &&
+          text.top < details.bottom &&
+          details.top < text.bottom,
+        small: [...document.querySelectorAll('input, select, textarea')]
+          .filter(e => e.getClientRects().length && !['checkbox', 'radio', 'file'].includes(e.type))
+          .filter(e => parseFloat(getComputedStyle(e).fontSize) < 16).length,
+      };
+    });
+    assert.ok(chat.messages >= minMessages, `${tag}: the messages have ${chat.messages}px, at least ${minMessages}`);
+    assert.equal(chat.back, width < 1000, `${tag}: the back arrow shows only where the list is hidden`);
+    assert.equal(chat.header, !phone, `${tag}: on a phone nothing sits above the open chat`);
+    assert.equal(chat.overlap, false, `${tag}: the switch and Details never overlap`);
+    if (width < 1000) assert.equal(chat.small, 0, `${tag}: no field under 16px, so iPhones do not zoom`);
+    assert.equal(await noOverflow(page), true, `${tag}: no sideways scroll`);
+    count += 5;
+    if (phone) {
+      await page.locator('.ld-back').click();
+      await page.locator('.ld-list').waitFor();
+      assert.equal(await page.locator('.ld-top').isVisible(), true, `${tag}: back returns to the list and its header`);
+      await page.goto(page.url().replace(/\?.*/, '?tab=settings&view=channels'));
+      const open = page.locator('.ld-section-tabs [aria-current="page"]');
+      await open.waitFor();
+      const box = await open.boundingBox();
+      assert.ok(box.x >= 0 && box.x + box.width <= width, `${tag}: the open page's tab is in view`);
+      count += 2;
+    }
+    await context.close();
+  }
   // Phones (2026-10-31): a one-row header, a bottom tab bar in thumb reach with More for everything else, buttons
   // big enough to tap, one solid primary per screen, colour contrast that passes, and a full-screen conversation.
   for (const [lang, width] of [

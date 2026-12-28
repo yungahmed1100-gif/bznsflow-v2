@@ -1,0 +1,169 @@
+/* The finish (Ahmed, 2026-12-28: "polish ui and make it more premium"; DESIGN.md "Quiet finish").
+   One radius, thin edges, flat solid buttons, dots instead of coloured rims, and a visible answer to every press.
+   Still the Ledger: no gradients, no blur, colour only where it means something. */
+.ld[dir],
+.ld[dir] .ld-dialog {
+  --radius: 6px;
+  --press: 140ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* ── Buttons ────────────────────────────────────────────────────────────── */
+.ld[dir] .ld-button {
+  border-width: 1px;
+}
+.ld[dir] .ld-button:not(.ld-primary, .ld-danger, .ld-success, .ld-quiet):not(:disabled) {
+  border-color: var(--control);
+}
+.ld[dir] .ld-quiet:not(.ld-danger) {
+  border-color: var(--rule-strong);
+}
+.ld[dir] :is(.ld-primary, .ld-primary:hover, .ld-primary:active):not(:disabled) {
+  box-shadow: none;
+  transform: none;
+}
+.ld[dir] .ld-button:active:not(:disabled) {
+  background: var(--paper-ruled);
+}
+.ld[dir] .ld-primary:active:not(:disabled) {
+  background: #102d48;
+  border-color: #102d48;
+}
+.ld[dir] .ld-danger.ld-primary:active:not(:disabled) {
+  background: #651b20;
+  border-color: #651b20;
+}
+.ld[dir] .ld-success:active:not(:disabled) {
+  background: #103522;
+}
+/* An icon on its own needs no box around it; its 44px target stays. */
+.ld[dir] .ld-icon-button:not(.ld-back) {
+  display: grid;
+}
+.ld[dir] .ld-icon-button {
+  place-items: center;
+  border-color: transparent;
+  background: transparent;
+}
+.ld[dir] :is(.ld-icon-button, .ld-close):hover:not(:disabled) {
+  background: var(--paper-ruled);
+}
+.ld[dir] :is(.ld-icon-button, .ld-close):active:not(:disabled) {
+  background: var(--rule-strong);
+}
+
+/* ── The Layla switch ───────────────────────────────────────────────────── */
+.ld[dir] .ld-switch-track,
+.ld[dir] .ld-layla-switch:not(.is-on) .ld-switch-track {
+  border-color: transparent;
+  background: var(--control);
+}
+.ld[dir] .ld-switch input:checked + .ld-switch-track,
+.ld[dir] .ld-layla-switch.is-on .ld-switch input:checked + .ld-switch-track {
+  border-color: transparent;
+  background: #2b7a50;
+}
+.ld[dir] .ld-switch-track::after,
+.ld[dir] .ld-switch input:checked + .ld-switch-track::after,
+.ld[dir] .ld-layla-switch.is-on .ld-switch input:checked + .ld-switch-track::after {
+  inset-block-start: 2px;
+  inset-inline-start: 2px;
+  inline-size: 18px;
+  block-size: 18px;
+  background: #fff;
+}
+/* The switch itself is green; a second green dot beside it said nothing more. */
+.ld[dir] .ld-layla-switch.is-on .ld-switch-text strong::before {
+  content: none;
+}
+.ld[dir] .ld-dot {
+  box-shadow: none;
+}
+
+/* ── Status chips: a dot in the state's colour, not a rim ───────────────── */
+.ld[dir] .ld-chip {
+  gap: 6px;
+  padding-inline: 8px;
+  box-shadow: none;
+}
+.ld[dir] .ld-chip:is(.is-green, .is-yellow, .is-coral, .is-blue, .is-orange)::before {
+  content: '';
+  flex: none;
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 999px;
+  background: currentColor;
+}
+.ld[dir] .ld-table td:has(> .ld-chip + .ld-chip) > .ld-chip {
+  margin-inline-end: 4px;
+}
+
+/* ── Cards, menus and dialogs ───────────────────────────────────────────── */
+.ld[dir] :is(.hb-action-card, .hb-visual-metric, .hb-attention-item, .hb-kpi):is(:hover, :focus-visible) {
+  box-shadow: none;
+  transform: none;
+  border-color: var(--control);
+}
+.ld[dir] :is(.hb-action-card, .hb-visual-metric, .hb-attention-item, .hb-kpi):is(button, a):hover:not(.is-primary) {
+  background: var(--page);
+}
+.ld[dir] .ld-menu-list {
+  overflow: hidden;
+  border-color: var(--control);
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+.ld[dir] .ld-menu-list button {
+  min-block-size: 44px;
+}
+.ld[dir] .ld-more-info[open] > :not(summary) {
+  border-color: var(--control);
+  border-radius: var(--radius);
+}
+.ld[dir] .ld-dialog {
+  border-color: transparent;
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow: none;
+}
+.ld[dir] .ld-dialog::backdrop {
+  background: rgba(26, 26, 26, 0.6);
+}
+.ld[dir] .ld-table-wrap:has(> .ld-table > thead) {
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+.ld[dir] .ld-table tbody tr:last-child > * {
+  border-block-end-color: transparent;
+}
+.ld[dir] .ld-table tbody tr:hover {
+  background: var(--page);
+}
+.ld[dir] .hb-page-heading {
+  align-items: flex-start;
+}
+
+/* ── Small text and small targets ───────────────────────────────────────── */
+.ld[dir] :is(.ld-nav-badge, .ld-workspace small, small, .ld-help) {
+  font-size: max(12px, 0.8em);
+}
+.ld[dir] .ld-skip:not(:focus) {
+  inset-block-start: -80px;
+}
+.ld[dir] .ld-skip {
+  padding-block: 12px;
+}
+/* What needs someone, then a clear gap before the records. */
+.ld[dir] .hb-attention {
+  margin-block-end: 16px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ld[dir]
+    :is(.ld-icon-button, .ld-close, .ld-conversation, .ld-nav a, .ld-side-foot a, .ld-filters button, .hb-action-card) {
+    transition: background-color var(--press);
+  }
+  .ld[dir] .ld-switch-track::after {
+    transition: transform var(--press);
+  }
+}

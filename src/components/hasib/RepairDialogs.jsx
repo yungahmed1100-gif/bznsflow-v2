@@ -7,6 +7,7 @@ import { dayNoon, validDate } from '../../../convex/hasib/period.js';
 import { Dialog } from '../dashboard/Dialog';
 import { Money } from './Badges';
 import { PaymentForm } from './OrderDetail';
+import { Icon } from '../ui/Icon';
 
 const EDITABLE = ['received', 'diagnosing', 'waiting_parts', 'repairing'];
 export const RepairStatus = ({ h, status }) => (
@@ -286,7 +287,7 @@ function QuoteEditor({ s, h, repair, onSaved }) {
             aria-label={h.t('remove')}
             onClick={() => setParts(ps => ps.filter((_, j) => j !== i))}
           >
-            <span aria-hidden="true">×</span>
+            <Icon name="close" size={18} />
           </button>
         </div>
       ))}

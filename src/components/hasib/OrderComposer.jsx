@@ -7,6 +7,7 @@ import { zonedLocalToUtc } from '../../lib/timezone';
 import { orderTotals } from '../../../convex/hasib/totals.js';
 import { Dialog } from '../dashboard/Dialog';
 import { Money } from './Badges';
+import { Icon } from '../ui/Icon';
 
 const newId = () => crypto.randomUUID();
 const priceText = minor => formatMinor(minor);
@@ -436,7 +437,7 @@ export function OrderComposer({ s, h, overview, prefill, timezone, onClose, onSa
                     aria-label={h.t('remove')}
                     onClick={() => setRows(rs => rs.filter(x => x.key !== r.key))}
                   >
-                    <span aria-hidden="true">×</span>
+                    <Icon name="close" size={18} />
                   </button>
                 </td>
               </tr>

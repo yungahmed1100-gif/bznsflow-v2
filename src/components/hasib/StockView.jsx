@@ -186,7 +186,7 @@ export function StockView({ s, h, overview, initialLow = false, initialAction = 
                         {item.serialized && <span className="ld-chip">{h.t('serializedChip')}</span>}
                       </th>
                     )}
-                    <td>
+                    <td data-label={h.t('variants')}>
                       {v.options.map(o => o.value).join(' / ') || '—'}
                       {v.sku && (
                         <span className="ld-help">
@@ -195,10 +195,10 @@ export function StockView({ s, h, overview, initialLow = false, initialAction = 
                         </span>
                       )}
                     </td>
-                    <td>
+                    <td data-label={h.t('price')}>
                       <Money h={h} minor={v.priceMinor} />
                     </td>
-                    <td>
+                    <td data-label={h.t('stock')}>
                       {item.trackStock ? (
                         <>
                           <span className="ld-num">{v.onHand}</span>

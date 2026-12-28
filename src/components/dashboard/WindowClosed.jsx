@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { formatDateTime } from '../../lib/dashboard/format';
 import { FollowUp } from './FollowUp';
+import { Icon } from '../ui/Icon';
 
 const HIDDEN = 'ld-window-hidden';
 const remembered = () => {
@@ -43,7 +44,7 @@ export function WindowClosed({ s, overview, conversation, contact, canBroadcast,
           <p>{s.t(canSend ? 'windowClosed' : 'windowClosedWait', { time })}</p>
         </details>
         <button type="button" className="ld-close" onClick={() => fold(true)} aria-label={s.t('windowHide')}>
-          <span aria-hidden="true">✕</span>
+          <Icon name="close" size={18} />
         </button>
       </div>
       {canSend && (

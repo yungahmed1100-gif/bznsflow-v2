@@ -74,7 +74,7 @@ export function TestLaylaPanel({ b, request, take, onClose, hasDraft, onTested }
         <header className="ld-dialog-head">
           <h2 id="brain-test-title">{b.t('testTitle')}</h2>
           <button type="button" className="ld-icon-button" onClick={onClose} aria-label={b.t('close')}>
-            <span aria-hidden="true">×</span>
+            <Icon name="close" size={18} />
           </button>
         </header>
         <div className="brain-sheet-bar">

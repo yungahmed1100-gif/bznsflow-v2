@@ -140,6 +140,8 @@ const ICONS = {
   ),
   chevron: <polyline points="6 9 12 15 18 9" />,
   check: <polyline points="20 6 9 17 4 12" />,
+  'arrow-left': <path d="M19 12H5M12 19l-7-7 7-7" />,
+  more: <path strokeWidth="3" d="M5 12h.01M12 12h.01M19 12h.01" />,
   'arrow-right': <path d="M5 12h14M12 5l7 7-7 7" />,
   'arrow-down': <path d="M12 5v14M5 12l7 7 7-7" />,
   close: (

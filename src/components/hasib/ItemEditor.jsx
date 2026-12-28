@@ -3,6 +3,7 @@ import { hasib } from '../../lib/dashboard/api';
 import { parseAmount, formatMinor } from '../../../convex/hasib/money.js';
 import { Dialog } from '../dashboard/Dialog';
 import { photoProblem, uploadProductPhoto, PHOTO_TYPES } from '../../lib/hasib/photo.js';
+import { Icon } from '../ui/Icon';
 
 const blankVariant = keys => ({
   key: crypto.randomUUID(),
@@ -412,7 +413,7 @@ export function ItemEditor({ s, h, pack, item, onClose, onSaved, onArchive, staf
                           aria-label={h.t('remove')}
                           onClick={() => setRows(rs => rs.filter(x => x.key !== r.key))}
                         >
-                          <span aria-hidden="true">×</span>
+                          <Icon name="close" size={18} />
                         </button>
                       )}
                     </td>

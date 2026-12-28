@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { loadBrief } from '../../lib/dashboard/website-brief';
 import { inPlace } from '../../lib/plain-click';
+import { Icon } from '../ui/Icon';
 
 const LATER = 'ld-website-later',
   LATER_MS = 7 * 86400000;
@@ -52,7 +53,7 @@ export function WebsiteReminder({ s, account, onGo }) {
         onClick={putAway}
         aria-label={s.ar ? 'إخفاء لأسبوع' : 'Hide for a week'}
       >
-        <span aria-hidden="true">✕</span>
+        <Icon name="close" size={18} />
       </button>
     </section>
   );

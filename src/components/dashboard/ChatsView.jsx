@@ -1,18 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { usePolling, useDebounced } from '../../hooks/usePolling';
 import { dashboard } from '../../lib/dashboard/api';
-import { formatPhone } from '../../lib/dashboard/phone';
-import { initials, listTimestamp } from '../../lib/dashboard/format';
 import { exportAccount } from '../../lib/dashboard/exports';
-import { ThreadView, mediaLabel } from './ThreadView';
-import { SharedLabel, sharedKind } from './SharedMessage';
-import { StatusTicks, QualificationChip } from './Badges';
+import { ConversationRow, waits } from './ConversationRow';
+import { ThreadView } from './ThreadView';
+import { Icon } from '../ui/Icon';
 import { dashboardPermissions } from '../../lib/dashboard/permissions';
 
 const FILTERS = ['all', 'waiting', 'handling'];
-/** The customer wrote last and nobody has answered. */
-const waits = item => item.lastMessage?.direction === 'in' && !item.optout && !item.earlier;
-
 /** Conversation list + active thread. Desktop shows both; phones show one at a time. */
 export function ChatsView({ s, overview, selected, onSelect, reminder = null }) {
   const [search, setSearch] = useState('');
@@ -90,60 +85,6 @@ export function ChatsView({ s, overview, selected, onSelect, reminder = null }) 
       setLoadingMore(false);
     }
   };
-  const chatRow = item => (
-    <li key={item.id}>
-      <button
-        type="button"
-        className={`ld-conversation ${waits(item) ? 'is-waiting' : ''}`}
-        aria-current={selected === item.id ? 'true' : undefined}
-        onClick={() => onSelect(item.id)}
-      >
-        <span className="ld-avatar" aria-hidden="true">
-          {initials(item.contact.name)}
-        </span>
-        <span className="ld-conversation-main">
-          <span className="ld-conversation-top">
-            <bdi className="ld-name">
-              {item.contact.nameSource === 'number' ? formatPhone(item.contact.number) : item.contact.name}
-            </bdi>
-            <time className="ld-num">
-              {item.lastMessage ? listTimestamp(item.lastMessage.at, s.lang, overview.timezone) : ''}
-            </time>
-          </span>
-          <span className="ld-conversation-bottom">
-            {item.lastMessage && item.lastMessage.direction !== 'in' && (
-              <StatusTicks s={s} status={item.lastMessage.status} channel={item.contact.channel} />
-            )}
-            {item.lastMessage?.direction === 'template' && (
-              <span className="ld-preview-label">{s.t('broadcastLabel')} ·</span>
-            )}
-            {item.lastMessage?.media && (
-              <span className="ld-preview-label">
-                {mediaLabel(s, item.lastMessage.media)}
-                {item.lastMessage.text ? ' ·' : ''}
-              </span>
-            )}
-            <SharedLabel s={s} message={item.lastMessage} />
-            <span className="ld-preview" dir="auto">
-              {sharedKind(item.lastMessage) === 'unsupported'
-                ? ''
-                : (item.lastMessage?.text ?? (item.lastMessage ? s.t('textExpired') : ''))}
-            </span>
-          </span>
-          <span className="ld-conversation-tags">
-            {waits(item) && <span className="ld-chip is-orange">{s.t('waitingMark')}</span>}
-            {bothChannels && (
-              <span className="ld-chip is-blue">{item.channel === 'instagram' ? 'Instagram' : 'WhatsApp'}</span>
-            )}
-            {item.earlier && <span className="ld-chip is-muted">{s.t('earlierChat')}</span>}
-            {item.takeover && !item.earlier && <span className="ld-chip is-ink">{s.t('handling')}</span>}
-            {item.optout && <span className="ld-chip is-coral">{s.t('optedOut')}</span>}
-            {item.contact.status !== 'new' && <QualificationChip s={s} status={item.contact.status} />}
-          </span>
-        </span>
-      </button>
-    </li>
-  );
   return (
     <div className={`ld-chats ${selected ? 'has-thread' : ''}`}>
       <section className="ld-list" aria-label={s.t('chats')}>
@@ -154,7 +95,7 @@ export function ChatsView({ s, overview, selected, onSelect, reminder = null }) 
             {canExport && (
               <details className="ld-menu">
                 <summary className="ld-icon-button" aria-label={s.t('chatOptions')}>
-                  <span aria-hidden="true">⋯</span>
+                  <Icon name="more" size={20} />
                 </summary>
                 <div className="ld-menu-list">
                   <button type="button" disabled={exporting} onClick={exportAll}>
@@ -239,7 +180,19 @@ export function ChatsView({ s, overview, selected, onSelect, reminder = null }) 
             {groups.map(([title, rows]) => (
               <React.Fragment key={title}>
                 {title && <h2 className="ld-group">{s.t(title)}</h2>}
-                <ul>{rows.map(chatRow)}</ul>
+                <ul>
+                  {rows.map(item => (
+                    <ConversationRow
+                      key={item.id}
+                      s={s}
+                      item={item}
+                      selected={selected === item.id}
+                      bothChannels={bothChannels}
+                      timezone={overview.timezone}
+                      onSelect={onSelect}
+                    />
+                  ))}
+                </ul>
               </React.Fragment>
             ))}
           </div>

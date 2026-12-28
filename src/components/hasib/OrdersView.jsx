@@ -168,7 +168,7 @@ export function OrdersView({
                       {o.number}
                     </button>
                   </td>
-                  <td>
+                  <td data-label={h.t('customer')}>
                     {o.contact?.name || o.customerName ? (
                       <>
                         <bdi>{o.contact?.name || o.customerName}</bdi>
@@ -178,7 +178,7 @@ export function OrdersView({
                       <span className="ld-help">{h.t(`ch_${o.channel}`)}</span>
                     )}
                   </td>
-                  <td>
+                  <td data-label={h.t('status')}>
                     <OrderStatus h={h} status={o.status} />
                     {o.source === 'layla' && <span className="ld-chip is-blue">{h.t('fromLayla')}</span>}
                     {o.stockShort && <span className="ld-chip is-coral">{h.t('stockShort')}</span>}
@@ -188,16 +188,18 @@ export function OrdersView({
                       </span>
                     )}
                   </td>
-                  <td>
+                  <td data-label={h.t('payment')}>
                     <PaymentChip h={h} status={o.paymentStatus} />
                   </td>
-                  <td>
+                  <td data-label={h.t('total')}>
                     <Money h={h} minor={o.totalMinor} />
                   </td>
-                  <td>
+                  <td data-label={h.t('balance')}>
                     <Money h={h} minor={o.balanceMinor} />
                   </td>
-                  <td className="ld-help">{listTimestamp(o.createdAt, s.lang, timezone)}</td>
+                  <td className="ld-help" data-label={h.t('created')}>
+                    {listTimestamp(o.createdAt, s.lang, timezone)}
+                  </td>
                 </tr>
               ))}
             </tbody>

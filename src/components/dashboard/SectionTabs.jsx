@@ -1,8 +1,18 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { dashboardSearch } from '../../lib/dashboard/navigation';
 import { pageTabLabel } from '../../lib/dashboard/view-strings';
 import { inPlace } from '../../lib/plain-click';
+
+/** Slides a row of tabs just enough to show the open one whole; the page itself never moves. */
+function showCurrent(row) {
+  const open = row?.querySelector('[aria-current="page"]');
+  if (!open) return;
+  const box = row.getBoundingClientRect(),
+    tab = open.getBoundingClientRect();
+  if (tab.left >= box.left && tab.right <= box.right) return;
+  row.scrollLeft += tab.left + tab.width / 2 - (box.left + box.width / 2);
+}
 
 /**
  * The pages behind one menu item, as links so each has its own URL (`tabs` from navigation.js pageTabs).
@@ -11,9 +21,13 @@ import { inPlace } from '../../lib/plain-click';
  */
 export function SectionTabs({ s, tabs, tab, view, onSelect }) {
   const [params] = useSearchParams();
-  if (!tabs || tabs.length < 2) return null;
+  const row = useRef(null);
+  const count = tabs?.length || 0;
+  // On a phone the row is wider than the screen: opening a page from a link must still show which tab is open.
+  useEffect(() => showCurrent(row.current), [tab, view, count]);
+  if (count < 2) return null;
   return (
-    <nav className="ld-section-tabs" aria-label={s.t('sectionViews')}>
+    <nav className="ld-section-tabs" aria-label={s.t('sectionViews')} ref={row}>
       {tabs.map(page => {
         const extra = page.view ? { view: page.view } : {};
         return (

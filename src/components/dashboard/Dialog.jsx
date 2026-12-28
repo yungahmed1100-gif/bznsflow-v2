@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { Icon } from '../ui/Icon';
 // layla-dashboard.css is imported by the page this only ever renders inside.
 
 /** Native modal <dialog>: focus trapping, Escape and inert background come from the browser. */
@@ -31,7 +32,7 @@ export function Dialog({ s, title, children, onClose, wide = false, role = 'dial
           <h2 id="ld-dialog-title">{title}</h2>
           {onClose && (
             <button type="button" className="ld-icon-button" onClick={onClose} aria-label={s.t('close')}>
-              <span aria-hidden="true">×</span>
+              <Icon name="close" size={18} />
             </button>
           )}
         </header>
